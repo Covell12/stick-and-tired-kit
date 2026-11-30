@@ -1,0 +1,19 @@
+imported elevenlabs.mp3   duration 42.50s   words 112  (170 words/min)
+
+s1     0.35   4.26  The Iran war is nine months old, and both sides say they've already won.
+s2     4.75   6.24  It started February twenty-eighth.
+s3     6.75  10.28  In April, both sides agreed to a ceasefire. For two weeks.
+s4    10.59  13.67  Two weeks later, the U.S. extended it. Indefinitely.
+s5    14.19  17.19  In May, President Trump said it was on massive life support.
+s6    17.55  20.45  In June, both presidents signed a memo to end the war.
+s7    20.75  23.05  In July, the ceasefire ended instead.
+s8    23.39  26.67  On Thanksgiving, Trump said victory comes whenever he wants it to.
+s9    26.99  30.00  Iran's Revolutionary Guard says the U.S. has been defeated.
+s10   30.59  33.45  So that's two winners, and one war still going.
+s11   33.79  38.05  People are still getting killed, so that's the part that isn't funny.
+s12   38.35  39.58  I'm going to go lie down.
+
+heard back (whole recording):
+  The Iran war is nine months old, and both sides say they've already won. It started February 28th. In April, both sides agreed to a ceasefire, for two weeks. Two weeks later, the US extended it, indefinitely. In May, President Trump said it was on massive life support. In June, both presidents signed a memo to end the war. In July, the ceasefire ended instead. On Thanksgiving, Trump said victory comes whenever he wants it to. Iran's Revolutionary Guard says the US has been defeated. So that's two winners and one war still going. People are still getting killed, so that's the part that isn't funny. I'm going to go lie down.
+
+WARNINGS: 0
