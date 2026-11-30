@@ -109,7 +109,7 @@ const Bird: React.FC<{t: number}> = ({t}) => { const f = 14 * Math.sin(t * 2.4);
   </g>); };
 
 export const NoSleepEpisode: React.FC = () => (
-  <Short tm={tm} voice="no-sleep/vo.wav" cam={CAM} impacts={IMPACTS} cuts={[cutB, cutC, cutD, cutEnd]} sfx={SFX} musicVol={0.14}>
+  <Short tm={tm} voice="no-sleep/vo.wav" cam={CAM} impacts={IMPACTS} cuts={[cutB, cutC, cutD, cutEnd]} sfx={SFX} musicVol={0.14} drift={0.1}>
     {(t) => {
       const p = alive(P, t, {runUntil: tStop, cadence: CAD});
       const scene = t < cutB ? 'A' : t < cutC ? 'B' : t < cutD ? 'C' : t < cutEnd ? 'D' : 'END';
@@ -166,6 +166,12 @@ export const NoSleepEpisode: React.FC = () => (
                 <Row t={t} y={638} label="ELEPHANT" h={2} at={tNight} color={PINK} value="2 h" />
                 <Row t={t} y={676} label="FRIGATEBIRD" h={birdH} at={t42} color={YEL} value={t >= tTwelve9 + 0.3 ? '12 h on land' : '42 min'} />
               </Chalk>
+            </g>
+          )}
+          {scene !== 'END' && (
+            <g>
+              <path d={`M${-200 + 40 * Math.sin(t * 0.5)} 0 L${260 + 40 * Math.sin(t * 0.5)} 0 L${900 + 60 * Math.sin(t * 0.5)} 1920 L${240 + 60 * Math.sin(t * 0.5)} 1920Z`} fill="#fff6c8" opacity={0.1 + 0.03 * Math.sin(t * 1.3)} />
+              {Array.from({length: 26}).map((_, i) => { const sp = 40 + (i * 37) % 60, x = ((i * 173 + t * sp) % 1180) - 50, y = ((i * 311 + t * sp * 0.6 + 50 * Math.sin(t * 0.9 + i)) % 1500); return <circle key={i} cx={x} cy={y} r={3 + (i % 4)} fill="#fff8dc" opacity={0.35 + 0.3 * Math.sin(t * 2 + i)} />; })}
             </g>
           )}
           {scene === 'END' && <Outro t={t} at={cutEnd} />}
