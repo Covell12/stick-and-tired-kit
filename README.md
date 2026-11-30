@@ -22,5 +22,5 @@ Setup on a new machine
 - `pip install kokoro-onnx soundfile sherpa-onnx scipy pillow`
 - Kokoro voice files (`kokoro-v1.0.onnx`, `voices-v1.0.bin`) from github.com/thewh1teagle/kokoro-onnx/releases → set `KOKORO_DIR`
 - Speech-check models from github.com/k2-fsa/sherpa-onnx/releases (asr-models): `sherpa-onnx-whisper-base.en` → `ASR_DIR`, and `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8` (word timings for imported narration) → `ASR_TS_DIR`
-- Sound packs: `python3 tools/sfx_pack.py <folder>` rebuilds `public/sfx` from the Kenney CC0 packs (already included)
+- Sounds: `python3 tools/sfx_real.py` rebuilds `public/sfx` from real CC0 recordings (BigSoundBank.com, included). No sound effect is synthesized.
 - A Chrome/Chromium for rendering → set `CHROME` to its path if Remotion cannot download its own

@@ -1,5 +1,6 @@
-"""One-time sound library builder.  python3 tools/sound.py
-Writes public/sfx/*.wav (effects) and public/music/bounce.wav (60 s music bed). All synthesized here, so nothing is licensed from anyone."""
+"""python3 tools/sound.py   Writes public/music/bounce.wav (60 s music bed, synthesized).
+It no longer writes any sound effect: kit sound effects are real recordings only, built by tools/sfx_real.py (owner's rule, Nov 30, 2026).
+The effect functions below are left for reference and are not called."""
 import numpy as np, soundfile as sf, os
 from scipy.signal import butter, lfilter
 SR = 44100; rng = np.random.default_rng(7)
@@ -48,10 +49,6 @@ def ring():
 def skid():
     t = tt(0.4); return hp(rng.standard_normal(len(t)), 1500) * np.exp(-t * 6) * (0.5 + 0.5 * np.sin(2 * np.pi * 70 * t)) + 0.4 * sweep(900, 500, 0.4)
 
-for name, x in dict(pop=pop(600), pop_hi=pop(760), pop_lo=pop(440), thud=thud(), whoosh=whoosh(0.38), whoosh_down=whoosh(0.38, False),
-                    slide_down=sweep(1100, 220, 0.34), boing=sweep(250, 700, 0.35, wob=60), jump=sweep(300, 900, 0.25), huh=sweep(520, 820, 0.14),
-                    tick=tick(), step=step(), spit=spit(), bell=bell(), crunch=crunch(), fanfare=fanfare(), ring=ring(), skid=skid()).items():
-    save(name, x)
 
 # ---- music bed: 60 s, 120 bpm, C Am F G ----
 N = SR * 60; music = np.zeros((N, 2))

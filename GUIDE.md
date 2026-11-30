@@ -312,10 +312,11 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 - `Captions` are automatic inside `Short`.
 
 **Sounds** — `public/sfx`
-- Real recordings (Kenney packs, CC0, no credit needed): pop, pop_hi, pop_lo, thud, stamp, fall, step, step2, tick, bell, huh, whoosh, whoosh_down, slide_down, jump, fanfare, glass, paper, coins.
-- Still synthesized: boing, spit, crunch, ring, skid. Music bed `public/music/bounce.wav` is synthesized too.
+- **Every kit sound is a real recording. Never synthesize a sound effect, and never use a generated one** (owner's rule, Nov 30, 2026). They come from BigSoundBank.com (recorded by Joseph Sardin, CC0, about 3,500 sounds): pop, pop_hi, pop_lo, tick, bell, whoosh, whoosh_down, slide_down, thud, fall, stamp, huh, skid, paper, coins, fanfare, boing, spit, ring, crunch, step, step2, jump, glass, and new on Nov 30: click, snap, rimshot, drumroll, snore, applause, sigh.
+- `tools/sfx_real.py` builds them: `CUTS` says which stretch of which recording is which sound, and `public/sfx/lib/bigsoundbank/SOURCES.md` lists every recording with its title. Only cutting, fades and levelling are applied. The music bed `public/music/bounce.wav` is still synthesized (open item).
 - 479 more recordings are in `public/sfx/lib/<pack>/` (impact, interface, ui, digital, rpg, jingles). Use one directly: `['lib/impact/impact_glass_heavy_000.ogg', time, 0.6]`.
-- To swap what a name plays, edit `MAP` in `tools/sfx_pack.py` and re-run it. Nobody has listened to these choices yet; they were picked by file name.
+- To swap or add a sound: search bigsoundbank.com in Chrome, download the OGG (address `https://bigsoundbank.com/UPLOAD/ogg/<number>.ogg`; the cloud shell cannot reach the site), put it in `public/sfx/lib/bigsoundbank/`, add it to `TITLES` and `CUTS`, run the tool. If BigSoundBank has nothing suitable, use another CC0 source (Freesound with the CC0 filter, OpenGameArt CC0) and record it the same way. The repo is public, so only CC0 files may be committed: Mixkit and Pixabay files may not be redistributed. Nobody has listened to the cuts yet; they were chosen by title and by the take times.
+- Pick the sound for the thing on screen (a gavel for a ruling, coins for money, a tire squeal for a skid), not a general blip. The older Kenney interface sounds in `public/sfx/lib/` are game-menu sounds; do not use them as defaults.
 
 **Brand graphics** — `src/Brand.tsx`, `node tools/brand.mjs "STICK AND TIRED"` → `out/brand/`.
 
@@ -337,7 +338,7 @@ Tested end to end on Nov 29, 2026 with the Nvidia episode. Channel: **Stick and 
 3. Do not click "Select files" (that opens a file picker Claude cannot use). Find the hidden file input with `find` ("input type=file for video upload") and give it the upload copy with the `file_upload` tool, origin `https://studio.youtube.com`.
 4. The dialog switches to **Details** and shows "Saved as private". Fill in:
    - **Title**: select all in the title box and type. The story in plain words, under 60 characters. Example: `Nvidia's CEO quit and came back in 11 days`. No ElevenLabs credit in the title.
-   - **Description**: one plain sentence, a blank line, `Sources:` with one line per link from `sources.md`, a blank line, then `Voice: elevenlabs.io. Sound effects: Kenney (CC0). Script, animation and voice made with AI tools.` and `#Shorts #news #<topic>`. Typing a hashtag opens a suggestion list; type a space to close it (do not press Escape, it can close the dialog).
+   - **Description**: one plain sentence, a blank line, `Sources:` with one line per link from `sources.md`, a blank line, then `Voice: elevenlabs.io. Sound effects: Joseph Sardin, BigSoundBank.com (CC0). Script, animation and voice made with AI tools.` and `#Shorts #news #<topic>`. Typing a hashtag opens a suggestion list; type a space to close it (do not press Escape, it can close the dialog).
    - Scroll down in the dialog. **Audience**: used so far: "No, it's not made for kids" (news for a general audience).
    - Click "Show more". **Paid promotion**: No. **AI use**: the question lists four cases (a real person made to say or do something, altered real footage, a realistic scene that did not happen, AI music as the main focus). A cartoon with no real people matches none, so the answer used so far is No; the description still says AI tools were used. If an episode ever matches one of the four, the answer is Yes.
 5. Click **Next** three times: Video elements (nothing to add), Checks (wait for "No issues found" under Copyright), Visibility.
@@ -431,13 +432,13 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 - Character motion: the leg-snapping the owner reported is fixed. Ask after each episode whether any other movement looks rough, and fix it in the shared `act` moves so every episode benefits.
 - Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
-- Listen-test of the chosen sounds in `tools/sfx_pack.py` (they were picked by file name).
+- Listen-test of the cuts in `tools/sfx_real.py` (chosen by title and take times, not by ear).
 - YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), playlists, and uploading a full-quality file.
 - ElevenLabs plan: free for now (non-commercial; its terms ask for a title credit, which the owner has chosen to put in the description). Move to Starter before monetizing.
 - More sets and props as stories need them (courtroom, office desk, airport, podium close-up). Add them to `backgrounds.tsx` / `props.tsx` and to `src/Gallery.tsx`, then `python3 tools/gallery.py`.
 
 ## 12. Known limits
 
-- Music and five sound effects are still synthesized. Cartoon sounds (boing, slide whistle) and a real music track would be better.
+- The music bed is still synthesized; a real CC0 track would be better. No slide whistle was found on BigSoundBank, so `slide_down` is a whoosh.
 - With the built-in voice, word highlights inside a clause are estimated from syllables. Imported narration (ElevenLabs) has real word times.
 - The speech check uses a small recognition model; it can mishear short words that are actually fine. Judge with the phonemes.
