@@ -30,7 +30,8 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 | 5 | Choreograph | `src/episodes/<name>/Episode.tsx` | Section 4 rules. `npx tsc` passes. |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
 | 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
-| 8 | Publish | Section 7 | Per-video approval from the owner |
+| 8 | Upload | `bash tools/upload_copy.sh <name>`, then section 7 | Owner's yes for that video first. Saved as Private; owner told the title and settings |
+| 9 | Publish | Section 7 step 9 | Separate yes from the owner |
 
 ---
 
@@ -104,7 +105,7 @@ The channel voice is ElevenLabs **"Mike - 2D & 3D POV/Storytime"**, model Eleven
 5. Read `voice_report.txt`. The importer listens to the recording, lines every word up with the script and reports any word heard differently. Word times are real, so captions and cues are exact.
 6. If a word is wrong, change the wording or spelling in the text and generate again. Do not edit the audio.
 
-Free plan rules (as of Nov 2026): non-commercial use only, and **the published title must contain "elevenlabs.io"** (or "11.ai"). A credit in the description alone is not enough. Starter ($6/month) removes both limits.
+Free plan terms (as of Nov 2026): non-commercial use only, and ElevenLabs asks for "elevenlabs.io" (or "11.ai") in the published title. The owner has decided to credit ElevenLabs in the description only (section 7). Starter ($6/month) removes both limits.
 
 ---
 
@@ -205,11 +206,56 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 
 ---
 
-## 7. Publishing
+## 7. Publishing (YouTube Studio through Claude in Chrome)
 
-- Title: the story in plain words, under 60 characters, **plus "elevenlabs.io" while the voice comes from the free ElevenLabs plan** (for example: `Nvidia's CEO quit and came back in 11 days | voice: elevenlabs.io`). Description: one line + sources.
-- The owner approves each upload. Do not post without a yes for that video.
-- YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
+Tested end to end on Nov 29, 2026 with the Nvidia episode. Channel: **Stick and Tired**, Studio address `https://studio.youtube.com/channel/UCBebQYuatkWCqYg-h3N5PHQ`. The owner must be signed in to that channel in Chrome.
+
+**Rules**
+- Do not upload a video until the owner has said yes for that video.
+- **Every upload is saved as Private** (owner's standing instruction, Nov 29, 2026). Claude never sets Public or Unlisted and never schedules; the owner makes a video public, or tells Claude to for that video.
+- **ElevenLabs credit goes in the description only, not in the title** (owner's decision, Nov 29, 2026, for all videos after the first). Note for the owner: the free ElevenLabs plan's terms ask for "elevenlabs.io" in the title; the Starter plan removes that requirement.
+- The audience, paid-promotion and AI-use answers are the owner's statements to YouTube. Report what was selected every time so they can correct it.
+
+**Steps**
+1. Make the upload copy: `bash tools/upload_copy.sh <name>` → `out/<name>_upload.mp4`. The Chrome upload tool accepts at most 3.8 MB per call, so the full render (20+ MB) cannot go through it. The copy keeps 1080x1920 and looked clean in testing (a 41 s episode fits at about 500 kbit/s). If the owner wants full quality, they drag `out/<name>.mp4` into the upload box themselves and Claude does the rest.
+2. Open the Studio address in a new tab. Click the upload arrow (top right of the dashboard) to open "Upload videos".
+3. Do not click "Select files" (that opens a file picker Claude cannot use). Find the hidden file input with `find` ("input type=file for video upload") and give it the upload copy with the `file_upload` tool, origin `https://studio.youtube.com`.
+4. The dialog switches to **Details** and shows "Saved as private". Fill in:
+   - **Title**: select all in the title box and type. The story in plain words, under 60 characters. Example: `Nvidia's CEO quit and came back in 11 days`. No ElevenLabs credit in the title.
+   - **Description**: one plain sentence, a blank line, `Sources:` with one line per link from `sources.md`, a blank line, then `Voice: elevenlabs.io. Sound effects: Kenney (CC0). Script, animation and voice made with AI tools.` and `#Shorts #news #<topic>`. Typing a hashtag opens a suggestion list; type a space to close it (do not press Escape, it can close the dialog).
+   - Scroll down in the dialog. **Audience**: used so far: "No, it's not made for kids" (news for a general audience).
+   - Click "Show more". **Paid promotion**: No. **AI use**: the question lists four cases (a real person made to say or do something, altered real footage, a realistic scene that did not happen, AI music as the main focus). A cartoon with no real people matches none, so the answer used so far is No; the description still says AI tools were used. If an episode ever matches one of the four, the answer is Yes.
+5. Click **Next** three times: Video elements (nothing to add), Checks (wait for "No issues found" under Copyright), Visibility.
+6. On **Visibility**, Private is already selected. Click **Save**. The dashboard shows "This video is only visible to you."
+7. Confirm: Content → Shorts lists the video with its title, "Private" and the length.
+8. Tell the owner the title, the description and the three answers, and that it is saved as Private.
+9. After the owner's yes to publish: Content → the video → Visibility → Public → Save. (Not tested yet.)
+10. Close the tab.
+
+**Fast path: the whole upload in 7 tool calls**
+
+Load the tools once: `tabs_context_mcp, navigate, computer, find, file_upload, browser_batch, tabs_close_mcp`. Write the title and description to a scratch note before starting so nothing is composed mid-flow. Use element refs from `find`, not screen coordinates (the window size changes between sessions).
+
+| Call | Tool | What it does |
+|---|---|---|
+| 1 | `navigate` (alone) | `https://studio.youtube.com/channel/UCBebQYuatkWCqYg-h3N5PHQ` → opens a new tab on the dashboard and returns the tab id |
+| 2 | `browser_batch` | `find` "Upload videos button" → click it (or click the upload arrow at the top right) → wait 2 s → `find` "input type=file for video upload" |
+| 3 | `file_upload` (must be alone) | ref of the file input, path `out/<name>_upload.mp4`, origin `https://studio.youtube.com` |
+| 4 | `browser_batch` | wait 5 s → the title box is already focused: `key cmd+a`, `type` the title → `find` "Description textbox" is not needed: click the description box, `type` the description followed by one space → scroll down 10 in the dialog → `find` "made for kids radio buttons, Show advanced settings button" |
+| 5 | `browser_batch` | click the "No, it's not made for kids" ref → click the "Show advanced settings" ref → wait 1 s → `find` "paid promotion radio buttons, AI use radio buttons, Next button" |
+| 6 | `browser_batch` | click "No, my video doesn't include paid promotion" ref → click "No, AI wasn't used" ref → click Next ref → wait 2 s → click Next → wait 2 s (Checks: needs "No issues found") → click Next → wait 2 s → screenshot (must show Visibility with **Private** selected) |
+| 7 | `browser_batch` | click Save (same position as Next) → wait 3 s → screenshot (must show "This video is only visible to you.") → `tabs_close_mcp` in a following call if the batch cannot include it |
+
+Timing seen in the test: upload of a 3.3 MB file finished in under 5 s; processing to HD took about 3 minutes in the background and does not block saving.
+
+Things that cost time in the first run (skip them now):
+- Navigating to an upload link for the wrong channel id redirects to the dashboard. Use the address above.
+- Clicking "Select files" opens a native file picker that Claude cannot operate. Always use the hidden file input.
+- The 3.8 MB limit. Make the upload copy before opening Chrome.
+- Typing `#` in the description opens a hashtag list over the form. One space closes it.
+- The Next and Save buttons sit in the same place at the bottom right of the dialog; Back appears to their left from the second step on.
+
+YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
 
 ## 8. Research rules (step 1)
 
@@ -248,7 +294,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 - Character motion: the leg-snapping the owner reported is fixed. Ask after each episode whether any other movement looks rough, and fix it in the shared `act` moves so every episode benefits.
 - Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
 - Listen-test of the chosen sounds in `tools/sfx_pack.py` (they were picked by file name).
-- YouTube upload through Chrome: not built or tested yet. Plan: open YouTube Studio, upload `out/<name>.mp4`, set title (with elevenlabs.io while on the free plan), description with sources, "not made for kids" as appropriate, Shorts, and stop for the owner's yes before publishing.
+- YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), custom thumbnails, playlists, and uploading a full-quality file.
 - ElevenLabs plan: free for now (non-commercial, title credit). Move to Starter before monetizing.
 - More sets and props as stories need them (courtroom, office desk, airport, podium close-up). Add them to `backgrounds.tsx` / `props.tsx` and to `src/Gallery.tsx`, then `python3 tools/gallery.py`.
 

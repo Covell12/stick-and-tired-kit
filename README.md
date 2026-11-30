@@ -11,6 +11,7 @@ Quick commands
 - either way, read `src/episodes/<name>/voice_report.txt`
 - visual check: `python3 tools/sheet.py <name>`
 - render: `bash tools/render.sh <name>`
+- upload copy for YouTube (under 3.8 MB): `bash tools/upload_copy.sh <name>`, then GUIDE.md section 7
 - reference pictures of all poses, sets and props: `python3 tools/gallery.py` → `docs/`
 - brand graphics: `node tools/brand.mjs "STICK AND TIRED"`
 
