@@ -9,10 +9,10 @@ if os.path.exists(d): raise SystemExit('episode already exists')
 os.makedirs(d)
 comp = ''.join(w.capitalize() for w in name.split('-')) + 'Episode'
 json.dump([
-    {"id": "s1", "text": "Say the whole story in one sentence here.", "gap": 0.4},
-    {"id": "s2", "text": "Then the first fact, with its date."},
-    {"id": "s3", "text": "Then the fact that contradicts it.", "gap": 0.4},
-    {"id": "s4", "text": "I'm going to go lie down."}], open(f'{d}/script.json', 'w'), indent=1)
+    {"id": "s1", "text": "Say the whole story in one sentence here, with one number.", "gap": 0.3, "facts": ["fact said", "fact said"], "screen": ["fact shown, not said"]},
+    {"id": "s2", "text": "Then who, what and since when.", "gap": 0.2, "facts": ["fact said"], "screen": ["exact date"]},
+    {"id": "s3", "text": "Then each event in time order, one per sentence, with its date.", "gap": 0.2, "facts": ["fact said"], "screen": []},
+    {"id": "s4", "text": "I'm going to go lie down.", "say": "[sighs] I'm going to go lie down.", "aside": True}], open(f'{d}/script.json', 'w'), indent=1)
 open(f'{d}/Episode.tsx', 'w').write('''import React from 'react';
 import {cues, pop, REST, RUN_STRIDE, seg, STAND, Timing, Tracks} from '../../kit/anim';
 import {act, alive, POSE} from '../../kit/acts';
@@ -95,4 +95,4 @@ idx = f'{root}/src/episodes/index.ts'; s = open(idx).read()
 s = s.replace("\n/** Every episode", f"import {{duration as {name.replace('-', '_')}Duration, {comp}}} from './{name}/Episode';\n\n/** Every episode", 1).replace('\n\n\n', '\n\n')
 s = s.replace("  // NEW_EPISODES_ABOVE", f"  {{id: '{name}', component: {comp}, duration: {name.replace('-', '_')}Duration}},\n  // NEW_EPISODES_ABOVE")
 open(idx, 'w').write(s)
-print(f'created src/episodes/{name}/ . Next: edit script.json, then  python3 tools/voice.py {name}')
+print(f'created src/episodes/{name}/ . Next: edit script.json, run  python3 tools/script_check.py {name} , then voice it')

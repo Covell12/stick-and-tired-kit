@@ -1,0 +1,135 @@
+[
+ {
+  "id": "s1",
+  "text": "The Iran war is nine months old, and both sides say they've already won.",
+  "gap": 0.3,
+  "facts": [
+   "war in its ninth month",
+   "both sides claim victory"
+  ],
+  "screen": [
+   "chip: day 275"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "It started February twenty-eighth, with U.S. and Israeli strikes.",
+  "gap": 0.2,
+  "facts": [
+   "began Feb 28",
+   "US and Israeli strikes"
+  ],
+  "screen": [
+   "calendar FEB 28, 2026"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "In April, Pakistan brokered a ceasefire. For two weeks.",
+  "gap": 0.2,
+  "facts": [
+   "April ceasefire",
+   "Pakistan mediated",
+   "two weeks long"
+  ],
+  "screen": [
+   "calendar APR 8"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Thirteen days in, the U.S. extended it indefinitely.",
+  "gap": 0.2,
+  "facts": [
+   "extended after 13 days",
+   "indefinite extension"
+  ],
+  "screen": [
+   "calendar APR 21"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "In May, Trump said it was on massive life support.",
+  "gap": 0.2,
+  "facts": [
+   "Trump quote: on massive life support",
+   "said in May"
+  ],
+  "screen": [
+   "calendar MAY 11"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "In June, both presidents signed the Islamabad Memorandum to end it.",
+  "gap": 0.45,
+  "facts": [
+   "June signing",
+   "both presidents signed",
+   "named the Islamabad Memorandum"
+  ],
+  "screen": [
+   "calendar JUN 17"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Three weeks later, new strikes ended the ceasefire instead.",
+  "gap": 0.2,
+  "facts": [
+   "collapse three weeks after signing",
+   "new strikes"
+  ],
+  "screen": [
+   "calendar JUL 8",
+   "quote: As far as I'm concerned, it's over (Trump)"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "That's twenty-one days. I've had leftovers longer.",
+  "gap": 0.25,
+  "aside": true
+ },
+ {
+  "id": "s9",
+  "text": "On Thanksgiving, Trump told troops victory comes whenever he wants.",
+  "gap": 0.2,
+  "facts": [
+   "Thanksgiving call with troops",
+   "Trump quote: whenever I want it to be"
+  ],
+  "screen": [
+   "chip: Nov 26"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Three days later, Iran's Revolutionary Guard said the U.S. was defeated.",
+  "gap": 0.3,
+  "facts": [
+   "IRGC statement three days later",
+   "claims US military defeat"
+  ],
+  "screen": [
+   "chip: spokesman Hossein Mohebbi, Nov 29",
+   "chip: via Press TV"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "People are still getting killed, and that part isn't funny.",
+  "gap": 0.3,
+  "facts": [
+   "fighting and deaths continue"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s12",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

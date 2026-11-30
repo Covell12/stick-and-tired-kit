@@ -6,6 +6,7 @@ Reusable kit for the Stick and Tired channel (@stickandtiredtv): vertical stickm
 
 Quick commands
 - new episode: `python3 tools/new_episode.py <name>`
+- script check (facts, length, banned phrases): `python3 tools/script_check.py <name>`
 - voice (ElevenLabs): `python3 tools/voice_import.py <name> --text`, generate in Chrome, then `python3 tools/voice_import.py <name> <file.mp3> 1.1`
 - voice (built-in fallback): `python3 tools/voice.py <name>`
 - either way, read `src/episodes/<name>/voice_report.txt`

@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Check a script against GUIDE.md section 2 before voicing it.   python3 tools/script_check.py <episode | path/to/script.json> [speed]
+
+Reads src/episodes/<episode>/script.json: a list of
+  {id, text, say?, gap?, facts?: [..], screen?: [..], aside?: true}
+facts  = the sourced facts this sentence SAYS (each one a date, number, name, quote or event from sources.md)
+screen = extra sourced facts shown as text while the sentence plays and not said (date chip, ticker, label)
+aside  = a reaction line that carries no fact (at most 2 per episode, the sign-off included)
+The voice tools ignore facts / screen / aside. Exit code 1 if anything is marked FAIL."""
+import json, os, re, sys
+
+ep = sys.argv[1]
+speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.1
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+script = json.load(open(ep if ep.endswith('.json') else f'{root}/src/episodes/{ep}/script.json'))
+
+# targets (GUIDE.md section 2, "Density and arc")
+WORDS = (100, 120); SPOKEN_MIN = 16; SCREEN_MIN = 8; ASIDES_MAX = 2; LEN_MAX = (40.0, 43.0); SENT_WORDS = 16
+WPS = 3.21 * speed / 1.1         # measured on the iran episode: ElevenLabs "Mike" at 1.1, pauses left out
+PAUSE = 0.3                      # the voice's own pause per sentence (ElevenLabs sets these, not `gap`)
+TAIL = 3.25                      # lead-in plus sign-off to the end of the outro
+BANNED = ['buckle up', "let's dive in", "here's the thing", "here's where", 'but wait', 'plot twist', 'spoiler alert',
+          "you won't believe", 'moral of the story', 'stay tuned', 'the result?', 'wild', 'insane', 'crazy', 'shocking',
+          'stunning', 'bombshell', 'never say never', 'long story short', 'at the end of the day', "it's not just"]
+NUM = r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b"
+
+fails, warns, rows = [], [], []
+words = spoken = screen = asides = 0
+gaps = 0.0
+for s in script:
+    n = len(s['text'].split()); words += n; gaps += s.get('gap', 0.22)
+    f, sc = s.get('facts', []), s.get('screen', [])
+    spoken += len(f); screen += len(sc)
+    flag = ''
+    if s.get('aside'):
+        asides += 1; flag = 'aside'
+    elif not f:
+        fails.append(f"{s['id']}: no fact. Give it one from sources.md, mark it aside, or cut it."); flag = 'NO FACT'
+    if n > SENT_WORDS: warns.append(f"{s['id']}: {n} words. Split it or move a detail to the screen.")
+    # count number groups: "twenty-eighth" or "nine hundred" is one number
+    groups = re.findall(r"(?:" + NUM[2:-2] + r")(?:[\s-]+(?:" + NUM[2:-2] + r"|first|second|third|\w+th))*", s['text'].lower())
+    if len(groups) > 2: warns.append(f"{s['id']}: {len(groups)} numbers in one sentence. Say one, show the others.")
+    if len(sc) > 2: warns.append(f"{s['id']}: {len(sc)} screen facts on one sentence. Nobody can read that many; 2 at most.")
+    for b in BANNED:
+        if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
+    rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
+
+est = words / WPS + PAUSE * len(script) + TAIL   # within about 1.5 s on nvidia and iran
+last = script[-1]['text'].lower()
+if 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
+if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} or more.')
+if screen < SCREEN_MIN: fails.append(f'{screen} screen-only facts; need {SCREEN_MIN} or more.')
+if asides > ASIDES_MAX: fails.append(f'{asides} aside lines; {ASIDES_MAX} at most, sign-off included.')
+if not WORDS[0] <= words <= WORDS[1]: warns.append(f'{words} words; target {WORDS[0]} to {WORDS[1]}.')
+if est > LEN_MAX[1]: fails.append(f'estimated {est:.1f} s; over {LEN_MAX[1]:.0f} s. Cut words or merge two sentences; do not speed the voice past 1.15.')
+elif est < LEN_MAX[0] - 3: warns.append(f'estimated {est:.1f} s; there is room for more facts.')
+
+print('\n'.join(rows))
+print(f"\n{ep}: {len(script)} sentences, {words} words, {spoken} spoken facts, {screen} screen-only facts, "
+      f"{spoken + screen} in all ({(spoken + screen) / est * 10:.1f} per 10 s), estimated {est:.1f} s at speed {speed}")
+for w in warns: print('WARN', w)
+for f in fails: print('FAIL', f)
+print('OK' if not fails else f'{len(fails)} to fix')
+sys.exit(1 if fails else 0)

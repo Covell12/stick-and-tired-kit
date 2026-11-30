@@ -23,9 +23,9 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 
 | # | Step | Command / file | Check before moving on |
 |---|------|----------------|------------------------|
-| 1 | Research the story | web search, 2+ independent sources; write them in `sources.md` | Every fact you will say has a source. Dates and numbers written down. |
+| 1 | Research the story | web search, 2+ independent sources; write them in `sources.md` | Every fact you will say or show has a source. Dated timeline of 30+ facts written down (section 8). |
 | 2 | New episode folder | `python3 tools/new_episode.py <name>` | Folder exists, episode is listed in `src/episodes/index.ts` |
-| 3 | Write the script | `src/episodes/<name>/script.json` | Section 2 rules. Read it out loud once. |
+| 3 | Write the script | `src/episodes/<name>/script.json`, then `python3 tools/script_check.py <name>` | Section 2 rules. The check prints OK (16+ spoken facts, 8+ screen facts, 40 to 43 s). Read it out loud once. |
 | 4 | Voice it | ElevenLabs (section 3b), or built-in: `python3 tools/voice.py <name>` | **Read `voice_report.txt`. Section 3.** Redo until every warning is fixed or explained. |
 | 5 | Choreograph | `src/episodes/<name>/Episode.tsx` | Section 4 rules. `npx tsc` passes. |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
@@ -41,9 +41,49 @@ The script is the part most likely to sound machine-written. It must sound like 
 
 **Voice**
 - First person, spoken, plain words, contractions. He is worn out by the news, not excited by it.
-- Short sentences, one idea each. Aim for 85 to 110 words total, most sentences under 14 words.
+- Short sentences, one event each. 100 to 118 words in 11 to 13 sentences (up to 120 words at voice speed 1.15), no sentence over 16 words. The video stays at 40 to 43 seconds.
 - Open with the whole story in one sentence. No greeting, no wind-up.
-- End on a specific fact or on him giving up ("I'm going to go lie down."). Never on a lesson.
+- The last line is him giving up and going to lie down, and the outro shows him asleep. The owner likes this ending; it is the channel's sign-off. Never end on a lesson.
+
+**Density and arc** (owner, Nov 29, 2026: far more facts in the same forty seconds, still funny, one clear story)
+
+A viewer should finish the Short able to retell the story with its dates and numbers. The Iran episode said about 11 facts in 112 words. The target now is 16 or more said and 8 or more shown, in the same running time. The words do not go up much; the facts per word do.
+
+- **Every sentence states a sourced fact**: a date, a number, a name, a quote or an event. At most 2 sentences carry none: one deadpan aside and the sign-off.
+- **Two layers.** The voice says the event. The screen adds what the voice has no time for: the exact date on the calendar, the exact figure on a chip, who brokered it, the vote count, the share-price move, the name of the document. Screen facts are sourced like spoken ones.
+- **One number per sentence out loud**, rounded ("about eighty billion"). The exact figure goes on screen ("$81.3B"). A second number in the same sentence goes on screen too.
+- **Screen text must be readable**: 6 words or fewer, on screen at least 1.5 seconds, no more than 2 new items per sentence, and never on top of the caption or under the hat.
+- **Fold detail into the sentence instead of adding a sentence.** "In April, Pakistan brokered a two-week ceasefire" carries three facts in eight words. "In April there was a ceasefire" carries one.
+- **Cut every sentence that only connects.** "So here's what happened next" is two seconds with no fact in it.
+- **Time order.** Tell it in the order it happened, each sentence starting from when ("In May", "Two weeks later", "On Thanksgiving"). The only thing out of order is the first sentence.
+- **Same name every time.** Introduce each side once with its full name, then use one short name for it. No pronoun where two sides could be meant.
+- **Pace.** Measured on the first two episodes: the voice says about 3.2 words a second at speed 1.1 and pauses about 0.3 s after each sentence, so 40 seconds holds about 115 words. More sentences means more pauses; 12 full sentences carry more than 15 short ones. Voice speed 1.1, or 1.15 at most. Do not buy room by speeding up the voice. With the built-in voice, set `gap` to 0.15 to 0.3 s, and 0.45 s once, before the turn.
+
+The arc, with rough times. Every episode has all seven beats:
+
+| Beat | Time | What it does | Facts |
+|---|---|---|---|
+| 1 Hook | 0 to 4 s | The whole story in one sentence, with the contradiction and one number in it | 2 |
+| 2 Setup | 4 to 9 s | Who, what, since when. The one piece of background a stranger needs | 2 to 3 |
+| 3 Build | 9 to 24 s | The events in time order, one per sentence, each with its date. 5 to 7 sentences | 6 to 8 |
+| 4 Turn | 24 to 29 s | The event that undoes the ones before it. The longest pause sits just before this | 2 |
+| 5 Now | 29 to 34 s | Where it stands today: each side's latest position, with this week's date | 2 to 3 |
+| 6 Stakes or next | 34 to 38 s | What it costs (a number) or the next dated thing: a hearing, a deadline, a vote | 1 to 2 |
+| 7 Lie down | 38 to 40 s | The sign-off, then the outro | 0 |
+
+Jokes still come from the same three places (below). Density is not a reason to drop them: the flat facts next to each other are the joke, and the aside goes right after the turn.
+
+In `script.json` each sentence lists what it says and shows, so the count is checked and the choreography step knows what text to put up:
+
+```json
+{"id": "s3", "text": "In April, Pakistan brokered a two-week ceasefire.", "gap": 0.2,
+ "facts": ["April: ceasefire agreed", "two weeks long", "Pakistan mediated"],
+ "screen": ["calendar APR 8", "chip: talks held in Islamabad"]}
+```
+
+A full example with 21 spoken and 11 shown facts in 114 words: `docs/example_dense_script.json` (the Iran story rewritten to this standard, from the same `sources.md`).
+
+`python3 tools/script_check.py <name>` counts words, facts and estimated length, flags sentences with no fact, too many numbers or a banned phrase, and fails under 16 spoken or 8 screen facts. Every entry in `facts` and `screen` must be a row in `sources.md`. Every `screen` entry must appear in `Episode.tsx`.
 
 **Where the jokes come from**
 - The facts themselves, stated flat. If an institution contradicted itself, say both things next to each other and stop.
@@ -149,6 +189,8 @@ Free plan terms (as of Nov 2026): non-commercial use only, and ElevenLabs asks f
 ---
 
 ## 5. Visual check (step 6)
+
+Check every `screen` fact from `script.json` is in the frames: readable at phone size, 6 words or fewer, clear of the caption and the hat, up for at least 1.5 s.
 
 `python3 tools/sheet.py <name>` renders a frame near the start and end of every sentence. Open every sheet and look for:
 - text or stickers cut off at an edge, or overlapping each other
@@ -261,8 +303,8 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 - Search first, always. News moves; do not write from memory.
 - Use at least two independent sources per fact; prefer the primary one (the company statement, the filing, the transcript) plus one major outlet.
-- Write a dated timeline before writing the script. The script is the timeline with most of it cut.
-- Record in `src/episodes/<name>/sources.md`: each fact used in the script, its date, and the link.
+- Write a dated timeline of 30 or more facts before writing the script: every date, figure, name, vote count, quote and document title you can source. The script says the best 16 or more and shows 8 or more others. A thin timeline makes a thin episode; if the story does not yield 30 facts, pick another story.
+- Record in `src/episodes/<name>/sources.md`: each fact said or shown, its date, and the link. Exact figures here, rounded ones in the narration.
 - If sources disagree, leave the fact out or say who says what.
 - Re-check the day of publishing that nothing changed (a reversal, a correction, a new date).
 - Pick stories where an institution did something contradictory, absurd or self-defeating. Skip tragedies, crimes against people, and anything where the only joke would be someone's private life.
@@ -287,6 +329,8 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **Vertical frames are narrow.** Big words overflow: check width before choosing a size. When he falls, set `px` so head and feet both stay in frame.
 - **Zoom and shake can show past the edge of a set.** `camTransform` now clamps and overscans; keep using it through `Short`.
 - **Different voices have different gaps.** Cues near a cut need `Math.min(..., cut - 0.05)`.
+- **The Iran episode was liked but thin on information** (about 11 spoken facts). The owner asked for far more facts in the same forty seconds with a clear arc, and to keep the lying-down ending. Section 2, "Density and arc", and `tools/script_check.py` are the result.
+- **Text inside speech bubbles and on documents overflows.** Source lines of more than about 25 characters ran past the bubble edge, and the hat covered a quote at the bottom of a board. Keep source lines short and put quotes in the top two thirds of the display zone.
 - **The first test was landscape, long-winded and had a robotic voice.** The owner wants Shorts format, a tired deadpan host, big captions, detailed sets.
 
 ## 11. Roadmap (open items)
