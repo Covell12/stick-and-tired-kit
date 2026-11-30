@@ -7,4 +7,4 @@ Before writing a script or touching an episode:
 2. Read `GUIDE.md` from top to bottom. It holds the workflow, the script rules (how not to sound machine-written), the pronunciation and audio-check procedure, the ElevenLabs steps, the animation style, the kit reference, the lessons already learned and the open items.
 3. Follow the workflow table in section 1 step by step, including every check. Do not render before reading `voice_report.txt` and looking at the contact sheets.
 4. Do not change the approved style (section 4, "house style") unless the owner asks.
-5. Never upload without the owner's yes for that video.
+5. Upload each finished, checked episode to YouTube as **Private** without asking first (owner's standing instruction, Nov 29, 2026; steps in GUIDE.md section 7). Never make a video Public or Unlisted, and never schedule one, without the owner's yes for that video.

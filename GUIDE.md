@@ -30,8 +30,8 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 | 5 | Choreograph | `src/episodes/<name>/Episode.tsx` | Section 4 rules. `npx tsc` passes. |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
 | 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
-| 8 | Upload | `bash tools/upload_copy.sh <name>`, then section 7 | Owner's yes for that video first. Saved as Private; owner told the title and settings |
-| 9 | Publish | Section 7 step 9 | Separate yes from the owner |
+| 8 | Upload as Private | `bash tools/upload_copy.sh <name>`, then section 7 | No need to ask first. Saved as Private; owner told the title and settings |
+| 9 | Publish | Section 7 step 9 | Only on the owner's yes for that video |
 
 ---
 
@@ -211,7 +211,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 Tested end to end on Nov 29, 2026 with the Nvidia episode. Channel: **Stick and Tired**, Studio address `https://studio.youtube.com/channel/UCBebQYuatkWCqYg-h3N5PHQ`. The owner must be signed in to that channel in Chrome.
 
 **Rules**
-- Do not upload a video until the owner has said yes for that video.
+- A finished, checked episode is uploaded as Private without asking first (owner's standing instruction, Nov 29, 2026).
 - **Every upload is saved as Private** (owner's standing instruction, Nov 29, 2026). Claude never sets Public or Unlisted and never schedules; the owner makes a video public, or tells Claude to for that video.
 - **ElevenLabs credit goes in the description only, not in the title** (owner's decision, Nov 29, 2026, for all videos after the first). Note for the owner: the free ElevenLabs plan's terms ask for "elevenlabs.io" in the title; the Starter plan removes that requirement.
 - The audience, paid-promotion and AI-use answers are the owner's statements to YouTube. Report what was selected every time so they can correct it.
@@ -295,7 +295,7 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
 - Listen-test of the chosen sounds in `tools/sfx_pack.py` (they were picked by file name).
 - YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), custom thumbnails, playlists, and uploading a full-quality file.
-- ElevenLabs plan: free for now (non-commercial, title credit). Move to Starter before monetizing.
+- ElevenLabs plan: free for now (non-commercial; its terms ask for a title credit, which the owner has chosen to put in the description). Move to Starter before monetizing.
 - More sets and props as stories need them (courtroom, office desk, airport, podium close-up). Add them to `backgrounds.tsx` / `props.tsx` and to `src/Gallery.tsx`, then `python3 tools/gallery.py`.
 
 ## 12. Known limits
