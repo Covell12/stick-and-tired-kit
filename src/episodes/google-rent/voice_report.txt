@@ -1,0 +1,26 @@
+imported elevenlabs.mp3   duration 41.79s   words 116  (180 words/min)
+
+s1     0.35   5.84  Google pays Elon Musk's SpaceX nine hundred twenty million dollars a month. In rent.
+s2     6.11  10.34  It's renting computer chips: a hundred ten thousand of them, to run its A.I.
+s3    10.75  13.80  The deal came out in June, a week before SpaceX went public.
+s4    14.11  17.14  Payments began in October and run to mid twenty twenty-nine.
+s5    17.47  19.14  Google calls that short-term.
+s6    19.39  20.89  My phone contract is shorter.
+s7    21.23  25.72  Google makes its own A.I. chips, and is spending a hundred eighty billion this year on its own.
+s8    26.03  28.58  It rents anyway, from a company it partly owns.
+s9    28.83  31.76  That stake is worth over a hundred billion dollars.
+s10   31.79  34.83  On Saturday, Musk said Google wants to rent even more.
+s11   35.15  37.34  Google hasn't said a word.
+s12   37.63  38.86  I'm going to go lie down.
+
+heard back (whole recording):
+  Google pays Elon Musk's SpaceX$920 million a month. In rent? It's renting computer chips, 110,000 of them, to run its AI. The deal came out in June, a week before SpaceX went public. Payments began in October and run to mid-2029. Google calls that short term. My phone contract is shorter. Google makes its own AI chips and is spending$180 billion this year on its own. It rents anyway, from a company it partly owns. That stake is worth over$100 billion. On Saturday, Musk said Google wants to rent even more. Google hasn't said a word. I'm going to go lie down.
+
+!! WARNING [s1]: script vs heard: nine hundred twenty -> 920
+!! WARNING [s1]: script vs heard: dollars -> (nothing)
+!! WARNING [s2]: script vs heard: a hundred ten thousand -> 110000
+!! WARNING [s4]: script vs heard: twenty twenty nine -> 2029
+!! WARNING [s7]: script vs heard: a hundred eighty -> 180
+!! WARNING [s9]: script vs heard: a hundred -> 100
+!! WARNING [s9]: script vs heard: dollars -> (nothing)
+WARNINGS: 7

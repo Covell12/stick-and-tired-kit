@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {DEF, Pose, Tracks} from './kit/anim';
 import {act, POSE} from './kit/acts';
-import {Boardroom, Capitol, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
+import {Boardroom, Capitol, LaunchPad, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
 import {Arrow, BigWord, C, Calendar, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SpeechBubble, Stamp, Txt} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
 
@@ -17,7 +17,7 @@ const Label: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, 
 
 export const Gallery: React.FC<{page: string}> = ({page}) => {
   const names = Object.keys(POSE).filter((n) => !['rest', 'stand', 'neutralFace'].includes(n));
-  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
+  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['LaunchPad', <LaunchPad t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>

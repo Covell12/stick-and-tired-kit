@@ -250,3 +250,19 @@ export const Meter: React.FC<{w: number; h?: number; p: number; color?: string; 
     <rect x={5} y={-h / 2 + 5} width={Math.max(h - 10, (w - 10) * clamp(p))} height={h - 10} rx={h / 2 - 5} fill={color} />
   </g>
 );
+/** Soft pool of light behind the host so he stays readable on a dark set. Draw it after the set and before the Stickman: <Spotlight x={p.px} /> */
+export const Spotlight: React.FC<{x: number; ground?: number; strength?: number}> = ({x, ground = 1400, strength = 0.3}) => (
+  <g>
+    <defs><radialGradient id="spotG"><stop offset="0" stopColor="#fff" stopOpacity={strength} /><stop offset="0.6" stopColor="#fff" stopOpacity={strength * 0.45} /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+    <ellipse cx={x} cy={ground - 380} rx={330} ry={560} fill="url(#spotG)" /><ellipse cx={x} cy={ground + 6} rx={260} ry={44} fill="url(#spotG)" />
+  </g>
+);
+/** Computer chip, about 200 px wide, origin at its centre */
+export const Chip: React.FC<{color?: string; label?: string}> = ({color = C.green, label}) => (
+  <g>
+    {[-60, -20, 20, 60].map((k) => <g key={k}><rect x={k - 7} y={-112} width={14} height={224} fill="#c9a227" stroke={INK} strokeWidth={4} /><rect x={-112} y={k - 7} width={224} height={14} fill="#c9a227" stroke={INK} strokeWidth={4} /></g>)}
+    <rect x={-90} y={-90} width={180} height={180} rx={16} fill={color} stroke={INK} strokeWidth={8} />
+    <rect x={-52} y={-52} width={104} height={104} rx={8} fill="#1a2032" stroke={INK} strokeWidth={5} />
+    {label && <Txt y={12} size={34} fill="#fff">{label}</Txt>}
+  </g>
+);

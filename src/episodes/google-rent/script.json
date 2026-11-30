@@ -1,0 +1,124 @@
+[
+ {
+  "id": "s1",
+  "text": "Google pays Elon Musk's SpaceX nine hundred twenty million dollars a month. In rent.",
+  "facts": [
+   "Google pays SpaceX",
+   "$920 million a month"
+  ],
+  "screen": [
+   "chip: about $350 a second"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "It's renting computer chips: a hundred ten thousand of them, to run its A.I.",
+  "facts": [
+   "about 110,000 chips",
+   "for Google's AI"
+  ],
+  "screen": [
+   "label: Nvidia GPUs",
+   "label: for Gemini Enterprise"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "The deal came out in June, a week before SpaceX went public.",
+  "facts": [
+   "disclosed in June",
+   "a week before the SpaceX IPO"
+  ],
+  "screen": [
+   "calendar JUN 5",
+   "chip: IPO aimed at a $1.75 trillion valuation"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Payments began in October and run to mid twenty twenty-nine.",
+  "facts": [
+   "payments from October 2026",
+   "until June 2029"
+  ],
+  "screen": [
+   "chip: 33 months",
+   "chip: about $30 billion in all"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Google calls that short-term.",
+  "facts": [
+   "Google describes it as short-term bridge capacity"
+  ],
+  "screen": [
+   "quote: 'short-term ... bridge capacity'"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "My phone contract is shorter.",
+  "aside": true
+ },
+ {
+  "id": "s7",
+  "text": "Google makes its own A.I. chips, and is spending a hundred eighty billion this year on its own.",
+  "facts": [
+   "Google has its own AI chips",
+   "over $180 billion of spending this year"
+  ],
+  "screen": [
+   "label: its chips are called TPUs",
+   "chip: $180B+ committed in 2026"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "It rents anyway, from a company it partly owns.",
+  "facts": [
+   "rents despite its own capacity",
+   "Google owns a stake in SpaceX"
+  ],
+  "screen": [
+   "label: SpaceX trades as SPCX"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "That stake is worth over a hundred billion dollars.",
+  "facts": [
+   "stake valued above $100 billion"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s10",
+  "text": "On Saturday, Musk said Google wants to rent even more.",
+  "facts": [
+   "Saturday Nov 28",
+   "Musk said it on X",
+   "Google interested in more compute"
+  ],
+  "screen": [
+   "quote: 'has expressed interest in renting more compute from us'",
+   "label: 1:52 AM, Nov 28"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "Google hasn't said a word.",
+  "facts": [
+   "no comment or deal announced by Google"
+  ],
+  "screen": [
+   "chip: the other big tenant, Anthropic, pays $1.25B a month"
+  ]
+ },
+ {
+  "id": "s12",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

@@ -176,6 +176,7 @@ Set log (add a row per episode):
 | iran | full colour | Street, Newsroom, PressRoom | none |
 | rename-ai | full colour | Street, Newsroom, PressRoom, Capitol | none |
 | openai-limits | black and white sets, facts and host in colour | Street, ServerRoom, Newsroom, Boardroom | `ServerRoom` |
+| google-rent | cold washed-out blue indoors and on the street, launch pad in full colour | Street, ServerRoom, LaunchPad (twice), TradingFloor | `LaunchPad` (rocket lifts off with `liftoff`) |
 
 **Motion** (owner, Nov 30, 2026: "more dynamics")
 
@@ -266,11 +267,13 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `PressRoom` | backdrop board x 110-970, y 210-760 | podium at `podiumX`, camera flashes |
 | `TradingFloor` | chart screen x 100-980, y 210-740 | `tape` text scrolls |
 | `ServerRoom` | wall monitor x 120-960, y 220-720 | data centre racks with blinking lights, cable tray (added by openai-limits) |
+| `LaunchPad` | jumbotron x 120-960, y 220-720 | dusk launch site, rocket and gantry on the right (host at px 620 or less), `liftoff` time launches the rocket (added by google-rent) |
 | `Mono` | wrapper, not a set | `<Mono amount contrast tint tintOpacity>` draws the set inside it in black and white; coloured content goes after it |
 | `Rays` | whole frame | plain backdrop for end cards |
 
 **Props** — `src/kit/props.tsx`
 - Text: `Txt`, `BigWord` (sticker headline), `Pill` (label), `Stamp` + `slam()` (stamp hitting paper), `SpeechBubble`
+- Light and objects added Nov 30: `Spotlight` (soft light behind the host on a dark set; draw it after the set), `Chip` (computer chip with a label)
 - Alive: `Float` (wrap anything that stays on screen), `CountUp` (number that counts to its value), `Meter` (bar that fills)
 - Objects: `Calendar` (with `flip`), `Phone` (rings), `Mug`, `Magnifier`, `Popcorn`, `Mic`, `LineChart`, `Arrow`
 - Effects: `Pop` (anything popping in/out), `Confetti`, `Particles`, `Dust`, `Burst`, `SpeedLines`, `Stars`, `Questions`, `Zzz`, `Wipe`
@@ -335,13 +338,13 @@ Things that cost time in the first run (skip them now):
 - Typing `#` in the description opens a hashtag list over the form. One space closes it.
 - The Next and Save buttons sit in the same place at the bottom right of the dialog; Back appears to their left from the second step on.
 - The Chrome window can change size during the upload, which moves Next and Save. Take a screenshot before the final Save click and click where the button is in that screenshot.
-- The owner has been renaming videos to shorter titles when publishing ("Trump renamed AI..."). Aim for a title of about five words.
+- Titles: section 7b. No fixed word count.
 
 YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
 
 ### 7b. Titles and thumbnails (owner, Nov 30, 2026: "really good and clickbait")
 
-**Titles.** The owner renames videos when publishing: "Trump renamed AI...", "ChatGPT just got downgraded". Write titles like those: three to five words, a plain claim about a name people know, present or just-past tense, no colon, no "explained". The title must be true. "Downgraded" is fair for a product that now runs out sooner; "ChatGPT is dead" is not.
+**Titles.** Write the title most likely to be clicked that is still true of the video. There is no fixed length; under 60 characters so it is not cut off. Lead with the name people know and the surprising fact or number, as in `Nvidia's CEO quit and came back in 11 days` and `OpenAI fixed a bug. ChatGPT now runs out 40% sooner.` The owner sometimes renames a video when publishing ("Trump renamed AI...", "ChatGPT just got downgraded"); that is the owner's call and not a rule for the kit (owner, Nov 30, 2026). The title and the thumbnail headline should say two different things.
 
 **Thumbnails.** `src/episodes/<name>/thumb.tsx` holds one `<Thumb>`; `bash tools/thumb.sh <name>` writes `out/<name>_thumb.jpg` (1080x1920) and `out/<name>_thumb_small.jpg` (stamp size). Look at both.
 - **Headline: two or three lines, one or two words a line, nine words at most.** It says the strangest true thing in the story, and it is different from the title so the pair says two things: title "ChatGPT just got downgraded", thumbnail "THE FIX COST YOU 40%".
@@ -352,7 +355,9 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **Curiosity, not lies.** Leave out the answer, never state something false. No invented quotes, no "BANNED" unless it is, no real person's face, nothing a viewer would feel tricked by after watching. YouTube removes misleading thumbnails, and viewers who feel tricked swipe away, which hurts the video more than a duller thumbnail would.
 - If the small copy cannot be read, cut words until it can.
 
-**Putting it on the video.** Custom Shorts thumbnails work on this channel (seen Nov 30: the details page has "Thumbnail > Upload file" and a hidden file input). Uploading one has not been done yet; the first time, check the result on the Shorts tab.
+Every new episode gets a custom thumbnail, uploaded with the video. The first four episodes keep the frames they have (owner, Nov 30, 2026).
+
+**Putting it on the video.** BLOCKED until the owner verifies the channel (tried Nov 30 on google-rent). The Upload file button and its input (`#file-loader`) are on the page and the file reaches the input, but Studio drops it without a message. Settings > Channel > Feature eligibility shows "Intermediate features" (which include custom thumbnails) as Eligible, not Enabled; turning them on needs a one-time phone verification that only the owner can do. Until then, make the thumbnail anyway, send it to the owner with the video, and say it is not on the video. After verification, do this and check the Thumbnail box shows the picture before going on:
 - New upload: in the Details step, `find` "Thumbnail Upload file input", then `file_upload` with `out/<name>_thumb.jpg` (alone, origin `https://studio.youtube.com`) before clicking Next.
 - Existing video: `https://studio.youtube.com/video/<id>/edit`, same `find` and `file_upload`, then Save at the top right. A video that is already Public needs the owner's yes before its thumbnail or title is changed.
 
@@ -387,6 +392,9 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **Zoom and shake can show past the edge of a set.** `camTransform` now clamps and overscans; keep using it through `Short`.
 - **Different voices have different gaps.** Cues near a cut need `Math.min(..., cut - 0.05)`.
 - **The Iran episode was liked but thin on information** (about 11 spoken facts). The owner asked for far more facts in the same forty seconds with a clear arc, and to keep the lying-down ending. Section 2, "Density and arc", and `tools/script_check.py` are the result.
+- **google-rent is the reference for motion**: 9.1% average change and 4% still, against about 5% and 20 to 29% for the three before it. What did it: five walks, counting numbers, a rocket launch, camera pans, `Float` on every sticker.
+- **Long numbers get clipped by a camera punch-in.** `$920,000,000` at size 112 ran off both edges once the camera zoomed. Keep a line under 840 px wide and the punch-in at 1.13 or less when wide text is up.
+- **One broken episode stops every render**, the gallery included: a freshly scaffolded episode fails until its `timing.json` exists and its cue words match. Voice and choreograph it before running `gallery.py`.
 - **Episodes two to four had half the motion of the first.** The owner asked for more dynamics. Cause: one spot per scene and poses instead of moves. Section 4 (Motion), the movement moves and `tools/motion_check.py` are the fix.
 - **The first thumbnail layout hid his face** behind the headline because his head height was guessed. `Thumb` now places the face from the measured head height (372 px above the ground at scale 1).
 - **A black host on a dark set is hard to see.** In the black-and-white ServerRoom his body and legs nearly vanish against the racks. When a set is dark, keep the area behind him mid-grey or lighter, or lower `contrast` on `<Mono>`.

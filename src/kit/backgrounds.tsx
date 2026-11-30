@@ -274,6 +274,56 @@ export const ServerRoom: React.FC<{t: number; children?: React.ReactNode}> = ({t
   );
 };
 
+/** Rocket launch site at dusk: a jumbotron on a truss (screen area x 120-960, y 220-720; children are drawn on it), a rocket and gantry on the right
+ *  (keep the host at px 620 or less while the rocket is there), twinkling stars, a blinking tower light, steam at the pad.
+ *  liftoff = time the rocket launches: it climbs out of frame with flame and smoke (put a shake of 20 and a long whoosh there).
+ *  Added for the google-rent episode. */
+export const LaunchPad: React.FC<{t: number; liftoff?: number; children?: React.ReactNode}> = ({t, liftoff, children}) => {
+  const u = liftoff === undefined ? -1 : t - liftoff, up = u > 0 ? 900 * u * u + 60 * u : 0, rumble = u > -0.5 && u < 0.6 ? 4 * Math.sin(t * 90) : 0;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="dusk8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#16204a" /><stop offset="0.55" stopColor="#5b4a8a" /><stop offset="0.8" stopColor="#f08a5d" /><stop offset="1" stopColor="#ffd28a" /></linearGradient>
+        <linearGradient id="flame8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff6c2" /><stop offset="0.4" stopColor="#ffc93c" /><stop offset="1" stopColor="#e23e3e" stopOpacity="0" /></linearGradient>
+      </defs>
+      <rect width={1080} height={GROUND} fill="url(#dusk8)" />
+      {Array.from({length: 40}).map((_, i) => <circle key={i} cx={rnd('sx' + i) * 1080} cy={rnd('sy' + i) * 760} r={2 + rnd('sr' + i) * 3} fill="#fff" opacity={0.35 + 0.5 * Math.abs(Math.sin(t * (0.8 + rnd('sp' + i)) + i))} />)}
+      <circle cx={170} cy={130} r={52} fill="#fff7dc" stroke={INK} strokeWidth={6} /><circle cx={190} cy={118} r={44} fill="#16204a" opacity={0.55} />
+      <path d={`M0 1250 Q180 1130 360 1220 T720 1190 T1080 1230 V${GROUND} H0Z`} fill="#3a2f5e" />
+      {/* jumbotron on a truss */}
+      {[190, 890].map((x) => <g key={x}><rect x={x - 14} y={744} width={28} height={GROUND - 744} fill="#4a556f" stroke={INK} strokeWidth={6} />{Array.from({length: 8}).map((_, i) => <line key={i} x1={x - 14} y1={760 + i * 80} x2={x + 14} y2={800 + i * 80} stroke={INK} strokeWidth={4} />)}</g>)}
+      <rect x={96} y={196} width={888} height={548} rx={22} fill="#0b0f1a" stroke={INK} strokeWidth={10} />
+      <rect x={120} y={220} width={840} height={500} rx={8} fill={C.paper} stroke={INK} strokeWidth={5} />
+      {children}
+      {/* gantry */}
+      <g>
+        <rect x={930} y={800} width={70} height={GROUND - 800} fill="#7a8399" stroke={INK} strokeWidth={7} />
+        {Array.from({length: 7}).map((_, i) => <path key={i} d={`M930 ${810 + i * 84} L1000 ${894 + i * 84} M1000 ${810 + i * 84} L930 ${894 + i * 84}`} stroke={INK} strokeWidth={5} />)}
+        <rect x={868} y={930} width={66} height={16} fill="#7a8399" stroke={INK} strokeWidth={5} opacity={u > 0 ? 0.35 : 1} />
+        <circle cx={965} cy={786} r={13} fill={C.red} stroke={INK} strokeWidth={5} opacity={Math.sin(t * 5) > 0 ? 1 : 0.25} />
+      </g>
+      {/* rocket */}
+      {up < 1700 && (
+        <g transform={`translate(${rumble} ${-up})`}>
+          {u > -0.15 && <path d={`M778 1330 Q820 ${1470 + 120 * Math.sin(t * 40) + Math.min(260, Math.max(0, u + 0.15) * 900)} 862 1330Z`} fill="url(#flame8)" />}
+          <path d="M770 1330 V900 Q770 800 820 760 Q870 800 870 900 V1330Z" fill="#fff" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+          <path d="M772 890 Q775 805 820 764 Q865 805 868 890Z" fill={C.red} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <circle cx={820} cy={980} r={26} fill="#8fd0ff" stroke={INK} strokeWidth={7} />
+          <rect x={770} y={1110} width={100} height={26} fill={C.blue} stroke={INK} strokeWidth={5} />
+          <path d="M770 1210 L720 1340 H770Z M870 1210 L920 1340 H870Z" fill={C.red} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        </g>
+      )}
+      {/* pad, steam and launch smoke */}
+      <rect y={GROUND} width={1080} height={520} fill="#6b7280" />
+      {Array.from({length: 6}).map((_, i) => <line key={i} x1={0} y1={GROUND + 60 + i * i * 14} x2={1080} y2={GROUND + 60 + i * i * 14} stroke="#565d6b" strokeWidth={5} />)}
+      <rect x={690} y={1340} width={260} height={60} fill="#4a556f" stroke={INK} strokeWidth={7} />
+      {Array.from({length: 5}).map((_, i) => { const ph = mod(t * 0.5 + i * 0.2, 1); return <circle key={i} cx={720 + i * 50 + 20 * Math.sin(i * 3 + t)} cy={1345 - ph * 90} r={16 + ph * 26} fill="#fff" opacity={0.4 * (1 - ph)} />; })}
+      {u > -0.1 && u < 3 && Array.from({length: 16}).map((_, i) => { const k = Math.min(1, (u + 0.1) / 1.2), a = rnd('sm' + i); return <circle key={i} cx={820 + (a - 0.5) * 900 * k} cy={1370 - rnd('sn' + i) * 160 * k} r={50 + 90 * k * rnd('so' + i)} fill="#f4f4f4" stroke={INK} strokeWidth={4} opacity={Math.max(0, 0.95 - u * 0.33)} />; })}
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+    </g>
+  );
+};
+
 /** Colour treatment for a whole set: wrap the set in <Mono> to draw it in black and white (amount 1) or washed out (0.5).
  *  Put the coloured things (screen content, props, the host) OUTSIDE the wrapper, drawn after it, so they keep their colour.
  *  tint lays a flat colour over the grey set (e.g. tint="#2b4bd8" tintOpacity={0.18} for a cold look). */
