@@ -17,10 +17,10 @@ export const DEF: Pose = {
   px: 540, hy: 142, rot: 0, lean: 0, tilt: 0, face: 0.6,
   a1: -0.3, a2: -0.15, b1: 0.3, b2: 0.15,
   lfx: -32, lfy: 142, rfx: 32, rfy: 142,
-  eo: 1, lx: 0, ly: 0, mo: 0, smile: 1, xe: 0, wink: 0, brow: 0, sq: 0,
+  eo: 1, lx: 0, ly: 0, mo: 0, smile: 1, xe: 0, wink: 0, brow: 0, sq: 0, kn: 0,
 };
 export const REST = {a1: -0.3, a2: -0.15, b1: 0.3, b2: 0.15};
-export const STAND = {hy: 142, lfx: -32, lfy: 142, rfx: 32, rfy: 142, rot: 0, lean: 0, tilt: 0};
+export const STAND = {hy: 142, lfx: -32, lfy: 142, rfx: 32, rfy: 142, rot: 0, lean: 0, tilt: 0, kn: 0};
 
 /** Keyframe tracks: one list of [time, value, ease] per pose parameter. */
 export class Tracks {
@@ -66,7 +66,7 @@ export function runPose(phase: number): Pose {
   const L = foot(p), R = foot(p + 0.5);
   const sw = Math.cos(2 * Math.PI * (p - 0.08));
   return {
-    hy, lean: 0.32, tilt: -0.12 + 0.04 * Math.sin(4 * Math.PI * p), face: 1,
+    hy, lean: 0.32, tilt: -0.12 + 0.04 * Math.sin(4 * Math.PI * p), face: 1, kn: 1,
     lfx: L.x, lfy: hy - L.lift, rfx: R.x, rfy: hy - R.lift,
     a1: -1.0 * sw + 0.1, a2: -1.0 * sw + 0.1 + 1.55, b1: 1.0 * sw + 0.1, b2: 1.0 * sw + 0.1 + 1.55,
     eo: 1.15, sq: 0.06 * Math.cos(4 * Math.PI * (p - 0.18)),

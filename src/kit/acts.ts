@@ -34,7 +34,7 @@ export const POSE = {
   holdTray: {a1: -0.45, a2: 1.35, b1: 0.8, b2: 1.5, lean: -0.05}, // popcorn bucket in handA, b ready to munch
   magnifyUp: {a1: -0.4, a2: 0.5, b1: 2.45, b2: 2.95, lean: 0.12, tilt: -0.2, eo: 1.2, brow: -1, ly: -1}, // handB = <Magnifier/>
   waveHi: {b1: 2.1, b2: 2.6, tilt: 0.12, smile: 1.6, mo: 0.5},
-  lying: {rot: -1.38, hy: 18, lean: 0, tilt: 0, a1: 1.9, a2: 2.4, b1: 1.2, b2: 0.9, lfx: 60, lfy: 130, rfx: 95, rfy: 120},
+  lying: {rot: -1.38, hy: 18, lean: 0, tilt: 0, a1: 1.9, a2: 2.4, b1: 1.2, b2: 0.9, lfx: 60, lfy: 130, rfx: 95, rfy: 120, kn: 1},
 } satisfies Record<string, Pose>;
 
 const FEET = (hy: number) => ({hy, lfy: hy, rfy: hy});
@@ -78,7 +78,7 @@ export const act = {
   scratch(P: Tracks, t: number, dur = 0.8) { P.K(t + 0.3, {...POSE.scratchHead, b1: 0.3, b2: 0.15, ly: 0}); for (let i = 0; 0.5 + i * 0.22 < dur; i++) P.K(t + 0.5 + i * 0.22, {a2: i % 2 ? -2.8 : -2.55}, 'io'); },
   /** end of a run: slides to a stop (0.6 s). Use at the moment runUntil ends; pair with Dust + skid sound */
   skid(P: Tracks, t: number) {
-    P.K(t + 0.06, {hy: 116, lean: -0.34, lfx: 30, lfy: 116, rfx: 98, rfy: 116, a1: -1.6, a2: -2.0, b1: 1.6, b2: 2.0, eo: 1.5, face: 0.8, mo: 0.7, tilt: 0}, 'lin');
+    P.K(t + 0.06, {kn: 1, hy: 116, lean: -0.34, lfx: 30, lfy: 116, rfx: 98, rfy: 116, a1: -1.6, a2: -2.0, b1: 1.6, b2: 2.0, eo: 1.5, face: 0.8, mo: 0.7, tilt: 0}, 'lin');
     P.H(t + 0.32, 'hy', 'lean', 'lfx', 'lfy', 'rfx', 'rfy', 'a1', 'a2', 'b1', 'b2', 'eo', 'mo');
     P.K(t + 0.64, {...STAND, ...REST, eo: 1, mo: 0, face: 0.3});
   },

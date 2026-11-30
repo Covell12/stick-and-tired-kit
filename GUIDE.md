@@ -176,7 +176,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 - Poses (`POSE.x`): rest, stand, neutralFace, lookUp, lookCam, lookLeft, lookRight, presentUp, pointRight, pointLeft, fingerUp, armsCrossed, smug, shock, ohNo, handOnCheek, think, scratchHead, shrug, cheer, weary, facepalm, holdOut, sip, holdTray, magnifyUp, waveHi, lying.
 - Moves (`act.x(P, time, ...)`): hop, nod, headShake, shock, doubleTake, spitTake, faint, twitch, getUp, jumpTo, munch, wave, scratch, skid, sleep.
 - Keys: `P.K(time, pose, ease)` moves INTO the pose by `time`; `P.H(time)` holds until `time`. Keys must be added in time order (an error tells you if not).
-- Pose parameters: `px` feet x · `hy` hip height (142 standing) · `rot` whole-body rotation · `lean` · `tilt` head · `face` -1..1 which way he faces · arms `a1 a2 b1 b2` (0 down, 1.57 right, 3.14 up, negative left) · feet `lfx lfy rfx rfy` · face `eo` eyes (1 normal, 1.8 wide, <0.3 closed) `lx ly` gaze `mo` mouth `smile` `brow` `wink` `xe` (X eyes).
+- Pose parameters: `px` feet x · `hy` hip height (142 standing) · `rot` whole-body rotation · `lean` · `tilt` head · `face` -1..1 which way he faces · arms `a1 a2 b1 b2` (0 down, 1.57 right, 3.14 up, negative left) · feet `lfx lfy rfx rfy` · `kn` leg direction (0 = standing, legs bow outwards; 1 = both legs turned right for running or lying; -1 = both left) · face `eo` eyes (1 normal, 1.8 wide, <0.3 closed) `lx ly` gaze `mo` mouth `smile` `brow` `wink` `xe` (X eyes).
 
 **Sets** — `src/kit/backgrounds.tsx` (all 1080x1920, floor at 1400)
 | Set | Content area (children are drawn there) | Notes |
@@ -234,6 +234,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 - **Dots in abbreviations become pauses** with the built-in voice ("U.S."). The lexicon handles it.
 - **Short weak words at the start of a sentence get swallowed** ("It took", "They said", "That starts"). The heard-back check catches it; reword.
 - **Machine-sounding script lines** the owner rejected: "Moral of the story?", "Never say never", "Resigned. Ruled out. Rehired." Section 2 lists the patterns.
+- **Legs snapped from one side to the other** whenever he turned his head, because knee and foot direction followed the face. Legs now ignore the face: they follow `kn`, which changes smoothly. Do not tie leg direction to `face` again.
 - **Constant body wobble looked bad.** Lines are steady now. Do not turn `boil` or `idle` up.
 - **A sine-wave run cycle looked awful.** Use `runPose` (posed, foot locked to the ground) with the background scrolling at the matching speed.
 - **The hat adds height.** Hat top is near y 640; it will cover things at the bottom of the display zone.
@@ -244,7 +245,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 
 ## 11. Roadmap (open items)
 
-- Character motion: the owner says some movements still need smoothing. Ask which moments, then tune the `act` moves (durations and easing) so every episode benefits.
+- Character motion: the leg-snapping the owner reported is fixed. Ask after each episode whether any other movement looks rough, and fix it in the shared `act` moves so every episode benefits.
 - Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
 - Listen-test of the chosen sounds in `tools/sfx_pack.py` (they were picked by file name).
 - YouTube upload through Chrome: not built or tested yet. Plan: open YouTube Studio, upload `out/<name>.mp4`, set title (with elevenlabs.io while on the free plan), description with sources, "not made for kids" as appropriate, Shorts, and stop for the owner's yes before publishing.

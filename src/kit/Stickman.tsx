@@ -4,6 +4,9 @@ import {clamp, Pose, rnd} from './anim';
 export const INK = '#1b1b1f';
 const L1 = 78, BODY = 140, HR = 66;
 type Pt = [number, number];
+/** Which way a leg bends and its foot points: -1 left, +1 right. Standing (kn = 0) the legs bow outwards; kn = 1 turns both to the right
+ *  (running, lying), kn = -1 both to the left. It is a smooth value, so legs never snap from one side to the other. */
+export const legDir = (p: Pose, side: number) => { const kn = p.kn ?? 0; return side + (Math.sign(kn) - side) * Math.min(1, Math.abs(kn)); };
 
 /** Joint positions in the character's own space: feet on y=0, up is negative. */
 /** boil = hand-drawn line jitter in px (0 = steady lines, the default; 1.3 gives a sketchy wobble) */
@@ -18,7 +21,7 @@ export function rig(p: Pose, t: number, boil = 0) {
     const d = Math.hypot(fx, fy), d2 = clamp(d, 20, 2 * L1 - 0.5);
     if (d > 0) { fx = (fx * d2) / d; fy = (fy * d2) / d; }
     const base = Math.atan2(fy, fx), a = Math.acos(d2 / (2 * L1));
-    const kd = Math.abs(p.face) < 0.45 ? side : p.face > 0 ? 1 : -1;
+    const kd = legDir(p, side);
     const ang = base - a * kd * 0.999;
     return [[Math.cos(ang) * L1, Math.sin(ang) * L1], [fx, fy]];
   };
@@ -100,7 +103,7 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
   const st = {stroke: INK, strokeWidth: 15, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   const lying = p.rot < -0.5;
   const lift = clamp(1 - (p.hy - 150) / 200, 0.4, 1);
-  const fd = (p.face >= -0.45 ? 1 : -1) * 25, cr = Math.cos(p.rot), sr = Math.sin(p.rot);
+  const cr = Math.cos(p.rot), sr = Math.sin(p.rot);
   const fore = (e: Pt, h: Pt) => deg(Math.atan2(h[1] - e[1], h[0] - e[0]));
   const sq = 1 + p.sq;
   return (
@@ -109,12 +112,12 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
       <path d={noodle(R.sh, R.ae, R.ah)} {...st} />
       <circle cx={R.ah[0]} cy={R.ah[1]} r={10.5} fill={INK} />
       {handA && <g transform={`translate(${R.ah[0]} ${R.ah[1]})`}>{handA}</g>}
-      {([['lk', 'lf'], ['rk', 'rf']] as const).map(([k, f]) => (
+      {([['lk', 'lf', -1], ['rk', 'rf', 1]] as const).map(([k, f, side]) => { const fd = 25 * legDir(p, side); return (
         <g key={k}>
           <path d={noodle(R.hip, R[k], R[f])} {...st} />
           <line x1={R[f][0]} y1={R[f][1]} x2={R[f][0] + fd * cr} y2={R[f][1] + fd * sr} {...st} />
         </g>
-      ))}
+      ); })}
       <line x1={R.hip[0]} y1={R.hip[1]} x2={R.neck[0]} y2={R.neck[1]} {...st} />
       <g transform={`translate(${R.head[0]} ${R.head[1]}) rotate(${deg(R.ang)}) scale(${1 / sq} ${sq})`}>
         <circle r={HR} fill="#fff" stroke={INK} strokeWidth={12} />
