@@ -1,0 +1,22 @@
+imported elevenlabs_mike.mp3   duration 40.77s   words 110  (175 words/min)
+
+s1     0.35   5.06  So the CEO of Nvidia quit, was told he wasn't coming back, and then came back.
+s2     5.47   7.04  That took eleven days.
+s3     7.47   8.28  November twelfth.
+s4     8.67  11.41  Jensen Huang resigns after reports of affairs.
+s5    11.63  15.23  U.S. officials suspect one of the women has ties to Chinese intelligence.
+s6    15.63  16.56  November seventeenth.
+s7    16.99  19.39  The board says it does not intend to bring him back.
+s8    19.79  22.02  And they said it out loud. To investors.
+s9    22.35  25.60  Six days later, the same board votes to bring him back.
+s10   25.63  26.39  Unanimously.
+s11   26.75  29.95  President Trump says he talked to the board directly and indirectly.
+s12   30.27  31.89  I don't know what indirectly means either.
+s13   32.19  33.49  Congress wants to hear about it.
+s14   33.79  36.25  The first hearing is December first.
+s15   36.59  37.81  I'm going to go lie down.
+
+heard back (whole recording):
+  So the CEO of NVIDIA quit, was told he wasn't coming back, and then came back. That took 11 days. November 12th, Jensen Huang resigns after reports of affairs. US officials suspect one of the women has ties to Chinese intelligence. November 17th, the board says it does not intend to bring him back. And they said it out loud, to investors. Six days later, the same board votes to bring him back. Unanimously. President Trump says he talked to the board directly and indirectly. I don't know what indirectly means either. Congress wants to hear about it. The first hearing is December 1st. I'm going to go lie down.
+
+WARNINGS: 0

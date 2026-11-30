@@ -1,0 +1,19 @@
+{
+  "U.S.": "US",
+  "U.K.": "UK",
+  "U.N.": "UN",
+  "E.U.": "EU",
+  "A.I.": "AI",
+  "D.C.": "DC",
+  "vs.": "versus",
+  "Dr.": "Doctor",
+  "Mr.": "Mister",
+  "Inc.": "Inc",
+  "&": "and",
+  "_same_sound": [
+    [
+      "huang",
+      "hwang"
+    ]
+  ]
+}

@@ -1,0 +1,258 @@
+# Stick and Tired: episode guide
+
+Read this before making an episode. It is the rulebook for the channel and the manual for the kit.
+
+- Channel: **Stick and Tired** · handle **@stickandtiredtv** (set in `src/kit/brand.ts`)
+- Format: vertical Shorts, 1080x1920, 30 fps, 30 to 40 seconds
+- Host: one stickman. White round head, red bow tie, royal-blue hat with a gold band. He is tired of the news and says so.
+- Every episode ends the same way: he lies down and falls asleep under the channel name and handle (`<Outro>` + `act.sleep` + `<Zzz>`).
+
+---
+
+## 0. Start of a session
+
+1. Get the kit: clone `github.com/Covell12/stick-and-tired-kit` (attach the repo to the session with push access).
+2. `bash tools/setup.sh` once per workspace: installs packages and downloads the voice and speech-check models into `models/` (about 1.3 GB, from npm, PyPI and GitHub only).
+3. Read this guide. Look at `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` and watch or sample `docs/reference_episode_nvidia.mp4`: that is the approved look.
+4. Read section 10 (lessons already learned) so the same mistakes are not repeated.
+5. When an episode is finished and approved, commit and push it so the next session starts from it.
+
+Things only the owner can provide: the story choice if they have one, sign-in to ElevenLabs and YouTube in Chrome, a connected Downloads folder, and the yes for each upload.
+
+## 1. Workflow (do the steps in order; do not skip the checks)
+
+| # | Step | Command / file | Check before moving on |
+|---|------|----------------|------------------------|
+| 1 | Research the story | web search, 2+ independent sources; write them in `sources.md` | Every fact you will say has a source. Dates and numbers written down. |
+| 2 | New episode folder | `python3 tools/new_episode.py <name>` | Folder exists, episode is listed in `src/episodes/index.ts` |
+| 3 | Write the script | `src/episodes/<name>/script.json` | Section 2 rules. Read it out loud once. |
+| 4 | Voice it | ElevenLabs (section 3b), or built-in: `python3 tools/voice.py <name>` | **Read `voice_report.txt`. Section 3.** Redo until every warning is fixed or explained. |
+| 5 | Choreograph | `src/episodes/<name>/Episode.tsx` | Section 4 rules. `npx tsc` passes. |
+| 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
+| 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
+| 8 | Publish | Section 7 | Per-video approval from the owner |
+
+---
+
+## 2. Script rules
+
+The script is the part most likely to sound machine-written. It must sound like a tired, funny person telling a friend what happened.
+
+**Voice**
+- First person, spoken, plain words, contractions. He is worn out by the news, not excited by it.
+- Short sentences, one idea each. Aim for 85 to 110 words total, most sentences under 14 words.
+- Open with the whole story in one sentence. No greeting, no wind-up.
+- End on a specific fact or on him giving up ("I'm going to go lie down."). Never on a lesson.
+
+**Where the jokes come from**
+- The facts themselves, stated flat. If an institution contradicted itself, say both things next to each other and stop.
+- His reaction: one short deadpan aside per story beat at most ("I don't know what indirectly means either.").
+- The animation. Spit takes, fainting, the hat popping off. The narration stays dry while the picture does the silly part.
+
+**Never write** (these read as AI or as a hype channel)
+- Wind-ups and signposts: "buckle up", "let's dive in", "here's the thing", "here's where it gets weird", "but wait", "plot twist", "spoiler alert", "you won't believe"
+- A question he answers himself: "The result? Chaos." / "Moral of the story? ..."
+- Lists of three for rhythm, alliteration strings, rhymes: "Resigned. Ruled out. Rehired."
+- "It's not X, it's Y" reversals. Closing morals, summaries, calls to "stay tuned".
+- Hype adjectives: wild, insane, crazy, shocking, stunning, massive, bombshell.
+- A pun in every line. One in a whole episode is plenty, and the title already has one.
+- Explaining the joke.
+
+**Facts and fairness**
+- Say only what the sources say. Allegations stay allegations ("officials suspect", "according to").
+- Quotes on screen are real quotes, short, with who said it and when. Never invent a quote or put words in a real person's mouth.
+- Do not draw real people. Show documents, headlines, calendars, objects, and the host reacting.
+- Jokes aim at what institutions did, not at anyone's private life, family, looks or background.
+- Politics: report what was said and done, both directions treated the same. No verdicts.
+
+**Test before voicing**: read it aloud. Cut any sentence you would not say to a friend. If a line could open any video on any topic, cut it.
+
+---
+
+## 3. Pronunciation and the audio check
+
+The voice model reads exactly what it is given. Problems are found by reading the report, not by guessing.
+
+**Rules**
+- `text` is what the caption shows. Add `say` only when the voice needs different text.
+- Abbreviations with dots make the voice stop at each dot. `tools/lexicon.json` respells them for every episode ("U.S." → "US"). Add new ones there, not in each script.
+- Try the normal spelling first. Invented respellings often make things worse: "Hwong" was read as "aitch-wong", while plain "Huang" came out right.
+- Numbers: write them as words in `text` ("eleven", "December first").
+- A `say` must keep the same commas and colons as `text` (clauses are voiced one at a time).
+
+**`voice_report.txt` shows, per sentence**
+- `phonemes`: what the model will pronounce, in IPA. Check every name and unusual word here.
+- `heard back`: what a speech-recognition model heard. If a word is missing or different, the line is unclear to listeners too. Reword it.
+- `!! WARNING` lines: a dot that will be read as a pause, a word that will be spelled out letter by letter, a pause inside a clause, or a mismatch between script and what was heard.
+
+**What to do with a warning**
+- Dropped or changed word → reword the sentence (move the weak word away from the start, avoid "s" next to "s").
+- Name spelled differently but phonemes right → add the pair to `_same_sound` in `tools/lexicon.json`.
+- Pause inside a clause → remove the punctuation or abbreviation causing it.
+- A near-homophone the recogniser confuses ("said"/"set") with correct phonemes → acceptable, note it.
+
+**Built-in voices** (fallback when ElevenLabs is not available): default `am_puck` at speed 1.1. Others: `am_michael`, `am_fenrir`, `bm_fable`, `af_heart`. `python3 tools/voice.py <name> <voice> <speed>`.
+
+### 3b. ElevenLabs narration (the channel's voice)
+
+The channel voice is ElevenLabs **"Mike - 2D & 3D POV/Storytime"**, model Eleven v4, default sliders. It is made in the owner's signed-in Chrome.
+
+1. `python3 tools/voice_import.py <name> --text` prints the text to paste (it uses `say` where present, so performance tags like `[sighs]` are included; one or two tags per episode at most).
+2. In Chrome: elevenlabs.io → Text to Speech → check the voice → paste → Generate speech → download Generation 1 (MP3) to Downloads. One generation of a 110-word script costs about 650 of the 10,000 free monthly credits.
+3. Bring the file into the workspace (the Downloads folder must be connected) and save it as `public/<name>/elevenlabs.mp3`.
+4. `python3 tools/voice_import.py <name> public/<name>/elevenlabs.mp3 1.1` (1.1 = 10% faster, same pitch; keeps a 110-word script near 40 s).
+5. Read `voice_report.txt`. The importer listens to the recording, lines every word up with the script and reports any word heard differently. Word times are real, so captions and cues are exact.
+6. If a word is wrong, change the wording or spelling in the text and generate again. Do not edit the audio.
+
+Free plan rules (as of Nov 2026): non-commercial use only, and **the published title must contain "elevenlabs.io"** (or "11.ai"). A credit in the description alone is not enough. Starter ($6/month) removes both limits.
+
+---
+
+## 4. Animation rules
+
+**The house style (approved by the owner; keep it)**
+- Flat cartoon, thick ink outlines, bright flat colours, sticker-style lettering with white edges.
+- Steady lines: no line jitter (`boil` 0), only slight breathing (`idle` 0.4). Movement comes from snappy pose changes with overshoot, not from constant wobble.
+- Host: white head, oval eyes, pink blush, red bow tie, royal-blue hat with gold band, scale 1.55. The hat hops when he is startled.
+- Opening: he runs in and skids to a stop while the headline stickers pop. Ending: he lies down and sleeps under the channel name and handle.
+- Detailed sets with small moving parts (clouds, ticker, clock), camera punch-ins on reveals, colour wipes between sets, big captions highlighted word by word.
+- `src/episodes/nvidia` is the reference episode. A new episode should look like it belongs next to it.
+
+**The quality bar**
+- Something changes on screen at every sentence: a pose, a prop, a camera move or a cut.
+- He holds each pose steadily. Lines do not jitter (`boil` is 0) and `alive()` adds only slight breathing and blinks (`idle` 0.4). Life comes from changing pose at least every 1.5 seconds, not from constant wobble.
+- Big moments get all four: a pose (`act.shock`), an impact (`IMPACTS` shake), a sound, and a camera punch-in.
+- Change the set every 6 to 10 seconds. Put a cut in `cuts` so a wipe covers it.
+- Use the ready-made moves in `src/kit/acts.ts`; they already have anticipation, overshoot and settle. Only hand-key what they do not cover.
+- Time everything from narration cues (`q.s`, `q.e`, `q.w`), never from typed-in seconds.
+- Different voices leave different gaps between sentences. When a key sits near a cut, cap it: `Math.min(q.e('s5') + 0.1, cut - 0.05)`. If keys end up out of order the render stops with a message naming the parameter and the two times.
+
+**Layout (1080x1920)**
+- Floor line `GROUND` = y 1400. Character scale 1.55: head centre ≈ y 855, **hat top ≈ y 640**.
+- Above y 620 is the display zone for screens, papers and stickers. Each set documents its content area.
+- Captions are centred at y 1520. Keep important things out of y 1440 to 1600 and out of the bottom 280 px and right 140 px (YouTube's buttons).
+- Keep text inside x 60 to 1020. At size S, a word is about `letters x S x 0.66` wide (0.7 for `BigWord`).
+- When he lies down the head lands about 320 px left of `px`; use `px` 640 so he stays in frame.
+
+**Camera** (`CAM` tracks: `z`, `cx`, `cy`)
+- Rest at z 1. Punch in to 1.15 to 1.3 on a reveal (ease `out`, 0.15 s), hold, ease back.
+- `cy` ≈ 600 looks at the display zone, ≈ 1010 looks at his face.
+- Reset to z 1 at every cut.
+
+**Sound**
+- `SFX` is a list of `[name, time, volume]`. Names are the files in `public/sfx`.
+- Which sound for what: `stamp` a stamp or card slamming down · `fall` his body hitting the floor · `thud` any other heavy hit · `pop` / `pop_hi` / `pop_lo` things appearing · `paper` a document sliding in · `tick` calendar flips · `step` + `step2` alternating footsteps · `whoosh` cuts (automatic) · `slide_down` just before a fall · `fanfare` a reveal · `huh` question marks · `bell` the outro.
+- One sound per visible event. Impacts 0.7 to 0.9, pops 0.4, background touches 0.2.
+- Cuts get a whoosh automatically.
+
+---
+
+## 5. Visual check (step 6)
+
+`python3 tools/sheet.py <name>` renders a frame near the start and end of every sentence. Open every sheet and look for:
+- text or stickers cut off at an edge, or overlapping each other
+- the hat or head covering something that has to be read
+- the character off-screen, floating, or sunk into the floor (especially when lying down)
+- a prop appearing before or after the word it belongs to
+- captions covering the thing being talked about
+- black or empty areas at the frame edge during zooms or shakes
+- two frames in a row that look identical (a dead spot: add a pose or camera move)
+
+Add extra frames to inspect a fast move: `python3 tools/sheet.py <name> 610,615,620,625`.
+
+---
+
+## 6. Kit reference
+
+Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (rebuild with `python3 tools/gallery.py`).
+
+**Frame** — `src/kit/Short.tsx`
+- `<Short tm voice cam impacts cuts sfx>{(t) => world}</Short>` owns canvas, camera, shake, wipes, captions, audio, fade.
+- `<Outro t at />` channel name + handle end card.
+
+**Character** — `src/kit/Stickman.tsx`, `src/kit/acts.ts`
+- `<Stickman p t ground scale mouth handA handB handBUp hat />`. `handB` turns with the forearm (magnifier), `handBUp` stays upright (mug, mic), `handA` is the back hand (popcorn).
+- `alive(P, t, {runUntil, cadence})` → final pose with run cycle, breathing, blinks.
+- Poses (`POSE.x`): rest, stand, neutralFace, lookUp, lookCam, lookLeft, lookRight, presentUp, pointRight, pointLeft, fingerUp, armsCrossed, smug, shock, ohNo, handOnCheek, think, scratchHead, shrug, cheer, weary, facepalm, holdOut, sip, holdTray, magnifyUp, waveHi, lying.
+- Moves (`act.x(P, time, ...)`): hop, nod, headShake, shock, doubleTake, spitTake, faint, twitch, getUp, jumpTo, munch, wave, scratch, skid, sleep.
+- Keys: `P.K(time, pose, ease)` moves INTO the pose by `time`; `P.H(time)` holds until `time`. Keys must be added in time order (an error tells you if not).
+- Pose parameters: `px` feet x · `hy` hip height (142 standing) · `rot` whole-body rotation · `lean` · `tilt` head · `face` -1..1 which way he faces · arms `a1 a2 b1 b2` (0 down, 1.57 right, 3.14 up, negative left) · feet `lfx lfy rfx rfy` · face `eo` eyes (1 normal, 1.8 wide, <0.3 closed) `lx ly` gaze `mo` mouth `smile` `brow` `wink` `xe` (X eyes).
+
+**Sets** — `src/kit/backgrounds.tsx` (all 1080x1920, floor at 1400)
+| Set | Content area (children are drawn there) | Notes |
+|---|---|---|
+| `Street` | sky above y 700 | `scroll` px for the run cycle (`RUN_STRIDE * scale * cadence` px/s) |
+| `Newsroom` | wall screen x 120-960, y 220-720 | `ticker` text scrolls on the desk |
+| `Boardroom` | whiteboard x 130-950, y 200-740 | window strip, table, plant, clock |
+| `Capitol` | sky above y 450, sides of the dome | `label` on the building |
+| `PressRoom` | backdrop board x 110-970, y 210-760 | podium at `podiumX`, camera flashes |
+| `TradingFloor` | chart screen x 100-980, y 210-740 | `tape` text scrolls |
+| `Rays` | whole frame | plain backdrop for end cards |
+
+**Props** — `src/kit/props.tsx`
+- Text: `Txt`, `BigWord` (sticker headline), `Pill` (label), `Stamp` + `slam()` (stamp hitting paper), `SpeechBubble`
+- Objects: `Calendar` (with `flip`), `Phone` (rings), `Mug`, `Magnifier`, `Popcorn`, `Mic`, `LineChart`, `Arrow`
+- Effects: `Pop` (anything popping in/out), `Confetti`, `Particles`, `Dust`, `Burst`, `SpeedLines`, `Stars`, `Questions`, `Zzz`, `Wipe`
+- `Captions` are automatic inside `Short`.
+
+**Sounds** — `public/sfx`
+- Real recordings (Kenney packs, CC0, no credit needed): pop, pop_hi, pop_lo, thud, stamp, fall, step, step2, tick, bell, huh, whoosh, whoosh_down, slide_down, jump, fanfare, glass, paper, coins.
+- Still synthesized: boing, spit, crunch, ring, skid. Music bed `public/music/bounce.wav` is synthesized too.
+- 479 more recordings are in `public/sfx/lib/<pack>/` (impact, interface, ui, digital, rpg, jingles). Use one directly: `['lib/impact/impact_glass_heavy_000.ogg', time, 0.6]`.
+- To swap what a name plays, edit `MAP` in `tools/sfx_pack.py` and re-run it. Nobody has listened to these choices yet; they were picked by file name.
+
+**Brand graphics** — `src/Brand.tsx`, `node tools/brand.mjs "STICK AND TIRED"` → `out/brand/`.
+
+---
+
+## 7. Publishing
+
+- Title: the story in plain words, under 60 characters, **plus "elevenlabs.io" while the voice comes from the free ElevenLabs plan** (for example: `Nvidia's CEO quit and came back in 11 days | voice: elevenlabs.io`). Description: one line + sources.
+- The owner approves each upload. Do not post without a yes for that video.
+- YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
+
+## 8. Research rules (step 1)
+
+- Search first, always. News moves; do not write from memory.
+- Use at least two independent sources per fact; prefer the primary one (the company statement, the filing, the transcript) plus one major outlet.
+- Write a dated timeline before writing the script. The script is the timeline with most of it cut.
+- Record in `src/episodes/<name>/sources.md`: each fact used in the script, its date, and the link.
+- If sources disagree, leave the fact out or say who says what.
+- Re-check the day of publishing that nothing changed (a reversal, a correction, a new date).
+- Pick stories where an institution did something contradictory, absurd or self-defeating. Skip tragedies, crimes against people, and anything where the only joke would be someone's private life.
+
+## 9. Brand assets
+
+- Final images are in `brand/`: three icon options, two banners (with and without the name), watermark, thumbnail examples, subscribe end card. `brand/_overview.jpg` shows them all.
+- Re-render after a design or name change: `node tools/brand.mjs "STICK AND TIRED"` → `out/brand/`, then copy into `brand/`.
+- Thumbnail for a video: `npx remotion still src/index.ts brand-thumb-1 out/thumb.png --props='{"headline":"CEO OUT?!","mood":"shock"}'` (moods: shock, smile, wink, hmm).
+- YouTube sizes: icon 800x800 or larger (shown as a circle), banner 2560x1440 with everything important in the centre 1546x423, watermark 150x150.
+
+## 10. Lessons already learned (do not repeat these)
+
+- **Respelling names for the voice can make them worse.** "Hwong" was read as "aitch-wong". Check the phonemes; try the normal spelling first.
+- **Dots in abbreviations become pauses** with the built-in voice ("U.S."). The lexicon handles it.
+- **Short weak words at the start of a sentence get swallowed** ("It took", "They said", "That starts"). The heard-back check catches it; reword.
+- **Machine-sounding script lines** the owner rejected: "Moral of the story?", "Never say never", "Resigned. Ruled out. Rehired." Section 2 lists the patterns.
+- **Constant body wobble looked bad.** Lines are steady now. Do not turn `boil` or `idle` up.
+- **A sine-wave run cycle looked awful.** Use `runPose` (posed, foot locked to the ground) with the background scrolling at the matching speed.
+- **The hat adds height.** Hat top is near y 640; it will cover things at the bottom of the display zone.
+- **Vertical frames are narrow.** Big words overflow: check width before choosing a size. When he falls, set `px` so head and feet both stay in frame.
+- **Zoom and shake can show past the edge of a set.** `camTransform` now clamps and overscans; keep using it through `Short`.
+- **Different voices have different gaps.** Cues near a cut need `Math.min(..., cut - 0.05)`.
+- **The first test was landscape, long-winded and had a robotic voice.** The owner wants Shorts format, a tired deadpan host, big captions, detailed sets.
+
+## 11. Roadmap (open items)
+
+- Character motion: the owner says some movements still need smoothing. Ask which moments, then tune the `act` moves (durations and easing) so every episode benefits.
+- Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
+- Listen-test of the chosen sounds in `tools/sfx_pack.py` (they were picked by file name).
+- YouTube upload through Chrome: not built or tested yet. Plan: open YouTube Studio, upload `out/<name>.mp4`, set title (with elevenlabs.io while on the free plan), description with sources, "not made for kids" as appropriate, Shorts, and stop for the owner's yes before publishing.
+- ElevenLabs plan: free for now (non-commercial, title credit). Move to Starter before monetizing.
+- More sets and props as stories need them (courtroom, office desk, airport, podium close-up). Add them to `backgrounds.tsx` / `props.tsx` and to `src/Gallery.tsx`, then `python3 tools/gallery.py`.
+
+## 12. Known limits
+
+- Music and five sound effects are still synthesized. Cartoon sounds (boing, slide whistle) and a real music track would be better.
+- With the built-in voice, word highlights inside a clause are estimated from syllables. Imported narration (ElevenLabs) has real word times.
+- The speech check uses a small recognition model; it can mishear short words that are actually fine. Judge with the phonemes.

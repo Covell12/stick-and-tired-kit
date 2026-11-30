@@ -1,0 +1,242 @@
+import React from 'react';
+import {rnd} from './anim';
+import {INK} from './Stickman';
+import {C, Txt} from './props';
+
+/** All sets are 1080x1920 with the floor line at y = GROUND. */
+export const GROUND = 1400;
+const mod = (x: number, m: number) => ((x % m) + m) % m;
+
+const Cloud: React.FC<{x: number; y: number; s?: number; fill?: string}> = ({x, y, s = 1, fill = '#fff'}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill={fill} stroke={INK} strokeWidth={6 / s} strokeLinejoin="round">
+    <path d="M-110 30 Q-140 30 -135 0 Q-130 -30 -95 -25 Q-85 -70 -35 -62 Q-5 -100 45 -72 Q95 -80 105 -35 Q145 -30 138 5 Q135 30 105 30Z" />
+  </g>
+);
+const Clouds: React.FC<{t: number; ys: number[]; speed?: number; fill?: string}> = ({t, ys, speed = 14, fill}) => (
+  <g>{ys.map((y, i) => <Cloud key={i} x={mod(i * 430 + 120 + t * speed * (1 + i * 0.25), 1500) - 200} y={y} s={0.75 + (i % 3) * 0.22} fill={fill} />)}</g>
+);
+const Sun: React.FC<{t: number; x: number; y: number}> = ({t, x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <g transform={`rotate(${t * 12})`}>{Array.from({length: 12}).map((_, i) => <line key={i} x1={0} y1={-98} x2={0} y2={-126} stroke={C.yel} strokeWidth={12} strokeLinecap="round" transform={`rotate(${i * 30})`} />)}</g>
+    <circle r={78} fill={C.yel} stroke={INK} strokeWidth={7} />
+  </g>
+);
+const Building: React.FC<{x: number; w: number; h: number; fill: string; seed: string; base: number; lit?: string}> = ({x, w, h, fill, seed, base, lit = '#fff3b0'}) => {
+  const cols = Math.max(2, Math.floor(w / 62)), rows = Math.max(2, Math.floor(h / 78));
+  return (
+    <g>
+      <rect x={x} y={base - h} width={w} height={h + 4} fill={fill} stroke={INK} strokeWidth={6} />
+      {Array.from({length: cols * rows}).map((_, i) => { const c = i % cols, r = Math.floor(i / cols);
+        return <rect key={i} x={x + 18 + c * ((w - 36) / cols) + 4} y={base - h + 22 + r * ((h - 30) / rows)} width={(w - 36) / cols - 14} height={(h - 30) / rows - 24} rx={3} fill={rnd(seed + i) > 0.45 ? lit : '#dff1ff'} stroke={INK} strokeWidth={3} />; })}
+    </g>
+  );
+};
+
+/** City street. scroll = how far the world has moved left (px); use it with the run cycle. */
+export const Street: React.FC<{t: number; scroll?: number}> = ({t, scroll = 0}) => {
+  const far = Array.from({length: 9}).map((_, i) => ({x: i * 190, w: 150 + rnd('fw' + i) * 60, h: 330 + rnd('fh' + i) * 420}));
+  const mid = Array.from({length: 6}).map((_, i) => ({x: i * 400, w: 250 + rnd('mw' + i) * 110, h: 380 + rnd('mh' + i) * 330, fill: ['#ffd6a8', '#f6a6a0', '#a8d8c8', '#c9b8f0', '#ffe9a6', '#9fc7f2'][i]}));
+  return (
+    <g>
+      <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc8ff" /><stop offset="1" stopColor="#e9f7ff" /></linearGradient></defs>
+      <rect width={1080} height={1920} fill="url(#sky1)" />
+      <Sun t={t} x={880} y={250} />
+      <Clouds t={t} ys={[170, 420, 610, 300]} />
+      {[0, 1].map((k) => <g key={k} transform={`translate(${-mod(scroll * 0.12, 1710) + k * 1710} 0)`}>{far.map((b, i) => <rect key={i} x={b.x} y={GROUND - 90 - b.h} width={b.w} height={b.h + 100} fill="#a9cdea" />)}</g>)}
+      {[0, 1].map((k) => <g key={k} transform={`translate(${-mod(scroll * 0.4, 2400) + k * 2400} 0)`}>{mid.map((b, i) => <Building key={i} x={b.x} w={b.w} h={b.h} fill={b.fill} seed={'m' + i} base={GROUND - 8} />)}</g>)}
+      <rect y={GROUND - 12} width={1080} height={120} fill="#e3ddcf" stroke={INK} strokeWidth={7} />
+      <rect y={GROUND + 104} width={1080} height={520} fill="#575c6b" />
+      <line x1={0} y1={GROUND + 104} x2={1080} y2={GROUND + 104} stroke={INK} strokeWidth={8} />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={i} x1={-mod(scroll, 240) + i * 240} y1={GROUND - 12} x2={-mod(scroll, 240) + i * 240 - 30} y2={GROUND + 104} stroke={INK} strokeWidth={4} opacity={0.35} />)}
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={-mod(scroll * 1.25, 520) + i * 520} y={GROUND + 300} width={260} height={26} rx={8} fill="#f3e9b5" />)}
+      {[0, 1].map((k) => (
+        <g key={k} transform={`translate(${-mod(scroll, 1800) + k * 1800} ${GROUND - 12})`}>
+          <g transform="translate(260 0)"><rect x={-9} y={-560} width={18} height={560} fill="#454a5a" stroke={INK} strokeWidth={5} /><path d="M0 -560 Q0 -640 90 -640" stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" /><ellipse cx={104} cy={-626} rx={36} ry={20} fill={C.yel} stroke={INK} strokeWidth={6} /></g>
+          <g transform="translate(900 0)"><ellipse cx={0} cy={-58} rx={120} ry={66} fill="#4caf6e" stroke={INK} strokeWidth={6} /><ellipse cx={-70} cy={-40} rx={70} ry={44} fill="#5cc47f" stroke={INK} strokeWidth={6} /></g>
+          <g transform="translate(1320 0)"><rect x={-34} y={-120} width={68} height={120} rx={12} fill={C.red} stroke={INK} strokeWidth={6} /><rect x={-48} y={-140} width={96} height={30} rx={10} fill={C.red} stroke={INK} strokeWidth={6} /><circle cy={-66} r={16} fill="#fff" stroke={INK} strokeWidth={5} /></g>
+          <g transform="translate(1620 0)"><rect x={-60} y={-190} width={120} height={150} rx={16} fill={C.blue} stroke={INK} strokeWidth={6} /><rect x={-42} y={-150} width={84} height={16} rx={6} fill={INK} /><rect x={-48} y={-40} width={14} height={40} fill={INK} /><rect x={34} y={-40} width={14} height={40} fill={INK} /></g>
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** TV news studio with a big wall screen (screen area: x 120-960, y 220-720). children are drawn on the screen. ticker = scrolling text on the desk. */
+export const Newsroom: React.FC<{t: number; ticker?: string; children?: React.ReactNode}> = ({t, ticker = 'BREAKING NEWS', children}) => {
+  const unit = ticker + '   •   ', unitW = unit.length * 46 * 0.585, tk = unit.repeat(Math.ceil(2200 / unitW) + 1);   // unitW is an estimate of one repeat's width, so the loop barely jumps
+  return (
+    <g>
+      <defs>
+        <linearGradient id="wall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b2450" /><stop offset="1" stopColor="#34449a" /></linearGradient>
+        <linearGradient id="floor2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#232c5c" /><stop offset="1" stopColor="#0e1330" /></linearGradient>
+        <clipPath id="scr"><rect x={120} y={220} width={840} height={500} rx={10} /></clipPath>
+        <clipPath id="tick"><rect x={60} y={1236} width={960} height={74} /></clipPath>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#wall2)" />
+      {Array.from({length: 26 * 12}).map((_, i) => { const c = i % 26, r = Math.floor(i / 26); const x = 30 + c * 41, y = 800 + r * 34;
+        const land = Math.hypot((x - 250) / 190, (y - 950) / 130) < 1 || Math.hypot((x - 640) / 250, (y - 930) / 120) < 1 || Math.hypot((x - 900) / 110, (y - 1080) / 70) < 1 || Math.hypot((x - 330) / 80, (y - 1110) / 80) < 1;
+        return land ? <circle key={i} cx={x} cy={y} r={7} fill="#7f96ff" opacity={0.55} /> : null; })}
+      {[[-60, 0], [1140, 0]].map(([x], i) => <polygon key={i} points={`${x},0 ${i ? x - 520 : x + 520},1400 ${i ? x - 150 : x + 150},1400`} fill="#fff" opacity={0.05} />)}
+      {[150, 930].map((x, i) => <g key={i} transform={`translate(${x} 60)`}><rect x={-50} y={-60} width={100} height={50} fill="#2b2f3f" stroke={INK} strokeWidth={6} /><polygon points="-46,-10 46,-10 66,50 -66,50" fill="#454a5f" stroke={INK} strokeWidth={6} /><ellipse cy={52} rx={60} ry={12} fill="#fff7c9" stroke={INK} strokeWidth={5} /></g>)}
+      <rect x={96} y={196} width={888} height={548} rx={26} fill="#0d1022" stroke={INK} strokeWidth={10} />
+      <rect x={120} y={220} width={840} height={500} rx={10} fill={C.paper} />
+      <g clipPath="url(#scr)">{children}</g>
+      <rect x={120} y={220} width={840} height={500} rx={10} fill="none" stroke={INK} strokeWidth={6} />
+      <polygon points="120,220 420,220 250,720 120,720" fill="#fff" opacity={0.06} />
+      <rect x={500} y={744} width={80} height={46} fill="#0d1022" stroke={INK} strokeWidth={8} />
+      <g transform="translate(120 110)"><rect x={-88} y={-40} width={176} height={80} rx={14} fill={Math.floor(t * 1.5) % 2 ? '#ff4d4d' : '#b92c2c'} stroke={INK} strokeWidth={7} /><Txt size={44} y={16} fill="#fff">ON AIR</Txt></g>
+      {/* desk */}
+      <path d="M-20 1170 Q540 1110 1100 1170 L1100 1400 L-20 1400Z" fill="#c8402f" stroke={INK} strokeWidth={9} />
+      <path d="M-20 1170 Q540 1110 1100 1170 L1100 1212 Q540 1152 -20 1212Z" fill="#f2efe6" stroke={INK} strokeWidth={8} />
+      <rect x={60} y={1236} width={960} height={74} rx={10} fill="#111528" stroke={INK} strokeWidth={7} />
+      <g clipPath="url(#tick)"><Txt x={60 - mod(t * 170, unitW)} y={1291} size={46} anchor="start" fill={C.yel}>{tk}</Txt></g>
+      <g transform="translate(850 1150)"><rect x={-70} y={-78} width={140} height={86} rx={8} fill="#cfd6e6" stroke={INK} strokeWidth={6} /><rect x={-90} y={8} width={180} height={12} rx={6} fill="#9aa3b8" stroke={INK} strokeWidth={5} /></g>
+      <g transform="translate(190 1150)"><rect x={-58} y={-8} width={116} height={14} fill="#fff" stroke={INK} strokeWidth={5} transform="rotate(-4)" /><rect x={-50} y={-22} width={116} height={14} fill="#fff" stroke={INK} strokeWidth={5} transform="rotate(3)" /></g>
+      <rect y={GROUND} width={1080} height={520} fill="url(#floor2)" />
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+      {[-2, -1, 0, 1, 2, 3].map((i) => <line key={i} x1={540 + i * 150 - 75} y1={GROUND} x2={540 + (i - 0.5) * 520} y2={1920} stroke="#fff" strokeWidth={4} opacity={0.08} />)}
+    </g>
+  );
+};
+
+/** Office boardroom with a whiteboard (board area: x 130-950, y 200-740). children are drawn on the whiteboard. */
+export const Boardroom: React.FC<{t: number; children?: React.ReactNode}> = ({t, children}) => (
+  <g>
+    <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0ff" /><stop offset="1" stopColor="#e8f6ff" /></linearGradient><clipPath id="win3"><rect x={50} y={800} width={980} height={280} /></clipPath></defs>
+    <rect width={1080} height={1920} fill="#f3e6cf" />
+    {Array.from({length: 9}).map((_, i) => <line key={i} x1={i * 135} y1={0} x2={i * 135} y2={1100} stroke="#e6d5b8" strokeWidth={5} />)}
+    {/* ribbon window with skyline */}
+    <rect x={50} y={800} width={980} height={280} fill="url(#sky3)" />
+    <g clipPath="url(#win3)">
+      <Clouds t={t} ys={[850, 905]} speed={10} />
+      {Array.from({length: 12}).map((_, i) => <rect key={i} x={40 + i * 86} y={1080 - (90 + rnd('bw' + i) * 150)} width={72} height={260} fill={['#9fb8d6', '#b7c9e2', '#8aa6c9'][i % 3]} stroke={INK} strokeWidth={4} />)}
+    </g>
+    <rect x={50} y={800} width={980} height={280} fill="none" stroke={INK} strokeWidth={9} />
+    {[295, 540, 785].map((x) => <line key={x} x1={x} y1={800} x2={x} y2={1080} stroke={INK} strokeWidth={7} />)}
+    {/* whiteboard */}
+    <rect x={106} y={176} width={868} height={588} rx={18} fill="#c9ced8" stroke={INK} strokeWidth={9} />
+    <rect x={130} y={200} width={820} height={540} rx={6} fill="#fff" stroke={INK} strokeWidth={5} />
+    <rect x={420} y={764} width={240} height={20} rx={8} fill="#aab1bf" stroke={INK} strokeWidth={5} />
+    {[450, 500, 550].map((x, i) => <rect key={x} x={x} y={752} width={40} height={12} rx={4} fill={[C.red, C.blue, C.green][i]} stroke={INK} strokeWidth={3} />)}
+    {children}
+    {/* clock */}
+    <g transform="translate(985 100)"><circle r={62} fill="#fff" stroke={INK} strokeWidth={8} /><line x1={0} y1={0} x2={0} y2={-42} stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`rotate(${t * 40})`} /><line x1={0} y1={0} x2={0} y2={-28} stroke={INK} strokeWidth={9} strokeLinecap="round" transform={`rotate(${120 + t * 3.3})`} /><circle r={6} fill={C.red} /></g>
+    {/* wainscot */}
+    <rect y={1100} width={1080} height={300} fill="#b98a5e" stroke={INK} strokeWidth={8} />
+    {[0, 1, 2, 3].map((i) => <rect key={i} x={30 + i * 262} y={1130} width={232} height={130} rx={6} fill="none" stroke="#8f643f" strokeWidth={6} />)}
+    {/* chairs + table */}
+    {[150, 410, 670, 930].map((x) => <g key={x}><rect x={x - 78} y={1080} width={156} height={200} rx={34} fill="#2f3550" stroke={INK} strokeWidth={8} /><rect x={x - 50} y={1108} width={100} height={70} rx={18} fill="#454d72" /></g>)}
+    <path d="M-30 1262 L1110 1262 L1110 1340 Q540 1372 -30 1340Z" fill="#7a4d31" stroke={INK} strokeWidth={9} />
+    <path d="M-30 1262 L1110 1262 L1110 1286 L-30 1286Z" fill="#9b6742" stroke={INK} strokeWidth={6} />
+    {[240, 600, 880].map((x, i) => <g key={x} transform={`translate(${x} 1262)`}><rect x={-34} y={-10} width={68} height={10} fill="#fff" stroke={INK} strokeWidth={4} transform={`rotate(${i * 5 - 5})`} /></g>)}
+    <g transform="translate(790 1262)"><rect x={-18} y={-46} width={36} height={46} rx={6} fill="#dff1ff" stroke={INK} strokeWidth={5} /></g>
+    {/* floor + plant */}
+    <rect y={GROUND} width={1080} height={520} fill="#6c7da6" />
+    {Array.from({length: 8}).map((_, i) => <line key={i} x1={0} y1={GROUND + 40 + i * i * 9} x2={1080} y2={GROUND + 40 + i * i * 9} stroke="#5c6c93" strokeWidth={6} />)}
+    <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+    <g transform={`translate(96 ${GROUND})`}>
+      {[-38, -14, 12, 36].map((a, i) => <path key={i} d={`M0 -110 Q${a * 2.4} ${-250 - (i % 2) * 40} ${a * 3.4 + Math.sin(t * 1.6 + i) * 5} ${-330 - (i % 2) * 50}`} stroke={INK} strokeWidth={26} fill="none" strokeLinecap="round" />)}
+      {[-38, -14, 12, 36].map((a, i) => <path key={i} d={`M0 -110 Q${a * 2.4} ${-250 - (i % 2) * 40} ${a * 3.4 + Math.sin(t * 1.6 + i) * 5} ${-330 - (i % 2) * 50}`} stroke="#3fae6a" strokeWidth={15} fill="none" strokeLinecap="round" />)}
+      <path d="M-62 -120 L62 -120 L46 0 L-46 0Z" fill="#e08a4e" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    </g>
+  </g>
+);
+
+/** Outside a domed government building. */
+export const Capitol: React.FC<{t: number; label?: string}> = ({t, label = 'CONGRESS'}) => (
+  <g>
+    <defs><linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6fc2ff" /><stop offset="1" stopColor="#eaf8ff" /></linearGradient></defs>
+    <rect width={1080} height={1920} fill="url(#sky4)" />
+    <Sun t={t} x={170} y={230} />
+    <Clouds t={t} ys={[200, 380, 560]} />
+    {[0, 1, 2].map((i) => { const x = mod(300 + i * 260 + t * 60, 1300) - 100, y = 330 + i * 70, f = Math.sin(t * 9 + i) * 14; return <path key={i} d={`M${x - 26} ${y - f} Q${x - 12} ${y - 14} ${x} ${y} Q${x + 12} ${y - 14} ${x + 26} ${y - f}`} stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />; })}
+    <rect y={1210} width={1080} height={200} fill="#6cc27a" stroke={INK} strokeWidth={8} />
+    {[[90, 1], [990, 1.1]].map(([x, s], i) => <g key={i} transform={`translate(${x} 1236) scale(${s})`}><rect x={-16} y={-150} width={32} height={150} fill="#8a5a3c" stroke={INK} strokeWidth={6} /><circle cy={-230} r={118} fill="#3fa862" stroke={INK} strokeWidth={7} /><circle cx={-50} cy={-170} r={70} fill="#4dbb73" stroke={INK} strokeWidth={7} /><circle cx={56} cy={-180} r={64} fill="#4dbb73" stroke={INK} strokeWidth={7} /></g>)}
+    <g transform="translate(540 1250) scale(1.22)" stroke={INK} strokeWidth={7} strokeLinejoin="round">
+      <rect x={-400} y={-190} width={800} height={190} fill="#f4efe3" />
+      {Array.from({length: 4}).map((_, i) => [-1, 1].map((s) => <rect key={`${i}${s}`} x={s * (240 + i * 42) - 13} y={-150} width={26} height={110} fill="#bcd9ee" strokeWidth={5} />))}
+      <rect x={-205} y={-290} width={410} height={290} fill="#fffaf0" />
+      {Array.from({length: 6}).map((_, i) => <rect key={i} x={-176 + i * 64} y={-270} width={32} height={250} fill="#f0e9d8" strokeWidth={6} />)}
+      <polygon points="-230,-290 230,-290 0,-390" fill="#fffaf0" />
+      <rect x={-112} y={-470} width={224} height={90} fill="#fffaf0" />
+      {Array.from({length: 5}).map((_, i) => <line key={i} x1={-74 + i * 37} y1={-462} x2={-74 + i * 37} y2={-388} strokeWidth={5} />)}
+      <path d="M-130 -470 A130 130 0 0 1 130 -470Z" fill="#fffaf0" />
+      <rect x={-22} y={-650} width={44} height={56} fill="#fffaf0" />
+      <line x1={0} y1={-650} x2={0} y2={-740} />
+      <path d={`M0 -740 Q34 ${-752 + Math.sin(t * 8) * 9} 70 -734 L70 -700 Q34 ${-718 + Math.sin(t * 8) * 9} 0 -706Z`} fill={C.red} strokeWidth={6} />
+      <rect x={-430} y={-22} width={860} height={32} fill="#e9e2d2" />
+      <rect x={-150} y={-104} width={300} height={70} rx={8} fill="#fff" strokeWidth={6} />
+    </g>
+    <Txt x={540} y={1250 - 1.22 * 52} size={56}>{label}</Txt>
+    <polygon points="380,1262 700,1262 860,1400 220,1400" fill="#e9e2d2" stroke={INK} strokeWidth={8} />
+    {[1, 2, 3].map((i) => <line key={i} x1={380 - i * 40} y1={1262 + i * 34.5} x2={700 + i * 40} y2={1262 + i * 34.5} stroke={INK} strokeWidth={5} />)}
+    <rect y={GROUND} width={1080} height={520} fill="#d9d3c5" />
+    {Array.from({length: 7}).map((_, i) => <line key={i} x1={0} y1={GROUND + 60 + i * i * 12} x2={1080} y2={GROUND + 60 + i * i * 12} stroke="#c2bbaa" strokeWidth={5} />)}
+    {[-3, -2, -1, 0, 1, 2, 3].map((i) => <line key={i} x1={540 + i * 170} y1={GROUND} x2={540 + i * 420} y2={1920} stroke="#c2bbaa" strokeWidth={5} />)}
+    <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+  </g>
+);
+
+/** Press conference: curtain, a backdrop board (board area: x 110-970, y 210-760; children are drawn on it) and a podium at podiumX. */
+export const PressRoom: React.FC<{t: number; podiumX?: number; children?: React.ReactNode}> = ({t, podiumX = 800, children}) => {
+  const flash = (i: number) => { const u = (t * (0.7 + i * 0.13) + i * 0.37) % 1; return u < 0.06 ? 1 - u / 0.06 : 0; };
+  return (
+    <g>
+      <rect width={1080} height={1920} fill="#243a8f" />
+      {Array.from({length: 14}).map((_, i) => <rect key={i} x={i * 80} y={0} width={40} height={1400} fill="#1c2f78" opacity={0.75} />)}
+      <path d={`M0 0 H1080 V90 ${Array.from({length: 9}).map((_, i) => `Q${1080 - i * 120 - 60} 170 ${1080 - (i + 1) * 120} 90`).join(' ')} Z`} fill="#b8322c" stroke={INK} strokeWidth={8} />
+      <rect x={86} y={186} width={908} height={598} rx={14} fill="#dfe5f2" stroke={INK} strokeWidth={9} />
+      <rect x={110} y={210} width={860} height={550} fill="#fff" stroke={INK} strokeWidth={5} />
+      {Array.from({length: 35}).map((_, i) => { const c = i % 7, r = Math.floor(i / 7); return <g key={i} transform={`translate(${170 + c * 123 + (r % 2) * 40} ${262 + r * 112})`} opacity={0.16}><circle r={30} fill="none" stroke="#243a8f" strokeWidth={7} /><circle r={10} fill="#243a8f" /></g>; })}
+      {children}
+      {[150, 930].map((x) => <g key={x}><rect x={x - 9} y={786} width={18} height={300} fill="#6b7280" stroke={INK} strokeWidth={5} /></g>)}
+      {[0, 1, 2].map((i) => { const f = flash(i); return f > 0 ? <circle key={i} cx={[90, 990, 540][i]} cy={[1180, 1120, 1240][i]} r={90 + 200 * (1 - f)} fill="#fff" opacity={0.5 * f} /> : null; })}
+      <rect y={1100} width={1080} height={300} fill="#1a2a66" stroke={INK} strokeWidth={8} />
+      <g transform={`translate(${podiumX} ${GROUND})`} stroke={INK} strokeLinejoin="round">
+        <path d="M-120 0 L-96 -330 L96 -330 L120 0Z" fill="#8a5a3c" strokeWidth={9} />
+        <path d="M-130 -330 L130 -330 L118 -380 L-118 -380Z" fill="#a8734c" strokeWidth={9} />
+        <rect x={-60} y={-250} width={120} height={120} rx={12} fill="#f5c236" strokeWidth={7} /><circle cy={-190} r={30} fill="#243a8f" strokeWidth={6} />
+        {[-46, 0, 46].map((x, i) => <g key={x}><line x1={x} y1={-380} x2={x * 1.35} y2={-470 - (i === 1 ? 24 : 0)} strokeWidth={9} strokeLinecap="round" /><ellipse cx={x * 1.35} cy={-486 - (i === 1 ? 24 : 0)} rx={20} ry={26} fill="#454a5f" strokeWidth={6} /></g>)}
+      </g>
+      <rect y={GROUND} width={1080} height={520} fill="#9a6b45" />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={0} y1={GROUND + 50 + i * i * 11} x2={1080} y2={GROUND + 50 + i * i * 11} stroke="#7f5535" strokeWidth={6} />)}
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+    </g>
+  );
+};
+
+/** Stock exchange floor with a big chart screen (screen area: x 100-980, y 210-740; children are drawn on it) and a scrolling price tape. */
+export const TradingFloor: React.FC<{t: number; tape?: string; children?: React.ReactNode}> = ({t, tape = 'ABC +1.2%   XYZ -0.8%   QRS +3.4%   LMN -2.1%', children}) => {
+  const unit = tape + '      ', unitW = unit.length * 50 * 0.585, tp = unit.repeat(Math.ceil(2200 / unitW) + 1);
+  return (
+    <g>
+      <defs><linearGradient id="wall6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f2a2a" /><stop offset="1" stopColor="#1f4d47" /></linearGradient><clipPath id="tape6"><rect x={0} y={800} width={1080} height={84} /></clipPath></defs>
+      <rect width={1080} height={1920} fill="url(#wall6)" />
+      <rect x={76} y={186} width={928} height={578} rx={22} fill="#0b1716" stroke={INK} strokeWidth={10} />
+      <rect x={100} y={210} width={880} height={530} rx={8} fill={C.paper} stroke={INK} strokeWidth={5} />
+      {children}
+      <rect x={0} y={800} width={1080} height={84} fill="#081110" stroke={INK} strokeWidth={7} />
+      <g clipPath="url(#tape6)"><Txt x={-mod(t * 200, unitW)} y={860} size={50} anchor="start" fill="#7dff9b">{tp}</Txt></g>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(${150 + i * 260} 1010)`}>
+          <rect x={-104} y={-84} width={208} height={150} rx={12} fill="#0b1716" stroke={INK} strokeWidth={8} />
+          <polyline points={Array.from({length: 8}).map((_, k) => `${-84 + k * 24},${20 - 60 * rnd(`tf${i}${k}${Math.floor(t * 2 + k)}`)}`).join(' ')} fill="none" stroke={i % 2 ? '#ff6b6b' : '#7dff9b'} strokeWidth={7} strokeLinejoin="round" />
+          <rect x={-14} y={66} width={28} height={50} fill="#31403e" stroke={INK} strokeWidth={6} />
+        </g>
+      ))}
+      <rect y={1126} width={1080} height={274} fill="#31403e" stroke={INK} strokeWidth={8} />
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={30 + i * 212} y={1160} width={180} height={110} rx={8} fill="#263432" stroke={INK} strokeWidth={5} />)}
+      <rect y={GROUND} width={1080} height={520} fill="#15302c" />
+      {[-3, -2, -1, 0, 1, 2, 3].map((i) => <line key={i} x1={540 + i * 170} y1={GROUND} x2={540 + i * 430} y2={1920} stroke="#fff" strokeWidth={4} opacity={0.07} />)}
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+    </g>
+  );
+};
+
+/** Plain coloured backdrop with soft rays, for end cards and icons. */
+export const Rays: React.FC<{t: number; color: string; color2: string; w?: number; h?: number}> = ({t, color, color2, w = 1080, h = 1920}) => (
+  <g>
+    <rect width={w} height={h} fill={color} />
+    <g transform={`translate(${w / 2} ${h / 2}) rotate(${t * 6})`}>{Array.from({length: 12}).map((_, i) => <polygon key={i} points="0,0 -170,-1600 170,-1600" fill={color2} transform={`rotate(${i * 30})`} />)}</g>
+  </g>
+);
