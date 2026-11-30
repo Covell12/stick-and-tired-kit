@@ -25,6 +25,11 @@ BANNED = ['buckle up', "let's dive in", "here's the thing", "here's where", 'but
           'stunning', 'bombshell', 'never say never', 'long story short', 'at the end of the day', "it's not just"]
 NUM = r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b"
 
+# formats (GUIDE.md section 2b): the first sentence may carry "format": "news" (default), "explainer", "story" or "list"
+FORMAT = script[0].get('format', 'news')
+if FORMAT == 'explainer': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 12, 6, 2
+if FORMAT == 'story': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 16, 6, 2
+if FORMAT == 'list': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 fails, warns, rows = [], [], []
 words = letters = spoken = screen = asides = 0
 gaps = 0.0
@@ -58,7 +63,7 @@ if est > LEN_MAX[1]: fails.append(f'estimated {est:.1f} s; over {LEN_MAX[1]} s. 
 elif est < LEN_MAX[0] - 3: warns.append(f'estimated {est:.1f} s; there is room for more facts.')
 
 print('\n'.join(rows))
-print(f"\n{ep}: {len(script)} sentences, {words} words, {letters} letters, {spoken} spoken facts, {screen} screen-only facts, "
+print(f"\n{ep} ({FORMAT}): {len(script)} sentences, {words} words, {letters} letters, {spoken} spoken facts, {screen} screen-only facts, "
       f"{spoken + screen} in all ({(spoken + screen) / est * 10:.1f} per 10 s), estimated {est:.1f} s at speed {speed}")
 for w in warns: print('WARN', w)
 for f in fails: print('FAIL', f)

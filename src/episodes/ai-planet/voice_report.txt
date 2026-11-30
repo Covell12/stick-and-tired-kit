@@ -1,0 +1,20 @@
+imported elevenlabs.mp3   duration 40.16s   words 109  (176 words/min)
+
+s1     0.35   4.92  Three amateurs may have found a new dwarf planet. An A.I. wrote their search code.
+s2     5.23   8.38  Two are software engineers. One is an A.I. researcher.
+s3     8.67  11.47  They searched public photos from the Rubin Observatory in Chile.
+s4    11.79  15.32  The code checked fifty billion possible orbits against older photos.
+s5    15.55  19.55  It found something about three hundred sixty-five miles wide, past Neptune.
+s6    19.79  22.65  Rubin's solar system chief says it's probably real.
+s7    23.07  26.87  Probably. Nobody official has signed off, and the size is a guess.
+s8    27.07  30.33  A Harvard-led team found a different one in October, without A.I.
+s9    30.59  33.09  The edge of the solar system is having a busy autumn.
+s10   33.31  35.65  The amateurs say more are coming.
+s11   35.95  37.19  I'm going to go lie down.
+
+heard back (whole recording):
+  Three amateurs may have found a new dwarf planet. An AI wrote their search code. Two are software engineers. One is an AI researcher. They searched public photos from the Rubin Observatory in Chile. The code checked 50 billion possible orbits against older photos. It found something about 365 miles wide, past Neptune. Rubin's solar system chief says it's probably real. Probably. Nobody official has signed off, and the size is a guess. A Harvard-led team found a different one in October, without AI. The edge of the solar system is having a busy autumn. The amateurs say more are coming. I'm going to go lie down.
+
+!! WARNING [s4]: script vs heard: fifty -> 50
+!! WARNING [s5]: script vs heard: three hundred sixty five -> 365
+WARNINGS: 2

@@ -1,0 +1,21 @@
+imported elevenlabs.mp3   duration 40.63s   words 114  (182 words/min)
+
+s1     0.35   3.37  How can a chatbot answer you without ever reading your question?
+s2     3.79   6.50  Picture a locked box with gloves built into the side.
+s3     6.83   9.61  You put your gold inside, lock it, and keep the key.
+s4     9.95  14.02  A jeweler reaches in through the gloves and makes a ring. She never touches the gold.
+s5    14.43  16.82  You unlock the box. Only you see the ring.
+s6    17.31  22.16  That's fully homomorphic encryption, first proven possible at IBM in two thousand nine.
+s7    22.19  26.16  The catch: the gloves are thick. Everything takes far longer.
+s8    26.43  30.84  The first chatbot built this way opened November thirtieth. It types two words a second.
+s9    31.31  33.69  And it costs six hundred times more to run.
+s10   33.95  36.14  Good gloves are expensive.
+s11   36.51  37.69  I'm going to go lie down.
+
+heard back (whole recording):
+  How can a chatbot answer you without ever reading your question? Picture a locked box with gloves built into the side. You put your gold inside, lock it, and keep the key. A jeweler reaches in through the gloves and makes a ring. She never touches the gold. You unlock the box. Only you see the ring. That's fully homomorphic encryption, first proven possible at IBN in 2009. The catch? The gloves are thick. Everything takes far longer. The first chatbot built this way opened November 30th. It types two words a second. And it costs 600 times more to run. Good gloves are expensive. I'm going to go lie down.
+
+!! WARNING [s6]: script vs heard: ibm -> ibn
+!! WARNING [s6]: script vs heard: two thousand nine -> 2009
+!! WARNING [s9]: script vs heard: six hundred -> 600
+WARNINGS: 3

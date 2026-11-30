@@ -107,6 +107,22 @@ A full example with 20 spoken and 13 shown facts in 105 words: `docs/example_den
 - Jokes aim at what institutions did, not at anyone's private life, family, looks or background.
 - Politics: report what was said and done, both directions treated the same. No verdicts.
 
+### 2b. Formats (owner, Nov 30, 2026: "completely different genres")
+
+Not every episode is a news item. Put `"format"` on the first item of `script.json`; `tools/script_check.py` sets its thresholds from it. Rotate the formats so three in a row are never the same.
+
+| Format | What it is | Shape | Check thresholds | Reference episode |
+|---|---|---|---|---|
+| `news` | something that happened this week | what happened, the detail, the catch, the other side, tired sign-off | 16 spoken facts, 8 screen-only | `google-rent`, `ai-planet` |
+| `explainer` | how one system works | a question, ONE picture built up step by step (never two metaphors), the real name, the catch, one real example from the news | 12 spoken, 6 screen-only | `locked-box` |
+| `story` | a true story from history | the punchline first, then the events in order with dates, the final count, what happened after | 16 spoken, 6 screen-only | `emu-war` |
+| `list` | a countdown of three | say what is being ranked, then number three, two, one, each with its number and one odd detail, then the comparison with the viewer | 14 spoken, 6 screen-only | `no-sleep` |
+
+- Explainer: say whose picture it is if it is someone's (the glove box is Craig Gentry's). Draw the picture as one component driven by the clock, as `GloveBox` in `locked-box` does, and label the steps "step 1, 2, 3" on screen.
+- Story: one encyclopedia page is not enough for numbers; check each number against its cited source when there is time, and say in `sources.md` when there was not.
+- List: keep ONE chart on screen for the whole episode and add a row per item (`Row` in `no-sleep`), so the ranking is visible at a glance; say in `sources.md` that it ranks these three, not everything. Science facts that do not change can be the topic; each still needs its study or source.
+- Every format keeps the run-in, the captions and the "lie down" ending.
+
 **Test before voicing**: read it aloud. Cut any sentence you would not say to a friend. If a line could open any video on any topic, cut it.
 
 ---
@@ -168,6 +184,14 @@ Free plan terms (as of Nov 2026): non-commercial use only, and ElevenLabs asks f
 - **Exception: if the owner says "make it fast"** with the request, skip the new set and use the library.
 - **Use the library.** Every episode uses three or four sets: the new one, at least one set that an earlier episode added (once there are any), and the rest from the original six. Check the set log and pick sets that the last two episodes did not both use, so the channel does not look the same every time.
 
+**Looks** (owner, Nov 30, 2026: "more diverse and different in art style"). A look is a wrapper around the SET; the host, the captions and the facts are drawn after it in the normal kit style, like a cel over a background. All in `src/kit/painted.tsx`.
+- `<Painted wobble grain light>`: soft hand-painted countryside. Sets made for it have no ink outlines: `Meadow` (day, sunset), `NightHill`, `WheatField` (day, dusk). It also softens an ink set (`<Painted wobble={8}><ServerRoom/></Painted>`). Add `<Petals>` after the host on outdoor day scenes. The painted sets are our own drawings; do not copy a film's characters, scenes or logo, and do not name a studio in a title or description.
+- `<OldFilm t>`: sepia newsreel with flicker, dust and scratches, for history stories. Wrap `<Painted>` and the set in it. Facts, animals and the host stay in colour on top.
+- `<Chalk>`: roughens white line drawings and lettering like chalk; use it on the `Chalkboard` classroom set with stroke `CHALK` and pastel fills (no pills or stickers on a chalkboard). Keep chalk text left-anchored at x 140 and everything above y 700, because the host's hat reaches the bottom of the board.
+- `<Mono>`: black and white or tinted (above).
+- One look per episode, chosen with the format. Do not use the same look three episodes running. With one set for a whole episode (chalkboard, wheat field), change what is on the board at every cut and move the host, or it reads as one long shot.
+- Filters cost render time: a painted episode takes about three times as long to render as an ink one. Start the render and write the next episode meanwhile.
+
 Set log (add a row per episode):
 
 | Episode | Look | Sets used | New set added |
@@ -177,6 +201,10 @@ Set log (add a row per episode):
 | rename-ai | full colour | Street, Newsroom, PressRoom, Capitol | none |
 | openai-limits | black and white sets, facts and host in colour | Street, ServerRoom, Newsroom, Boardroom | `ServerRoom` |
 | google-rent | cold washed-out blue indoors and on the street, launch pad in full colour | Street, ServerRoom, LaunchPad (twice), TradingFloor | `LaunchPad` (rocket lifts off with `liftoff`) |
+| ai-planet (news) | painted, sunset to night to day | Meadow, NightHill | `NightHill` |
+| locked-box (explainer) | painted, day and sunset; server room softened with `<Painted>` | Meadow, ServerRoom | `Meadow` |
+| emu-war (story) | old sepia film over a painted set, facts and emus in colour | WheatField | `WheatField`, plus the `Emu` prop |
+| no-sleep (list) | chalk drawings and lettering on a classroom board | Chalkboard | `Chalkboard`, plus the `Chalk` look |
 
 **Motion** (owner, Nov 30, 2026: "more dynamics")
 
@@ -267,6 +295,11 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `TradingFloor` | chart screen x 100-980, y 210-740 | `tape` text scrolls |
 | `ServerRoom` | wall monitor x 120-960, y 220-720 | data centre racks with blinking lights, cable tray (added by openai-limits) |
 | `LaunchPad` | jumbotron x 120-960, y 220-720 | dusk launch site, rocket and gantry on the right (host at px 620 or less), `liftoff` time launches the rocket (added by google-rent) |
+| `Meadow` (painted.tsx) | signboard x 120-960, y 220-720 | painted hills, drifting clouds, house with chimney smoke, swaying tree; `time` = `day` or `sunset` |
+| `NightHill` (painted.tsx) | signboard x 120-960, y 220-720 | painted night sky, twinkling stars, moon, fireflies, telescope on the right (host at px 700 or less) |
+| `WheatField` (painted.tsx) | signboard x 120-960, y 220-720 | painted wheat, turning wind pump, fence; `time` = `day` or `dusk` |
+| `Chalkboard` (painted.tsx) | board x 120-960, y 220-700 | classroom, green board, wall clock that runs, chalk tray |
+| `Painted`, `OldFilm`, `Chalk` | wrappers, not sets | looks (section 4, "Looks") |
 | `Mono` | wrapper, not a set | `<Mono amount contrast tint tintOpacity>` draws the set inside it in black and white; coloured content goes after it |
 | `Rays` | whole frame | plain backdrop for end cards |
 
@@ -388,6 +421,10 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **A quote shown for under a second cannot be read.** Start a quote card when its sentence starts, not on the last word.
 - **Text inside speech bubbles and on documents overflows.** Source lines of more than about 25 characters ran past the bubble edge, and the hat covered a quote at the bottom of a board. Keep source lines short and put quotes in the top two thirds of the display zone.
 - **The first test was landscape, long-winded and had a robotic voice.** The owner wants Shorts format, a tired deadpan host, big captions, detailed sets.
+
+- **Four episodes in one sitting (Nov 30).** What worked: write all the scripts, record all the voices, then build; render one while writing the next. What went wrong: (1) a patch script that failed half way still let the render start, so chain the render with `&&` after the type check; (2) text placed near the board edge is cut when the camera punches in, so keep facts between x 200 and 880 on any shot with zoom above 1.1; (3) two pills side by side need their widths added up first (a 28 px pill is about 14 px per letter); (4) the source links for two scripts were only in the conversation and were lost. Fill in `sources.md` in the same step as the script, never later.
+- **A new episode listed in `index.ts` with a key out of time order breaks every render that starts after it**, including one queued for another episode. Run `python3 tools/sheet.py <ep>` (it fails fast) before a queued render reaches its next episode, or list the episode only after its sheets work.
+- **`Math.min` where `Math.max` was meant sent an emu off the wrong side.** Anything that enters and stops needs a contact-sheet frame after it has stopped.
 
 ## 11. Roadmap (open items)
 

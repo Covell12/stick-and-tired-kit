@@ -1,0 +1,22 @@
+imported elevenlabs.mp3   duration 39.32s   words 112  (185 words/min)
+
+s1     0.35   4.06  A startup just launched an A.I. chatbot that types two words a second.
+s2     4.43   6.48  A normal one does about a hundred forty.
+s3     6.51   9.05  It's called Bel-0, from Belfort Labs in Belgium.
+s4     9.39  14.45  It's slow on purpose. Your question stays encrypted the whole time, so the server never reads it.
+s5    14.75  16.84  That costs six hundred times more to run.
+s6    17.31  22.79  One catch. Making a key takes an hour, so the demo shares one key, and the company keeps it.
+s7    22.83  25.85  So for now, the private chatbot's maker can read everything.
+s8    26.35  26.84  Slowly.
+s9    27.07  31.07  A Johns Hopkins cryptographer still called it a pathway to something really cool.
+s10   31.23  34.77  Belfort's own deadline to catch up is twenty twenty-nine.
+s11   35.15  36.34  I'm going to go lie down.
+
+heard back (whole recording):
+  A startup just launched an AI chatbot that types two words a second. A normal one does about 140. It's called Belot from Belfort Labs in Belgium. It's slow on purpose. Your question stays encrypted the whole time, so the server never reads it. That costs 600 times more to run. One catch. Making a key takes an hour, so the demo shares one key and the company keeps it. So for now, the private chatbot's maker can read everything. Slowly. A Johns Hopkins cryptographer still called it a pathway to something really cool. Belfort's own deadline to catch up is 2029. I'm going to go lie down.
+
+!! WARNING [s2]: script vs heard: a hundred forty -> 140
+!! WARNING [s3]: script vs heard: bel zero -> belot
+!! WARNING [s5]: script vs heard: six hundred -> 600
+!! WARNING [s10]: script vs heard: twenty twenty nine -> 2029
+WARNINGS: 4

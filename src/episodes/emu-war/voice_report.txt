@@ -1,0 +1,23 @@
+imported elevenlabs.mp3   duration 42.28s   words 114  (174 words/min)
+
+s1     0.35   5.26  In nineteen thirty-two, Australia sent its army to fight emus. The emus won.
+s2     5.63   8.79  About twenty thousand of them were eating the wheat in Western Australia.
+s3     9.15  12.29  The farmers were war veterans, so they asked for machine guns.
+s4    12.59  16.62  They got a major, two soldiers, two guns and ten thousand bullets.
+s5    16.91  19.27  The emus split into small groups and ran.
+s6    19.55  22.18  They put a gun on a truck. The truck couldn't keep up.
+s7    22.59  25.99  After six days they pulled out, came back, and fought another month.
+s8    26.43  30.28  Final count: nine hundred eighty-six emus, at ten bullets each.
+s9    30.59  32.78  That left about nineteen thousand emus.
+s10   33.15  37.62  Farmers asked for the army three more times. The answer was no.
+s11   38.03  39.28  I'm going to go lie down.
+
+heard back (whole recording):
+  In 1932, Australia sent its army to fight Emus. The Emus won. About 20,000 of them were eating the wheat in Western Australia. The farmers were war veterans, so they asked for machine guns. They got a major. Two soldiers, two guns, and 10,000 bullets. The Emus split into small groups and ran. They put a gun on a truck. The truck couldn't keep up. After six days, they pulled out, came back, and fought another month. Final count? 986 Emus at 10 bullets each. That left about 19,000 Emus. Farmers asked for the army three more times. The answer was no. I'm going to go lie down.
+
+!! WARNING [s1]: script vs heard: nineteen thirty two -> 1932
+!! WARNING [s2]: script vs heard: twenty thousand -> 20000
+!! WARNING [s4]: script vs heard: ten thousand -> 10000
+!! WARNING [s8]: script vs heard: nine hundred eighty six -> 986
+!! WARNING [s9]: script vs heard: nineteen thousand -> 19000
+WARNINGS: 5

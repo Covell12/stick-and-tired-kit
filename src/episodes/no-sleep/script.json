@@ -1,0 +1,116 @@
+[
+ {
+  "id": "s1",
+  "format": "list",
+  "text": "Three animals that sleep less than you. Counting down.",
+  "facts": [
+   "three animals",
+   "all sleep less than a person"
+  ],
+  "screen": [
+   "label: hours of sleep a day",
+   "bar: human, about 8"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Number three: the horse. About three hours a day, mostly standing up.",
+  "facts": [
+   "horse",
+   "about 3 hours a day",
+   "mostly standing"
+  ],
+  "screen": [
+   "chip: 2 h 53 min"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Its legs lock so it can't fall over. To dream, it has to lie down.",
+  "facts": [
+   "stay apparatus locks the legs",
+   "REM sleep only lying down"
+  ],
+  "screen": [
+   "label: the stay apparatus"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Number two: the African elephant, out on the savanna. Two hours a night, the shortest of any mammal measured.",
+  "facts": [
+   "African elephant in the wild",
+   "2 hours",
+   "shortest sleep recorded for a mammal"
+  ],
+  "screen": [
+   "chip: zoo elephants: 3 to 7 hours"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Scientists tracked two of them in Botswana. One stayed awake for forty-six hours.",
+  "facts": [
+   "two elephants tracked",
+   "Botswana",
+   "awake up to 46 hours"
+  ],
+  "screen": [
+   "chip: Chobe National Park, 35 days",
+   "chip: PLOS ONE, 2017"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Number one: the frigatebird. Forty-two minutes a day.",
+  "facts": [
+   "frigatebird",
+   "42 minutes a day"
+  ],
+  "screen": [
+   "chip: Nature Communications, 2016"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "It sleeps while flying, often with half its brain, on trips that can last two months.",
+  "facts": [
+   "sleeps in flight",
+   "one brain half at a time",
+   "flights up to two months"
+  ],
+  "screen": [
+   "chip: Galapagos, 14 birds"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Each nap lasts about twelve seconds.",
+  "facts": [
+   "naps of about 12 seconds"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s9",
+  "text": "Back on land, it sleeps twelve hours.",
+  "facts": [
+   "over 12 hours on land"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s10",
+  "text": "You get about eight, and a bed.",
+  "facts": [
+   "a person: about 8 hours"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

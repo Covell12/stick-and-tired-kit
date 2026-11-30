@@ -1,0 +1,117 @@
+[
+ {
+  "id": "s1",
+  "text": "Three amateurs may have found a new dwarf planet. An A.I. wrote their search code.",
+  "facts": [
+   "three amateurs",
+   "candidate dwarf planet",
+   "AI wrote the search code"
+  ],
+  "screen": [
+   "label: reported Nov 29 by Scientific American",
+   "label: code written by Anthropic's Claude"
+  ],
+  "format": "news"
+ },
+ {
+  "id": "s2",
+  "text": "Two are software engineers. One is an A.I. researcher.",
+  "facts": [
+   "two software engineers",
+   "one AI researcher"
+  ],
+  "screen": [
+   "label: Joshua Wolk, Luke Farritor, Will DePue"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "They searched public photos from the Rubin Observatory in Chile.",
+  "facts": [
+   "public Rubin Observatory images",
+   "in Chile"
+  ],
+  "screen": [
+   "chip: taken April and May 2025",
+   "chip: from the telescope's test phase"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "The code checked fifty billion possible orbits against older photos.",
+  "facts": [
+   "about 50 billion orbits matched",
+   "against archived images"
+  ],
+  "screen": [
+   "label: looking for slow-moving dots"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "It found something about three hundred sixty-five miles wide, past Neptune.",
+  "facts": [
+   "about 365 miles wide",
+   "beyond Neptune"
+  ],
+  "screen": [
+   "chip: 590 km",
+   "chip: orbit: 32 to 79 times Earth's distance from the sun"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Rubin's solar system chief says it's probably real.",
+  "facts": [
+   "head of Rubin's solar system team",
+   "quote: probably real"
+  ],
+  "screen": [
+   "label: Mario Juric, University of Washington"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Probably. Nobody official has signed off, and the size is a guess.",
+  "facts": [
+   "not recognised by the IAU",
+   "size is an estimate"
+  ],
+  "screen": [
+   "chip: status: candidate",
+   "chip: size judged from brightness"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "A Harvard-led team found a different one in October, without A.I.",
+  "facts": [
+   "Harvard-led team",
+   "a different candidate in October",
+   "conventional method"
+  ],
+  "screen": [
+   "label: 2026 ED138, found Oct 13",
+   "chip: 600 to 1,500 km wide"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "The edge of the solar system is having a busy autumn.",
+  "aside": true
+ },
+ {
+  "id": "s10",
+  "text": "The amateurs say more are coming.",
+  "facts": [
+   "team is recovering more candidate signals"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

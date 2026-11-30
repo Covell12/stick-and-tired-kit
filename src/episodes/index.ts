@@ -4,6 +4,11 @@ import {duration as iranDuration, IranEpisode} from './iran/Episode';
 import {duration as rename_aiDuration, RenameAiEpisode} from './rename-ai/Episode';
 import {duration as openai_limitsDuration, OpenaiLimitsEpisode} from './openai-limits/Episode';
 import {duration as google_rentDuration, GoogleRentEpisode} from './google-rent/Episode';
+import {duration as slow_aiDuration, SlowAiEpisode} from './slow-ai/Episode';
+import {duration as ai_planetDuration, AiPlanetEpisode} from './ai-planet/Episode';
+import {duration as locked_boxDuration, LockedBoxEpisode} from './locked-box/Episode';
+import {duration as emu_warDuration, EmuWarEpisode} from './emu-war/Episode';
+import {duration as no_sleepDuration, NoSleepEpisode} from './no-sleep/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -12,5 +17,10 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'rename-ai', component: RenameAiEpisode, duration: rename_aiDuration},
   {id: 'openai-limits', component: OpenaiLimitsEpisode, duration: openai_limitsDuration},
   {id: 'google-rent', component: GoogleRentEpisode, duration: google_rentDuration},
+  {id: 'slow-ai', component: SlowAiEpisode, duration: slow_aiDuration},
+  {id: 'ai-planet', component: AiPlanetEpisode, duration: ai_planetDuration},
+  {id: 'locked-box', component: LockedBoxEpisode, duration: locked_boxDuration},
+  {id: 'emu-war', component: EmuWarEpisode, duration: emu_warDuration},
+  {id: 'no-sleep', component: NoSleepEpisode, duration: no_sleepDuration},
   // NEW_EPISODES_ABOVE
 ];

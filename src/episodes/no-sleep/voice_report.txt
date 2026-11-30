@@ -1,0 +1,20 @@
+imported elevenlabs.mp3   duration 42.67s   words 118  (179 words/min)
+
+s1     0.35   3.29  Three animals that sleep less than you. Counting down.
+s2     3.63   7.84  Number three: the horse. About three hours a day, mostly standing up.
+s3     8.11  11.85  Its legs lock so it can't fall over. To dream, it has to lie down.
+s4    12.27  18.28  Number two: the African elephant, out on the savanna. Two hours a night, the shortest of any mammal measured.
+s5    18.59  23.00  Scientists tracked two of them in Botswana. One stayed awake for forty-six hours.
+s6    23.39  26.53  Number one: the frigatebird. Forty-two minutes a day.
+s7    26.83  31.22  It sleeps while flying, often with half its brain, on trips that can last two months.
+s8    31.47  33.32  Each nap lasts about twelve seconds.
+s9    33.55  35.51  Back on land, it sleeps twelve hours.
+s10   35.79  38.15  You get about eight, and a bed.
+s11   38.51  39.70  I'm going to go lie down.
+
+heard back (whole recording):
+  Three animals that sleep less than you. Counting down. Number three, the horse. About three hours a day, mostly standing up. Its legs lock so it can't fall over. To dream, it has to lie down. Number two, the African elephant. Out on the savanna. Two hours a night, the shortest of any mammal measured. Scientists tracked two of them in Botswana. One stayed awake for 46 hours. Number one, the frigate bird. 42 minutes a day. It sleeps while flying, often with half its brain, on trips that can last two months. Each nap lasts about 12 seconds. Back on land, it sleeps 12 hours. You get about eight and a bed. I'm going to go lie down.
+
+!! WARNING [s5]: script vs heard: forty six -> 46
+!! WARNING [s6]: script vs heard: frigatebird forty two -> frigate bird 42
+WARNINGS: 2

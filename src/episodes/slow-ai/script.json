@@ -1,0 +1,110 @@
+[
+ {
+  "id": "s1",
+  "text": "A startup just launched an A.I. chatbot that types two words a second.",
+  "facts": [
+   "new AI chatbot launched",
+   "about two words a second"
+  ],
+  "screen": [
+   "label: research preview, Nov 30, 2026"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "A normal one does about a hundred forty.",
+  "facts": [
+   "typical chatbot about 140 words a second"
+  ],
+  "screen": [
+   "chip: 70 times slower"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "It's called Bel-0, from Belfort Labs in Belgium.",
+  "facts": [
+   "named Bel-0",
+   "made by Belfort Labs",
+   "Belgian company"
+  ],
+  "screen": [
+   "label: spun out of KU Leuven",
+   "chip: online for three days"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "It's slow on purpose. Your question stays encrypted the whole time, so the server never reads it.",
+  "facts": [
+   "prompt stays encrypted throughout",
+   "server never sees it"
+  ],
+  "screen": [
+   "label: fully homomorphic encryption",
+   "chip: first shown possible at IBM, 2009"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "That costs six hundred times more to run.",
+  "facts": [
+   "over 600 times the running cost"
+  ],
+  "screen": [
+   "chip: runs Meta's Llama 3.1, 8 billion parameters"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "One catch. Making a key takes an hour, so the demo shares one key, and the company keeps it.",
+  "facts": [
+   "a key takes about an hour to make",
+   "demo uses one shared key",
+   "Belfort holds that key"
+  ],
+  "screen": [
+   "chip: it also forgets each question"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "So for now, the private chatbot's maker can read everything.",
+  "facts": [
+   "Belfort can decrypt demo chats"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s8",
+  "text": "Slowly.",
+  "aside": true
+ },
+ {
+  "id": "s9",
+  "text": "A Johns Hopkins cryptographer still called it a pathway to something really cool.",
+  "facts": [
+   "Johns Hopkins cryptographer",
+   "quote: a pathway to something really cool"
+  ],
+  "screen": [
+   "label: Matthew Green, via WIRED"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Belfort's own deadline to catch up is twenty twenty-nine.",
+  "facts": [
+   "aims to match local models by 2029"
+  ],
+  "screen": [
+   "chip: plan: its own chips instead of Nvidia's"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]
