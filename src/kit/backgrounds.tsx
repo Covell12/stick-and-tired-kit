@@ -233,6 +233,63 @@ export const TradingFloor: React.FC<{t: number; tape?: string; children?: React.
   );
 };
 
+/** Data centre aisle: rows of server racks with blinking lights, cable trays and a wall monitor (screen area: x 120-960, y 220-720; children are drawn on it). Added for the openai-limits episode. */
+export const ServerRoom: React.FC<{t: number; children?: React.ReactNode}> = ({t, children}) => {
+  const led = (k: string) => (rnd(k + Math.floor(t * 3 + rnd(k) * 7)) > 0.45 ? 1 : 0.18);
+  const rack = (x: number, w: number, top: number, key: string) => (
+    <g key={key}>
+      <rect x={x} y={top} width={w} height={GROUND - top} fill="#232b3f" stroke={INK} strokeWidth={8} />
+      {Array.from({length: Math.floor((GROUND - top - 40) / 62)}).map((_, r) => (
+        <g key={r} transform={`translate(${x + 14} ${top + 22 + r * 62})`}>
+          <rect width={w - 28} height={46} rx={5} fill="#39445f" stroke={INK} strokeWidth={4} />
+          {[0, 1, 2].map((i) => <circle key={i} cx={18 + i * 20} cy={23} r={6} fill={['#7dff9b', '#ffc93c', '#5fb0ff'][(r + i) % 3]} opacity={led(key + r + i)} />)}
+          {Array.from({length: Math.max(0, Math.floor((w - 120) / 16))}).map((_, i) => <line key={i} x1={84 + i * 16} y1={12} x2={84 + i * 16} y2={34} stroke="#1a2032" strokeWidth={5} />)}
+        </g>
+      ))}
+    </g>
+  );
+  return (
+    <g>
+      <defs><linearGradient id="wall7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#101726" /><stop offset="1" stopColor="#27324d" /></linearGradient></defs>
+      <rect width={1080} height={1920} fill="url(#wall7)" />
+      {/* cable tray and ceiling lights */}
+      <rect x={0} y={118} width={1080} height={34} fill="#4a556f" stroke={INK} strokeWidth={6} />
+      {Array.from({length: 14}).map((_, i) => <path key={i} d={`M${20 + i * 80} 152 q${10 + rnd('cb' + i) * 20} ${30 + rnd('cc' + i) * 40} ${40} 0`} fill="none" stroke={['#5fb0ff', '#ffc93c', '#e23e3e'][i % 3]} strokeWidth={6} />)}
+      {[200, 540, 880].map((x) => <g key={x}><rect x={x - 90} y={40} width={180} height={26} rx={8} fill="#eaf4ff" stroke={INK} strokeWidth={6} /><polygon points={`${x - 90},66 ${x + 90},66 ${x + 190},330 ${x - 190},330`} fill="#eaf4ff" opacity={0.05} /></g>)}
+      {/* wall monitor */}
+      <rect x={96} y={196} width={888} height={548} rx={22} fill="#0b0f1a" stroke={INK} strokeWidth={10} />
+      <rect x={120} y={220} width={840} height={500} rx={8} fill={C.paper} stroke={INK} strokeWidth={5} />
+      {children}
+      <rect x={500} y={744} width={80} height={40} fill="#4a556f" stroke={INK} strokeWidth={6} />
+      {/* racks: far row, then the two near rows */}
+      {[0, 1, 2, 3, 4].map((i) => rack(150 + i * 160, 140, 800, 'f' + i))}
+      <rect x={0} y={784} width={1080} height={20} fill="#4a556f" stroke={INK} strokeWidth={6} />
+      {rack(-40, 190, 840, 'l')}{rack(930, 190, 840, 'r')}
+      {/* raised floor */}
+      <rect y={GROUND} width={1080} height={520} fill="#2d3852" />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={0} y1={GROUND + 50 + i * i * 12} x2={1080} y2={GROUND + 50 + i * i * 12} stroke="#1c2438" strokeWidth={5} />)}
+      {[-3, -2, -1, 0, 1, 2, 3].map((i) => <line key={i} x1={540 + i * 170} y1={GROUND} x2={540 + i * 430} y2={1920} stroke="#1c2438" strokeWidth={5} />)}
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+    </g>
+  );
+};
+
+/** Colour treatment for a whole set: wrap the set in <Mono> to draw it in black and white (amount 1) or washed out (0.5).
+ *  Put the coloured things (screen content, props, the host) OUTSIDE the wrapper, drawn after it, so they keep their colour.
+ *  tint lays a flat colour over the grey set (e.g. tint="#2b4bd8" tintOpacity={0.18} for a cold look). */
+export const Mono: React.FC<{amount?: number; contrast?: number; tint?: string; tintOpacity?: number; children: React.ReactNode}> = ({amount = 1, contrast = 1.08, tint, tintOpacity = 0.15, children}) => (
+  <g>
+    <defs>
+      <filter id="monoF" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="saturate" values={String(1 - amount)} />
+        <feComponentTransfer><feFuncR type="linear" slope={contrast} intercept={(1 - contrast) / 2} /><feFuncG type="linear" slope={contrast} intercept={(1 - contrast) / 2} /><feFuncB type="linear" slope={contrast} intercept={(1 - contrast) / 2} /></feComponentTransfer>
+      </filter>
+    </defs>
+    <g filter="url(#monoF)">{children}</g>
+    {tint && <rect width={1080} height={1920} fill={tint} opacity={tintOpacity} style={{mixBlendMode: 'multiply'}} />}
+  </g>
+);
+
 /** Plain coloured backdrop with soft rays, for end cards and icons. */
 export const Rays: React.FC<{t: number; color: string; color2: string; w?: number; h?: number}> = ({t, color, color2, w = 1080, h = 1920}) => (
   <g>

@@ -27,7 +27,7 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 | 2 | New episode folder | `python3 tools/new_episode.py <name>` | Folder exists, episode is listed in `src/episodes/index.ts` |
 | 3 | Write the script | `src/episodes/<name>/script.json`, then `python3 tools/script_check.py <name>` | Section 2 rules. The check prints OK (16+ spoken facts, 8+ screen facts, estimate under 43.5 s). Read it out loud once. |
 | 4 | Voice it | ElevenLabs (section 3b), or built-in: `python3 tools/voice.py <name>` | **Read `voice_report.txt`. Section 3.** Redo until every warning is fixed or explained. |
-| 5 | Choreograph | `src/episodes/<name>/Episode.tsx` | Section 4 rules. `npx tsc` passes. |
+| 5 | Choreograph | `src/episodes/<name>/Episode.tsx`; pick the look and build this episode's new set first (section 4, "Sets") | Section 4 rules. `npx tsc` passes. New set is in the gallery and the set log (unless the owner said "make it fast"). |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
 | 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
 | 8 | Upload as Private | `bash tools/upload_copy.sh <name>`, then section 7 | No need to ask first. Saved as Private; owner told the title and settings |
@@ -158,6 +158,23 @@ Free plan terms (as of Nov 2026): non-commercial use only, and ElevenLabs asks f
 - Opening: he runs in and skids to a stop while the headline stickers pop. Ending: he lies down and sleeps under the channel name and handle.
 - Detailed sets with small moving parts (clouds, ticker, clock), camera punch-ins on reveals, colour wipes between sets, big captions highlighted word by word.
 - `src/episodes/nvidia` is the reference episode. A new episode should look like it belongs next to it.
+- The host, the lettering, the captions, the opening run-in and the lying-down ending never change. The sets and their colour scheme do change, episode by episode (next block).
+
+**Sets: a look per episode, and one new set per episode** (owner, Nov 29, 2026)
+- **Match the look to the story's feel.** Decide it at the script stage and write one line about it at the top of `Episode.tsx`. Tools: `<Mono>` (black and white, or washed out with `amount={0.5}`, or tinted with `tint`), which sets are chosen, and what is in colour. Examples: a money or billing story in black and white with only the numbers in colour; a courtroom story in cold blue; a celebration in full colour. The host is always in full colour.
+- **With `<Mono>`, draw the coloured things after the set, outside the wrapper**, at the set's content-area coordinates (do not pass them as the set's children, or they turn grey too). `src/episodes/openai-limits` is the worked example.
+- **Build one new set for every episode** and use it in that episode. Add it to `src/kit/backgrounds.tsx` with a comment giving its content area, to the `sets` list in `src/Gallery.tsx`, to the table in section 6 and to the set log below, then run `python3 tools/gallery.py` and look at `docs/sets.jpg`. A set has a content area of about x 120-960, y 220-720, the floor line at `GROUND`, thick ink outlines and two or three small moving parts.
+- **Exception: if the owner says "make it fast"** with the request, skip the new set and use the library.
+- **Use the library.** Every episode uses three or four sets: the new one, at least one set that an earlier episode added (once there are any), and the rest from the original six. Check the set log and pick sets that the last two episodes did not both use, so the channel does not look the same every time.
+
+Set log (add a row per episode):
+
+| Episode | Look | Sets used | New set added |
+|---|---|---|---|
+| nvidia | full colour | Street, Newsroom, Boardroom, TradingFloor, PressRoom | (original six) |
+| iran | full colour | Street, Newsroom, PressRoom | none |
+| rename-ai | full colour | Street, Newsroom, PressRoom, Capitol | none |
+| openai-limits | black and white sets, facts and host in colour | Street, ServerRoom, Newsroom, Boardroom | `ServerRoom` |
 
 **The quality bar**
 - Something changes on screen at every sentence: a pose, a prop, a camera move or a cut.
@@ -230,6 +247,8 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `Capitol` | sky above y 450, sides of the dome | `label` on the building |
 | `PressRoom` | backdrop board x 110-970, y 210-760 | podium at `podiumX`, camera flashes |
 | `TradingFloor` | chart screen x 100-980, y 210-740 | `tape` text scrolls |
+| `ServerRoom` | wall monitor x 120-960, y 220-720 | data centre racks with blinking lights, cable tray (added by openai-limits) |
+| `Mono` | wrapper, not a set | `<Mono amount contrast tint tintOpacity>` draws the set inside it in black and white; coloured content goes after it |
 | `Rays` | whole frame | plain backdrop for end cards |
 
 **Props** — `src/kit/props.tsx`
@@ -296,6 +315,8 @@ Things that cost time in the first run (skip them now):
 - The 3.8 MB limit. Make the upload copy before opening Chrome.
 - Typing `#` in the description opens a hashtag list over the form. One space closes it.
 - The Next and Save buttons sit in the same place at the bottom right of the dialog; Back appears to their left from the second step on.
+- The Chrome window can change size during the upload, which moves Next and Save. Take a screenshot before the final Save click and click where the button is in that screenshot.
+- The owner has been renaming videos to shorter titles when publishing ("Trump renamed AI..."). Aim for a title of about five words.
 
 YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
 
@@ -330,6 +351,8 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **Zoom and shake can show past the edge of a set.** `camTransform` now clamps and overscans; keep using it through `Short`.
 - **Different voices have different gaps.** Cues near a cut need `Math.min(..., cut - 0.05)`.
 - **The Iran episode was liked but thin on information** (about 11 spoken facts). The owner asked for far more facts in the same forty seconds with a clear arc, and to keep the lying-down ending. Section 2, "Density and arc", and `tools/script_check.py` are the result.
+- **A black host on a dark set is hard to see.** In the black-and-white ServerRoom his body and legs nearly vanish against the racks. When a set is dark, keep the area behind him mid-grey or lighter, or lower `contrast` on `<Mono>`.
+- **The voice sometimes adds a word** ("twenty-five on Sol" was read "twenty-five percent on Sol"). If the meaning is right, change the script text to match and run the import again; no need to generate again.
 - **Word count misjudged the length.** The first AI-renaming script was 115 words and came back at 46 s even at speed 1.15, because of "artificial intelligence", "superintelligence" and five spelled-out abbreviations. One sentence was cut and the voice generated again (about 700 credits each time). `script_check.py` now estimates from letters; if it says over 42 s, cut before generating.
 - **A quote shown for under a second cannot be read.** Start a quote card when its sentence starts, not on the last word.
 - **Text inside speech bubbles and on documents overflows.** Source lines of more than about 25 characters ran past the bubble edge, and the hat covered a quote at the bottom of a board. Keep source lines short and put quotes in the top two thirds of the display zone.

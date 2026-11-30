@@ -1,0 +1,20 @@
+imported elevenlabs.mp3   duration 42.50s   words 114  (173 words/min)
+
+s1     0.35   5.40  OpenAI fixed a bug this week. The fix makes ChatGPT run out forty percent sooner.
+s2     5.87   9.18  Its new models, Astra and Sol, launched November seventeenth.
+s3     9.71  13.64  For nine days, a billing mistake undercounted what most paying users used.
+s4    14.03  17.13  Thursday, an OpenAI engineer posted the fix on X.
+s5    17.55  21.25  Same work, forty percent sooner on Astra, twenty-five percent on Sol.
+s6    21.55  23.75  My bank has never found a mistake that fast.
+s7    24.11  26.23  Nobody gets billed for the nine cheap days.
+s8    26.43  29.85  The apology is one extra reset. You can't claim it in the phone app.
+s9    30.19  33.38  OpenAI says the new models still go further than the old ones.
+s10   33.63  38.04  In December, ChatGPT and Codex start sharing one allowance.
+s11   38.43  39.58  I'm going to go lie down.
+
+heard back (whole recording):
+  OpenAI fixed a bug this week. The fix makes ChatGPT run out 40% sooner. Its new models, Astra and Sol, launched November 17th. For nine days, a billing mistake undercounted what most paying users used. Thursday, an OpenAI engineer posted the fix on X. Same work, 40% sooner on Astra, 25% on Sol. My bank has never found a mistake that fast. Nobody gets billed for the nine cheap days. The apology is one extra reset. You can't claim it in the phone app. OpenAI says the new models still go further than the old ones. In December, ChatGPT and Codex start sharing one allowance. I'm going to go lie down.
+
+!! WARNING [s1]: script vs heard: forty -> 40
+!! WARNING [s5]: script vs heard: forty -> 40
+WARNINGS: 2

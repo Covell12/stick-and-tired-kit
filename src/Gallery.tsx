@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {DEF, Pose} from './kit/anim';
 import {POSE} from './kit/acts';
-import {Boardroom, Capitol, Newsroom, PressRoom, Rays, Street, TradingFloor} from './kit/backgrounds';
+import {Boardroom, Capitol, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
 import {Arrow, BigWord, C, Calendar, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SpeechBubble, Stamp, Txt} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
 
@@ -12,7 +12,7 @@ const Label: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, 
 
 export const Gallery: React.FC<{page: string}> = ({page}) => {
   const names = Object.keys(POSE).filter((n) => !['rest', 'stand', 'neutralFace'].includes(n));
-  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
+  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
@@ -22,12 +22,15 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
           const lying = (p.rot ?? 0) < -0.5;
           return (<g key={n}><Stickman p={{...p, px: lying ? x + 110 : x}} t={0} ground={y} scale={0.78} /><Label x={x} y={y + 50}>{n}</Label></g>);
         })}
-        {page === 'sets' && sets.map(([n, el], i) => (
-          <g key={n} transform={`translate(${30 + (i % 4) * 535} ${30 + Math.floor(i / 4) * 945})`}>
-            <svg viewBox="0 0 1080 1920" width={505} height={898}>{el}</svg>
-            <rect width={505} height={898} fill="none" stroke={INK} strokeWidth={5} /><Label x={252} y={880}>{n}</Label>
-          </g>
-        ))}
+        {page === 'sets' && sets.map(([n, el], i) => {
+          const cols = Math.max(4, Math.ceil(sets.length / 2)), w = Math.floor(2100 / cols) - 30, h = Math.round(w * 1920 / 1080);   // two rows, however many sets
+          return (
+            <g key={n} transform={`translate(${30 + (i % cols) * (w + 30)} ${30 + Math.floor(i / cols) * (h + 50)})`}>
+              <svg viewBox="0 0 1080 1920" width={w} height={h}>{el}</svg>
+              <rect width={w} height={h} fill="none" stroke={INK} strokeWidth={5} /><Label x={w / 2} y={h - 18}>{n}</Label>
+            </g>
+          );
+        })}
         {page === 'props' && (
           <g>
             {([

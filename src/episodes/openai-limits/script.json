@@ -1,0 +1,118 @@
+[
+ {
+  "id": "s1",
+  "text": "OpenAI fixed a bug this week. The fix makes ChatGPT run out forty percent sooner.",
+  "facts": [
+   "OpenAI fixed a billing bug",
+   "limits reached 40% faster"
+  ],
+  "screen": [
+   "label: GPT-6.2 Astra, paid plans"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Its new models, Astra and Sol, launched November seventeenth.",
+  "facts": [
+   "models named Astra and Sol",
+   "launched Nov 17"
+  ],
+  "screen": [
+   "label: GPT-6.2",
+   "chip: Astra API price 20% below the old one"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "For nine days, a billing mistake undercounted what most paying users used.",
+  "facts": [
+   "nine days",
+   "billing mistake undercounted usage",
+   "most users affected"
+  ],
+  "screen": [
+   "chip: Nov 17 to Nov 26",
+   "quote: 'incorrectly discounted'"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Thursday, an OpenAI engineer posted the fix on X.",
+  "facts": [
+   "announced Thursday Nov 26",
+   "by an OpenAI engineer",
+   "on X"
+  ],
+  "screen": [
+   "label: Thibault Sottiaux, Codex and ChatGPT",
+   "quote: 'the same work will use more of your plan's usage allowance'"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Same work, forty percent sooner on Astra, twenty-five percent on Sol.",
+  "facts": [
+   "Astra 40% faster",
+   "Sol 25% faster"
+  ],
+  "screen": [
+   "chip: same plan covers about 71% of last week's work on Astra",
+   "chip: about 80% on Sol"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "My bank has never found a mistake that fast.",
+  "aside": true
+ },
+ {
+  "id": "s7",
+  "text": "Nobody gets billed for the nine cheap days.",
+  "facts": [
+   "no retroactive charges"
+  ],
+  "screen": [
+   "chip: other models not affected"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "The apology is one extra reset. You can't claim it in the phone app.",
+  "facts": [
+   "compensation: one banked reset",
+   "not redeemable in the mobile app"
+  ],
+  "screen": [
+   "label: Go, Plus, Pro, Business",
+   "chip: only once you're under 80% left"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "OpenAI says the new models still go further than the old ones.",
+  "facts": [
+   "OpenAI: still lasts longer than predecessors"
+  ],
+  "screen": [
+   "label: vs GPT-6 Astra and GPT-6.1 Sol"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "In December, ChatGPT and Codex start sharing one allowance.",
+  "facts": [
+   "December change",
+   "ChatGPT and Codex share one allowance"
+  ],
+  "screen": [
+   "label: Plus, Pro, Business",
+   "chip: early test with some Pro users since Nov 24"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]
