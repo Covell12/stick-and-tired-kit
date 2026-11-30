@@ -57,7 +57,7 @@ A viewer should finish the Short able to retell the story with its dates and num
 - **Cut every sentence that only connects.** "So here's what happened next" is two seconds with no fact in it.
 - **Time order.** Tell it in the order it happened, each sentence starting from when ("In May", "Two weeks later", "On Thanksgiving"). The only thing out of order is the first sentence.
 - **Same name every time.** Introduce each side once with its full name, then use one short name for it. No pronoun where two sides could be meant.
-- **Pace.** Measured on the first two episodes: the voice says about 3.2 words a second at speed 1.1 and pauses about 0.3 s after each sentence, so 40 seconds holds about 115 words. More sentences means more pauses; 12 full sentences carry more than 15 short ones. Voice speed 1.1, or 1.15 at most. Do not buy room by speeding up the voice. With the built-in voice, set `gap` to 0.15 to 0.3 s, and 0.45 s once, before the turn.
+- **Pace.** Measured on three episodes: the voice says about 14 letters a second at speed 1.1 (roughly 3.2 short words, or 2.8 long ones) and pauses about 0.3 s after each sentence. Forty-two seconds holds about 500 letters: 115 plain words, or 105 when the story is full of long words and abbreviations read letter by letter ("S.E.C.", "U.N."). More sentences means more pauses; 12 full sentences carry more than 15 short ones. Voice speed 1.1, or 1.15 at most. Do not buy room by speeding up the voice. With the built-in voice, set `gap` to 0.15 to 0.3 s, and 0.45 s once, before the turn.
 
 The arc, with rough times. Every episode has all seven beats:
 
@@ -330,6 +330,8 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **Zoom and shake can show past the edge of a set.** `camTransform` now clamps and overscans; keep using it through `Short`.
 - **Different voices have different gaps.** Cues near a cut need `Math.min(..., cut - 0.05)`.
 - **The Iran episode was liked but thin on information** (about 11 spoken facts). The owner asked for far more facts in the same forty seconds with a clear arc, and to keep the lying-down ending. Section 2, "Density and arc", and `tools/script_check.py` are the result.
+- **Word count misjudged the length.** The first AI-renaming script was 115 words and came back at 46 s even at speed 1.15, because of "artificial intelligence", "superintelligence" and five spelled-out abbreviations. One sentence was cut and the voice generated again (about 700 credits each time). `script_check.py` now estimates from letters; if it says over 42 s, cut before generating.
+- **A quote shown for under a second cannot be read.** Start a quote card when its sentence starts, not on the last word.
 - **Text inside speech bubbles and on documents overflows.** Source lines of more than about 25 characters ran past the bubble edge, and the hat covered a quote at the bottom of a board. Keep source lines short and put quotes in the top two thirds of the display zone.
 - **The first test was landscape, long-winded and had a robotic voice.** The owner wants Shorts format, a tired deadpan host, big captions, detailed sets.
 

@@ -1,0 +1,20 @@
+imported elevenlabs.mp3   duration 43.01s   words 106  (159 words/min)
+
+s1     0.35   4.54  The U.S. government renamed artificial intelligence. It's super intelligence now.
+s2     4.83   7.49  President Trump says artificial makes it sound fake.
+s3     7.87  12.48  On September nineteenth he polled three names: Superior, Extreme and Supreme.
+s4    12.91  16.69  Superior won. Three days later, at the U.N., he announced Super.
+s5    16.99  21.14  A week later he signed the order: agencies write S.I., not A.I.
+s6    21.55  25.57  But to researchers, superintelligence means a machine smarter than every human.
+s7    25.95  27.63  So autocomplete got a promotion.
+s8    27.87  31.22  It only covers the executive branch. The law still says artificial.
+s9    31.63  34.81  Saturday, he posted that the S.E.C. will soon make it mandatory.
+s10   34.99  38.63  Fox's Brit Hume replied that no agency can do that.
+s11   38.91  40.06  I'm going to go lie down.
+
+heard back (whole recording):
+  The US government renamed artificial intelligence. It's super intelligence now. President Trump says artificial makes it sound fake. On September 19th, he polled three names, superior, extreme, and supreme. Superior won. Three days later, at the UN, he announced Super. A week later, he signed the order. Agencies write SI, not AI. But to researchers, super intelligence means a machine smarter than every human. So, Autocomplete got a promotion. It only covers the executive branch. The law still says artificial. Saturday, he posted that the SEC will soon make it mandatory. Fox's Britt Hume replied that no agency can do that. I'm going to go lie down.
+
+!! WARNING [s6]: script vs heard: superintelligence -> super intelligence
+!! WARNING [s10]: script vs heard: brit -> britt
+WARNINGS: 2

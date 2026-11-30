@@ -16,19 +16,21 @@ script = json.load(open(ep if ep.endswith('.json') else f'{root}/src/episodes/{e
 
 # targets (GUIDE.md section 2, "Density and arc")
 WORDS = (100, 120); SPOKEN_MIN = 16; SCREEN_MIN = 8; ASIDES_MAX = 2; LEN_MAX = (40.0, 43.0); SENT_WORDS = 16
-WPS = 3.21 * speed / 1.1         # measured on the iran episode: ElevenLabs "Mike" at 1.1, pauses left out
+CPS = 14.3 * speed / 1.1         # letters a second, measured on three episodes (ElevenLabs "Mike"), pauses left out.
+                                 # Words mislead: 106 words full of long words and abbreviations ran longer than 112 short ones.
 PAUSE = 0.3                      # the voice's own pause per sentence (ElevenLabs sets these, not `gap`)
-TAIL = 3.25                      # lead-in plus sign-off to the end of the outro
+TAIL = 3.3                       # lead-in plus sign-off to the end of the outro
 BANNED = ['buckle up', "let's dive in", "here's the thing", "here's where", 'but wait', 'plot twist', 'spoiler alert',
           "you won't believe", 'moral of the story', 'stay tuned', 'the result?', 'wild', 'insane', 'crazy', 'shocking',
           'stunning', 'bombshell', 'never say never', 'long story short', 'at the end of the day', "it's not just"]
 NUM = r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b"
 
 fails, warns, rows = [], [], []
-words = spoken = screen = asides = 0
+words = letters = spoken = screen = asides = 0
 gaps = 0.0
 for s in script:
     n = len(s['text'].split()); words += n; gaps += s.get('gap', 0.22)
+    letters += len(re.sub(r'[^A-Za-z0-9]', '', s['text'])) + 2 * len(re.findall(r'[A-Z]\.', s['text']))   # "U.S." is said as letter names
     f, sc = s.get('facts', []), s.get('screen', [])
     spoken += len(f); screen += len(sc)
     flag = ''
@@ -45,7 +47,7 @@ for s in script:
         if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
 
-est = words / WPS + PAUSE * len(script) + TAIL   # within about 1.5 s on nvidia and iran
+est = letters / CPS + PAUSE * len(script) + TAIL   # within about 2 s on nvidia, iran and rename-ai
 last = script[-1]['text'].lower()
 if 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
 if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} or more.')
@@ -56,7 +58,7 @@ if est > LEN_MAX[1]: fails.append(f'estimated {est:.1f} s; over {LEN_MAX[1]:.0f}
 elif est < LEN_MAX[0] - 3: warns.append(f'estimated {est:.1f} s; there is room for more facts.')
 
 print('\n'.join(rows))
-print(f"\n{ep}: {len(script)} sentences, {words} words, {spoken} spoken facts, {screen} screen-only facts, "
+print(f"\n{ep}: {len(script)} sentences, {words} words, {letters} letters, {spoken} spoken facts, {screen} screen-only facts, "
       f"{spoken + screen} in all ({(spoken + screen) / est * 10:.1f} per 10 s), estimated {est:.1f} s at speed {speed}")
 for w in warns: print('WARN', w)
 for f in fails: print('FAIL', f)

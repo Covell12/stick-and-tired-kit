@@ -1,0 +1,121 @@
+[
+ {
+  "id": "s1",
+  "text": "The U.S. government renamed artificial intelligence. It's super intelligence now.",
+  "facts": [
+   "federal government renamed AI",
+   "new term: super intelligence"
+  ],
+  "screen": [
+   "chip: official since Sept 29, 2026"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "President Trump says artificial makes it sound fake.",
+  "facts": [
+   "Trump: 'artificial' makes it 'sound fake'"
+  ],
+  "screen": [
+   "label: term coined 1955",
+   "label: said at the U.N., Sept 22"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "On September nineteenth he polled three names: Superior, Extreme and Supreme.",
+  "facts": [
+   "Sept 19",
+   "poll of followers",
+   "options Superior / Extreme / Supreme Intelligence"
+  ],
+  "screen": [
+   "quote: 'inaccurate, and very ineloquent'",
+   "label: Truth Social poll"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Superior won. Three days later, at the U.N., he announced Super.",
+  "facts": [
+   "'superior intelligence' won a poll",
+   "Sept 22 UN General Assembly speech",
+   "announced 'super intelligence'"
+  ],
+  "screen": [
+   "calendar SEP 22",
+   "label: U.N. General Assembly"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "A week later he signed the order: agencies write S.I., not A.I.",
+  "facts": [
+   "executive order signed Sept 29",
+   "agencies must use SI instead of AI"
+  ],
+  "screen": [
+   "order title: Inaugurating The Era Of Super Intelligence",
+   "chip: six tech executives signed an accord that day"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "But to researchers, superintelligence means a machine smarter than every human.",
+  "facts": [
+   "superintelligence is an existing research term",
+   "means AI beyond all human ability"
+  ],
+  "screen": [
+   "quote: Nick Bostrom, 1998",
+   "label: Google DeepMind, 2023: 'not yet achieved'"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "So autocomplete got a promotion.",
+  "aside": true
+ },
+ {
+  "id": "s8",
+  "text": "It only covers the executive branch. The law still says artificial.",
+  "facts": [
+   "order applies to the executive branch only",
+   "statutes are unchanged"
+  ],
+  "screen": [
+   "chip: 60 days to propose a legal definition",
+   "chip: poll: 68% back an AI slowdown bill"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Saturday, he posted that the S.E.C. will soon make it mandatory.",
+  "facts": [
+   "Nov 28 post",
+   "names the SEC",
+   "says the term will be mandatory"
+  ],
+  "screen": [
+   "label: SEC Chair Paul Atkins",
+   "quote: 'will soon be making that term mandatory', Nov 28"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Fox's Brit Hume replied that no agency can do that.",
+  "facts": [
+   "Brit Hume of Fox News replied",
+   "no agency can make a name mandatory"
+  ],
+  "screen": [
+   "quote: 'no government agency can make any name for it mandatory'"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

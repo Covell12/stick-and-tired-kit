@@ -1,10 +1,12 @@
 import React from 'react';
 import {duration as nvidiaDuration, NvidiaEpisode} from './nvidia/Episode';
 import {duration as iranDuration, IranEpisode} from './iran/Episode';
+import {duration as rename_aiDuration, RenameAiEpisode} from './rename-ai/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'nvidia', component: NvidiaEpisode, duration: nvidiaDuration},
   {id: 'iran', component: IranEpisode, duration: iranDuration},
+  {id: 'rename-ai', component: RenameAiEpisode, duration: rename_aiDuration},
   // NEW_EPISODES_ABOVE
 ];
