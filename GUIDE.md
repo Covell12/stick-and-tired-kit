@@ -30,7 +30,7 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 | 5 | Choreograph | `src/episodes/<name>/Episode.tsx`; pick the look and build this episode's new set first (section 4, "Sets") | Section 4 rules. `npx tsc` passes. New set is in the gallery and the set log (unless the owner said "make it fast"). |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
 | 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
-| 7b | Check the motion, make the thumbnail | `python3 tools/motion_check.py <name>`, then edit `src/episodes/<name>/thumb.tsx` and run `bash tools/thumb.sh <name>` | Motion check prints OK (section 4, "Motion"). Look at `out/<name>_thumb.jpg` and the stamp-size copy (section 7b). |
+| 7b | Check the motion | `python3 tools/motion_check.py <name>` | Prints OK (section 4, "Motion"). |
 | 8 | Upload as Private | `bash tools/upload_copy.sh <name>`, then section 7 | No need to ask first. Saved as Private; owner told the title and settings |
 | 9 | Publish | Section 7 step 9 | Only on the owner's yes for that video |
 
@@ -246,7 +246,6 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 - `<Short tm voice cam impacts cuts sfx>{(t) => world}</Short>` owns canvas, camera, shake, wipes, captions, audio, fade.
 - `<Outro t at />` channel name + handle end card.
 - `drift` on `Short` (default 0.035): slow automatic camera push-in or pull-out in every scene.
-- `src/kit/Thumb.tsx`: `<Thumb bg lines pose tag />`, the 1080x1920 thumbnail (section 7b).
 
 **Character** — `src/kit/Stickman.tsx`, `src/kit/acts.ts`
 - `<Stickman p t ground scale mouth handA handB handBUp hat />`. `handB` turns with the forearm (magnifier), `handBUp` stays upright (mug, mic), `handA` is the back hand (popcorn).
@@ -342,24 +341,11 @@ Things that cost time in the first run (skip them now):
 
 YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
 
-### 7b. Titles and thumbnails (owner, Nov 30, 2026: "really good and clickbait")
+### 7b. Titles and thumbnails
 
-**Titles.** Write the title most likely to be clicked that is still true of the video. There is no fixed length; under 60 characters so it is not cut off. Lead with the name people know and the surprising fact or number, as in `Nvidia's CEO quit and came back in 11 days` and `OpenAI fixed a bug. ChatGPT now runs out 40% sooner.` The owner sometimes renames a video when publishing ("Trump renamed AI...", "ChatGPT just got downgraded"); that is the owner's call and not a rule for the kit (owner, Nov 30, 2026). The title and the thumbnail headline should say two different things.
+**Titles.** Write the title most likely to be clicked that is still true of the video. There is no fixed length; under 60 characters so it is not cut off. Lead with the name people know and the surprising fact or number, as in `Nvidia's CEO quit and came back in 11 days` and `OpenAI fixed a bug. ChatGPT now runs out 40% sooner.` The owner sometimes renames a video when publishing ("Trump renamed AI...", "ChatGPT just got downgraded"); that is the owner's call and not a rule for the kit (owner, Nov 30, 2026).
 
-**Thumbnails.** `src/episodes/<name>/thumb.tsx` holds one `<Thumb>`; `bash tools/thumb.sh <name>` writes `out/<name>_thumb.jpg` (1080x1920) and `out/<name>_thumb_small.jpg` (stamp size). Look at both.
-- **Headline: two or three lines, one or two words a line, nine words at most.** It says the strangest true thing in the story, and it is different from the title so the pair says two things: title "ChatGPT just got downgraded", thumbnail "THE FIX COST YOU 40%".
-- **One line in red, one in yellow at most, the rest white.** The red line is the number or the punch word.
-- **His face carries it.** Use a pose that reads at stamp size: `shock`, `ohNo`, `facepalm`, `shrug`, `smug`. Not `neutralFace`, not `think`.
-- **A tag** of one to three words names who or what (NVIDIA CEO, CHATGPT, MONTH 9).
-- **Background:** the episode's main set, in the episode's look (wrap it in `<Mono>` if the episode is black and white).
-- **Curiosity, not lies.** Leave out the answer, never state something false. No invented quotes, no "BANNED" unless it is, no real person's face, nothing a viewer would feel tricked by after watching. YouTube removes misleading thumbnails, and viewers who feel tricked swipe away, which hurts the video more than a duller thumbnail would.
-- If the small copy cannot be read, cut words until it can.
-
-Every new episode gets a custom thumbnail, uploaded with the video. The first four episodes keep the frames they have (owner, Nov 30, 2026).
-
-**Putting it on the video.** BLOCKED until the owner verifies the channel (tried Nov 30 on google-rent). The Upload file button and its input (`#file-loader`) are on the page and the file reaches the input, but Studio drops it without a message. Settings > Channel > Feature eligibility shows "Intermediate features" (which include custom thumbnails) as Eligible, not Enabled; turning them on needs a one-time phone verification that only the owner can do. Until then, make the thumbnail anyway, send it to the owner with the video, and say it is not on the video. After verification, do this and check the Thumbnail box shows the picture before going on:
-- New upload: in the Details step, `find` "Thumbnail Upload file input", then `file_upload` with `out/<name>_thumb.jpg` (alone, origin `https://studio.youtube.com`) before clicking Next.
-- Existing video: `https://studio.youtube.com/video/<id>/edit`, same `find` and `file_upload`, then Save at the top right. A video that is already Public needs the owner's yes before its thumbnail or title is changed.
+**Thumbnails.** The kit does not make thumbnails (owner, Nov 30, 2026). The channel cannot use custom ones: they need "Intermediate features", which are not enabled on the account. Each Short keeps the frame YouTube picks, or the owner chooses one with "Select from video" in Studio. Do not build a thumbnail maker again unless the owner asks.
 
 ## 8. Research rules (step 1)
 
@@ -396,7 +382,6 @@ Every new episode gets a custom thumbnail, uploaded with the video. The first fo
 - **Long numbers get clipped by a camera punch-in.** `$920,000,000` at size 112 ran off both edges once the camera zoomed. Keep a line under 840 px wide and the punch-in at 1.13 or less when wide text is up.
 - **One broken episode stops every render**, the gallery included: a freshly scaffolded episode fails until its `timing.json` exists and its cue words match. Voice and choreograph it before running `gallery.py`.
 - **Episodes two to four had half the motion of the first.** The owner asked for more dynamics. Cause: one spot per scene and poses instead of moves. Section 4 (Motion), the movement moves and `tools/motion_check.py` are the fix.
-- **The first thumbnail layout hid his face** behind the headline because his head height was guessed. `Thumb` now places the face from the measured head height (372 px above the ground at scale 1).
 - **A black host on a dark set is hard to see.** In the black-and-white ServerRoom his body and legs nearly vanish against the racks. When a set is dark, keep the area behind him mid-grey or lighter, or lower `contrast` on `<Mono>`.
 - **The voice sometimes adds a word** ("twenty-five on Sol" was read "twenty-five percent on Sol"). If the meaning is right, change the script text to match and run the import again; no need to generate again.
 - **Word count misjudged the length.** The first AI-renaming script was 115 words and came back at 46 s even at speed 1.15, because of "artificial intelligence", "superintelligence" and five spelled-out abbreviations. One sentence was cut and the voice generated again (about 700 credits each time). `script_check.py` now estimates from letters; if it says over 42 s, cut before generating.
@@ -409,7 +394,7 @@ Every new episode gets a custom thumbnail, uploaded with the video. The first fo
 - Character motion: the leg-snapping the owner reported is fixed. Ask after each episode whether any other movement looks rough, and fix it in the shared `act` moves so every episode benefits.
 - Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
 - Listen-test of the chosen sounds in `tools/sfx_pack.py` (they were picked by file name).
-- YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), custom thumbnails, playlists, and uploading a full-quality file.
+- YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), playlists, and uploading a full-quality file.
 - ElevenLabs plan: free for now (non-commercial; its terms ask for a title credit, which the owner has chosen to put in the description). Move to Starter before monetizing.
 - More sets and props as stories need them (courtroom, office desk, airport, podium close-up). Add them to `backgrounds.tsx` / `props.tsx` and to `src/Gallery.tsx`, then `python3 tools/gallery.py`.
 
