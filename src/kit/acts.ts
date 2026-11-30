@@ -82,6 +82,42 @@ export const act = {
     P.H(t + 0.32, 'hy', 'lean', 'lfx', 'lfy', 'rfx', 'rfy', 'a1', 'a2', 'b1', 'b2', 'eo', 'mo');
     P.K(t + 0.64, {...STAND, ...REST, eo: 1, mo: 0, face: 0.3});
   },
+  // ----- movement moves (added Nov 30, 2026: the owner asked for more motion) -----
+  /** walks to px with real steps (dur seconds, about 0.2 s a step). Use it whenever he changes place; never slide him. */
+  walkTo(P: Tracks, t: number, px: number, dur = 0.7) {
+    const from = P.val('px', t), dir = px >= from ? 1 : -1, n = Math.max(2, Math.round(dur / 0.2)), sd = dur / n;
+    P.H(t, 'px', 'hy', 'lfx', 'lfy', 'rfx', 'rfy', 'lean', 'kn', 'face');
+    P.K(t + 0.06, {face: dir * 0.85, lean: dir * 0.1, kn: dir * 0.7}, 'io');
+    for (let i = 0; i < n; i++) {
+      const L = i % 2 === 0, m = t + (i + 0.5) * sd, e = t + (i + 1) * sd;
+      P.K(m, {...(L ? {lfy: 104, lfx: -32 + dir * 44} : {rfy: 104, rfx: 32 + dir * 44}), hy: 149}, 'io');
+      P.K(e, {...(L ? {lfy: 142, lfx: -32} : {rfy: 142, rfx: 32}), hy: 142}, 'io');
+    }
+    P.K(t + dur, {px}, 'io');
+    P.K(t + dur + 0.14, {lean: 0, kn: 0}, 'io');
+  },
+  /** n quick excited bounces on the spot (0.26 s each) */
+  bounce(P: Tracks, t: number, n = 3, h = 24) { P.H(t, 'hy', 'lfy', 'rfy'); for (let i = 0; i < n; i++) { P.K(t + i * 0.26 + 0.11, {hy: 142 + h, lfy: 150, rfy: 150}, 'out'); P.K(t + i * 0.26 + 0.26, FEET(142), 'in'); } },
+  /** flinches away: slides back dist px (negative = to the right), leaning back, eyes wide. 0.5 s. Pair with a small shake */
+  recoil(P: Tracks, t: number, dist = 80) {
+    const from = P.val('px', t), d = dist >= 0 ? 1 : -1;
+    P.H(t, 'px', 'lean', 'hy', 'lfy', 'rfy');
+    P.K(t + 0.14, {px: from - dist, lean: -0.3 * d, eo: 1.7, mo: 0.8, brow: 1, ...FEET(134), a1: -1.2, a2: -2.4, b1: 1.2, b2: 2.4}, 'out');
+    P.K(t + 0.5, {lean: 0, ...FEET(142)}, 'io');
+  },
+  /** head snaps left and right n times, as if looking for someone (0.5 s per pair) */
+  lookAround(P: Tracks, t: number, n = 2) { P.H(t, 'face', 'lx', 'tilt'); for (let i = 0; i < n; i++) { P.K(t + i * 0.5 + 0.2, {face: -0.85, lx: -1, tilt: -0.08}, 'io'); P.K(t + i * 0.5 + 0.45, {face: 0.85, lx: 1, tilt: 0.08}, 'io'); } P.K(t + n * 0.5 + 0.2, {face: 0.3, lx: 0, tilt: 0}, 'io'); },
+  /** lifts a foot and stamps it down. The foot lands at t + 0.27: put a thud and a shake of 12 there */
+  stomp(P: Tracks, t: number) {
+    P.H(t, 'rfy', 'rfx', 'lfy', 'lean', 'brow', 'hy');
+    P.K(t + 0.15, {rfy: 92, rfx: 54, lean: -0.1, brow: -1, hy: 146}, 'out');
+    P.K(t + 0.27, {rfy: 136, rfx: 32, lean: 0.08, hy: 136, lfy: 136}, 'in');
+    P.K(t + 0.45, {...FEET(142), lean: 0}, 'io');
+  },
+  /** shoulders drop, knees bend, head hangs (0.35 s). Follow with act.getUp or a new pose */
+  slump(P: Tracks, t: number) { P.H(t); P.K(t + 0.35, {...FEET(118), lean: 0.2, tilt: 0.32, a1: -0.1, a2: 0, b1: 0.1, b2: 0, eo: 0.5, brow: 0, mo: 0, ly: 1}, 'io'); },
+  /** leans towards something to stare at it (dir 1 = right, -1 = left), 0.22 s */
+  leanIn(P: Tracks, t: number, dir = 1) { P.H(t); P.K(t + 0.22, {lean: 0.34 * dir, tilt: -0.14 * dir, eo: 1.5, brow: -1, face: dir * 0.9, lx: dir, ...FEET(132)}, 'out'); },
   /** signature outro: sighs, lies down and falls asleep (lands at t+0.38). Follow with <Zzz> */
   sleep(P: Tracks, t: number, px = 640) {
     P.K(t + 0.12, {lean: -0.2, tilt: -0.25, eo: 0.3, mo: 0, rot: -0.25}, 'io');

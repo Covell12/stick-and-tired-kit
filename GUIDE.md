@@ -30,6 +30,7 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 | 5 | Choreograph | `src/episodes/<name>/Episode.tsx`; pick the look and build this episode's new set first (section 4, "Sets") | Section 4 rules. `npx tsc` passes. New set is in the gallery and the set log (unless the owner said "make it fast"). |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
 | 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
+| 7b | Check the motion, make the thumbnail | `python3 tools/motion_check.py <name>`, then edit `src/episodes/<name>/thumb.tsx` and run `bash tools/thumb.sh <name>` | Motion check prints OK (section 4, "Motion"). Look at `out/<name>_thumb.jpg` and the stamp-size copy (section 7b). |
 | 8 | Upload as Private | `bash tools/upload_copy.sh <name>`, then section 7 | No need to ask first. Saved as Private; owner told the title and settings |
 | 9 | Publish | Section 7 step 9 | Only on the owner's yes for that video |
 
@@ -176,6 +177,20 @@ Set log (add a row per episode):
 | rename-ai | full colour | Street, Newsroom, PressRoom, Capitol | none |
 | openai-limits | black and white sets, facts and host in colour | Street, ServerRoom, Newsroom, Boardroom | `ServerRoom` |
 
+**Motion** (owner, Nov 30, 2026: "more dynamics")
+
+Measured with `tools/motion_check.py`: the nvidia episode changes 10.8% of the picture every 0.1 s and is still 13% of the time. The next three episodes were about 5% and still 20 to 29% of the time, because the host stood in one spot presenting a screen. The targets are the nvidia numbers or better: **average change 9% or more, still 12% of the time or less, no still stretch over 1.0 s.** Run the check after rendering; it names the seconds that are still.
+
+How to get there:
+- **He goes places.** After the run-in he changes position at least four times: `act.walkTo` across the set, `act.jumpTo`, `act.recoil`. Put the facts on both sides of the set so he has a reason to cross. Never slide him by keying `px` alone.
+- **A move, not only a pose, at least every 3 seconds.** Ten or more `act.` calls per episode: `walkTo`, `bounce`, `recoil`, `lookAround`, `stomp`, `slump`, `leanIn`, plus the older `hop`, `nod`, `headShake`, `shock`, `doubleTake`, `scratch`, `faint`. `docs/moves.jpg` shows the new ones.
+- **He handles things.** At least two props in his hands or acted on per episode (phone, mug, magnifier, mic, popcorn, a paper he stamps, a chart he points along).
+- **Text arrives and stays alive.** Every text item enters with `Pop`, a slide or a `slam`, and sits inside `<Float>` while it is up so it bobs slightly. Numbers count up with `<CountUp>`; bars fill with `<Meter>`. Nothing appears by fading in on the spot.
+- **The camera works.** `Short` now drifts by itself (a slow push-in or pull-out with a slight slide in every scene; `drift={0}` turns it off). On top of that: a punch-in on every reveal, and at least two pans that follow him when he walks (key `cx` to his `px`).
+- **Sets move too.** Use `scroll` on the Street for a second walk, tickers, blinking racks; pick sets with moving parts for the longest scene.
+- **One physical gag per episode**, sized to the story: a spit take, a faint, popcorn, a stomp. Not on stories about deaths.
+- A held, readable pose under a punchline is fine if it lasts under a second.
+
 **The quality bar**
 - Something changes on screen at every sentence: a pose, a prop, a camera move or a cut.
 - He holds each pose steadily. Lines do not jitter (`boil` is 0) and `alive()` adds only slight breathing and blinks (`idle` 0.4). Life comes from changing pose at least every 1.5 seconds, not from constant wobble.
@@ -229,12 +244,15 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 **Frame** — `src/kit/Short.tsx`
 - `<Short tm voice cam impacts cuts sfx>{(t) => world}</Short>` owns canvas, camera, shake, wipes, captions, audio, fade.
 - `<Outro t at />` channel name + handle end card.
+- `drift` on `Short` (default 0.035): slow automatic camera push-in or pull-out in every scene.
+- `src/kit/Thumb.tsx`: `<Thumb bg lines pose tag />`, the 1080x1920 thumbnail (section 7b).
 
 **Character** — `src/kit/Stickman.tsx`, `src/kit/acts.ts`
 - `<Stickman p t ground scale mouth handA handB handBUp hat />`. `handB` turns with the forearm (magnifier), `handBUp` stays upright (mug, mic), `handA` is the back hand (popcorn).
 - `alive(P, t, {runUntil, cadence})` → final pose with run cycle, breathing, blinks.
 - Poses (`POSE.x`): rest, stand, neutralFace, lookUp, lookCam, lookLeft, lookRight, presentUp, pointRight, pointLeft, fingerUp, armsCrossed, smug, shock, ohNo, handOnCheek, think, scratchHead, shrug, cheer, weary, facepalm, holdOut, sip, holdTray, magnifyUp, waveHi, lying.
 - Moves (`act.x(P, time, ...)`): hop, nod, headShake, shock, doubleTake, spitTake, faint, twitch, getUp, jumpTo, munch, wave, scratch, skid, sleep.
+- Movement moves (added Nov 30; pictures in `docs/moves.jpg`): `walkTo(P, t, px, dur)` real steps to a new spot, `bounce(P, t, n)`, `recoil(P, t, dist)`, `lookAround(P, t, n)`, `stomp(P, t)` (lands at t + 0.27), `slump(P, t)`, `leanIn(P, t, dir)`.
 - Keys: `P.K(time, pose, ease)` moves INTO the pose by `time`; `P.H(time)` holds until `time`. Keys must be added in time order (an error tells you if not).
 - Pose parameters: `px` feet x · `hy` hip height (142 standing) · `rot` whole-body rotation · `lean` · `tilt` head · `face` -1..1 which way he faces · arms `a1 a2 b1 b2` (0 down, 1.57 right, 3.14 up, negative left) · feet `lfx lfy rfx rfy` · `kn` leg direction (0 = standing, legs bow outwards; 1 = both legs turned right for running or lying; -1 = both left) · face `eo` eyes (1 normal, 1.8 wide, <0.3 closed) `lx ly` gaze `mo` mouth `smile` `brow` `wink` `xe` (X eyes).
 
@@ -253,6 +271,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 
 **Props** — `src/kit/props.tsx`
 - Text: `Txt`, `BigWord` (sticker headline), `Pill` (label), `Stamp` + `slam()` (stamp hitting paper), `SpeechBubble`
+- Alive: `Float` (wrap anything that stays on screen), `CountUp` (number that counts to its value), `Meter` (bar that fills)
 - Objects: `Calendar` (with `flip`), `Phone` (rings), `Mug`, `Magnifier`, `Popcorn`, `Mic`, `LineChart`, `Arrow`
 - Effects: `Pop` (anything popping in/out), `Confetti`, `Particles`, `Dust`, `Burst`, `SpeedLines`, `Stars`, `Questions`, `Zzz`, `Wipe`
 - `Captions` are automatic inside `Short`.
@@ -320,6 +339,23 @@ Things that cost time in the first run (skip them now):
 
 YouTube rules to respect: every episode needs its own jokes and angle (templated, mass-produced videos lose monetization), and realistic AI content needs the disclosure label.
 
+### 7b. Titles and thumbnails (owner, Nov 30, 2026: "really good and clickbait")
+
+**Titles.** The owner renames videos when publishing: "Trump renamed AI...", "ChatGPT just got downgraded". Write titles like those: three to five words, a plain claim about a name people know, present or just-past tense, no colon, no "explained". The title must be true. "Downgraded" is fair for a product that now runs out sooner; "ChatGPT is dead" is not.
+
+**Thumbnails.** `src/episodes/<name>/thumb.tsx` holds one `<Thumb>`; `bash tools/thumb.sh <name>` writes `out/<name>_thumb.jpg` (1080x1920) and `out/<name>_thumb_small.jpg` (stamp size). Look at both.
+- **Headline: two or three lines, one or two words a line, nine words at most.** It says the strangest true thing in the story, and it is different from the title so the pair says two things: title "ChatGPT just got downgraded", thumbnail "THE FIX COST YOU 40%".
+- **One line in red, one in yellow at most, the rest white.** The red line is the number or the punch word.
+- **His face carries it.** Use a pose that reads at stamp size: `shock`, `ohNo`, `facepalm`, `shrug`, `smug`. Not `neutralFace`, not `think`.
+- **A tag** of one to three words names who or what (NVIDIA CEO, CHATGPT, MONTH 9).
+- **Background:** the episode's main set, in the episode's look (wrap it in `<Mono>` if the episode is black and white).
+- **Curiosity, not lies.** Leave out the answer, never state something false. No invented quotes, no "BANNED" unless it is, no real person's face, nothing a viewer would feel tricked by after watching. YouTube removes misleading thumbnails, and viewers who feel tricked swipe away, which hurts the video more than a duller thumbnail would.
+- If the small copy cannot be read, cut words until it can.
+
+**Putting it on the video.** Custom Shorts thumbnails work on this channel (seen Nov 30: the details page has "Thumbnail > Upload file" and a hidden file input). Uploading one has not been done yet; the first time, check the result on the Shorts tab.
+- New upload: in the Details step, `find` "Thumbnail Upload file input", then `file_upload` with `out/<name>_thumb.jpg` (alone, origin `https://studio.youtube.com`) before clicking Next.
+- Existing video: `https://studio.youtube.com/video/<id>/edit`, same `find` and `file_upload`, then Save at the top right. A video that is already Public needs the owner's yes before its thumbnail or title is changed.
+
 ## 8. Research rules (step 1)
 
 - Search first, always. News moves; do not write from memory.
@@ -351,6 +387,8 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **Zoom and shake can show past the edge of a set.** `camTransform` now clamps and overscans; keep using it through `Short`.
 - **Different voices have different gaps.** Cues near a cut need `Math.min(..., cut - 0.05)`.
 - **The Iran episode was liked but thin on information** (about 11 spoken facts). The owner asked for far more facts in the same forty seconds with a clear arc, and to keep the lying-down ending. Section 2, "Density and arc", and `tools/script_check.py` are the result.
+- **Episodes two to four had half the motion of the first.** The owner asked for more dynamics. Cause: one spot per scene and poses instead of moves. Section 4 (Motion), the movement moves and `tools/motion_check.py` are the fix.
+- **The first thumbnail layout hid his face** behind the headline because his head height was guessed. `Thumb` now places the face from the measured head height (372 px above the ground at scale 1).
 - **A black host on a dark set is hard to see.** In the black-and-white ServerRoom his body and legs nearly vanish against the racks. When a set is dark, keep the area behind him mid-grey or lighter, or lower `contrast` on `<Mono>`.
 - **The voice sometimes adds a word** ("twenty-five on Sol" was read "twenty-five percent on Sol"). If the meaning is right, change the script text to match and run the import again; no need to generate again.
 - **Word count misjudged the length.** The first AI-renaming script was 115 words and came back at 46 s even at speed 1.15, because of "artificial intelligence", "superintelligence" and five spelled-out abbreviations. One sentence was cut and the voice generated again (about 700 credits each time). `script_check.py` now estimates from letters; if it says over 42 s, cut before generating.

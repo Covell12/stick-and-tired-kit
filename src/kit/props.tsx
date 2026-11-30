@@ -231,3 +231,22 @@ export const LineChart: React.FC<{w: number; h: number; values: number[]; progre
 export const Arrow: React.FC<{len: number; color?: string}> = ({len, color = C.red}) => (
   <path d={`M0 -14 H${len - 50} V-38 L${len} 0 L${len - 50} 38 V14 H0Z`} fill={color} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
 );
+
+// ---------- things that keep moving (added Nov 30, 2026) ----------
+/** Keeps whatever is inside gently alive: bobs and tilts for as long as it is on screen. Wrap stickers, pills and held text in it.
+ *  amp px up/down, rot degrees, seed = any number so neighbours do not move in step. */
+export const Float: React.FC<{t: number; seed?: number; amp?: number; rot?: number; children: React.ReactNode}> = ({t, seed = 0, amp = 7, rot = 1.2, children}) => (
+  <g transform={`translate(${(amp * 0.5 * Math.sin(t * 1.3 + seed * 2.1)).toFixed(2)} ${(amp * Math.sin(t * 2.1 + seed)).toFixed(2)}) rotate(${(rot * Math.sin(t * 1.7 + seed * 1.3)).toFixed(2)})`}>{children}</g>
+);
+/** A number that counts from `from` to `to` between times a and b, in sticker lettering. fmt turns the number into text. */
+export const CountUp: React.FC<{t: number; a: number; b: number; from?: number; to: number; size: number; fill?: string; fmt?: (n: number) => string}> = ({t, a, b, from = 0, to, size, fill = INK, fmt = (n) => String(Math.round(n))}) => (
+  <BigWord size={size * (1 + 0.12 * pop(t, b, 0.3) * (t >= b ? 1 - seg(t, b, b + 0.3) : 0))} fill={fill}>{fmt(lerp(from, to, eout(seg(t, a, b))))}</BigWord>
+);
+/** A bar that fills from 0 to p (0..1). Animate p yourself, e.g. p={0.7 * seg(t, a, b)}. Origin = left end, vertical middle. */
+export const Meter: React.FC<{w: number; h?: number; p: number; color?: string; label?: string}> = ({w, h = 50, p, color = C.red, label}) => (
+  <g>
+    {label && <Txt x={0} y={-h / 2 - 12} size={28} anchor="start">{label}</Txt>}
+    <rect y={-h / 2} width={w} height={h} rx={h / 2} fill="#fff" stroke={INK} strokeWidth={6} />
+    <rect x={5} y={-h / 2 + 5} width={Math.max(h - 10, (w - 10) * clamp(p))} height={h - 10} rx={h / 2 - 5} fill={color} />
+  </g>
+);

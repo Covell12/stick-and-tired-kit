@@ -1,13 +1,18 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {DEF, Pose} from './kit/anim';
-import {POSE} from './kit/acts';
+import {DEF, Pose, Tracks} from './kit/anim';
+import {act, POSE} from './kit/acts';
 import {Boardroom, Capitol, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
 import {Arrow, BigWord, C, Calendar, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SpeechBubble, Stamp, Txt} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
-export const galleryIds = ['poses', 'sets', 'props'];
+export const galleryIds = ['poses', 'sets', 'props', 'moves'];
+// the movement moves, drawn as six frames each (docs/moves.jpg)
+const MOVES: [string, (P: Tracks) => void, number][] = [
+  ['walkTo', (P) => act.walkTo(P, 0.2, 760, 0.8), 1.0], ['bounce', (P) => act.bounce(P, 0.2, 2), 0.6], ['recoil', (P) => act.recoil(P, 0.2, 90), 0.55],
+  ['lookAround', (P) => act.lookAround(P, 0.2, 1), 0.75], ['stomp', (P) => act.stomp(P, 0.2), 0.5], ['slump', (P) => act.slump(P, 0.2), 0.4], ['leanIn', (P) => act.leanIn(P, 0.2, 1), 0.3],
+];
 const Label: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, y, children}) => <Txt x={x} y={y} size={34} fill={INK} stroke="#fff" sw={10}>{children}</Txt>;
 
 export const Gallery: React.FC<{page: string}> = ({page}) => {
@@ -21,6 +26,10 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
           const p = {...DEF, ...(POSE as Record<string, Pose>)[n], px: x} as Pose;
           const lying = (p.rot ?? 0) < -0.5;
           return (<g key={n}><Stickman p={{...p, px: lying ? x + 110 : x}} t={0} ground={y} scale={0.78} /><Label x={x} y={y + 50}>{n}</Label></g>);
+        })}
+        {page === 'moves' && MOVES.map(([n, fn, dur], r) => {
+          const P = new Tracks(); P.K(0, {px: 540, face: 0.4}, 'lin'); fn(P);
+          return (<g key={n}><Label x={150} y={230 + r * 262}>{n}</Label>{[0, 1, 2, 3, 4, 5].map((k) => { const p = P.pose(0.2 + (dur * k) / 5); return <Stickman key={k} p={{...p, px: 420 + k * 300 + (p.px - 540) * 0.5} as Pose} t={0} ground={250 + r * 262} scale={0.5} />; })}</g>);
         })}
         {page === 'sets' && sets.map(([n, el], i) => {
           const cols = Math.max(4, Math.ceil(sets.length / 2)), w = Math.floor(2100 / cols) - 30, h = Math.round(w * 1920 / 1080);   // two rows, however many sets

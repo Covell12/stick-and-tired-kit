@@ -15,20 +15,25 @@ export type SfxCue = [name: string, at: number, vol?: number];
  *   impacts  [time, strength] -> screen shake (strength 10 small, 28 big)
  *   cuts     times where the set changes; a wipe hides each cut
  *   sfx      [name, time, volume] from public/sfx
+ *   drift    slow push-in / pull-out between cuts so the frame is never frozen (0.035 = 3.5% over a scene; 0 turns it off)
  */
 export const Short: React.FC<{
   tm: Timing; voice: string; music?: string; musicVol?: number; cam?: Tracks; impacts?: [number, number][]; cuts?: number[]; sfx?: SfxCue[];
-  captions?: boolean; children: (t: number) => React.ReactNode;
-}> = ({tm, voice, music = 'music/bounce.wav', musicVol = 0.2, cam, impacts = [], cuts = [], sfx = [], captions = true, children}) => {
+  captions?: boolean; drift?: number; children: (t: number) => React.ReactNode;
+}> = ({tm, voice, music = 'music/bounce.wav', musicVol = 0.2, cam, impacts = [], cuts = [], sfx = [], captions = true, drift = 0.035, children}) => {
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const c = cam ? cam.pose(t) : {z: 1, cx: 540, cy: 960};
+  // drift: each scene (between two cuts) slowly pushes in, the next one pulls out, with a slight sideways slide
+  const bounds = [0, ...cuts, tm.duration], si = Math.max(0, bounds.findIndex((b) => b > t) - 1), sa = bounds[si], sb = bounds[si + 1] ?? tm.duration;
+  const du = clamp((t - sa) / Math.max(0.5, sb - sa)), dk = si % 2 ? 1 - du : du;
+  const cz = c.z * (1 + drift * dk), ccx = c.cx + (si % 2 ? -1 : 1) * drift * 400 * (du - 0.5);
   const chunks = React.useMemo(() => captionChunks(tm), [tm]);
   const wipeColors = [C.yel, C.red, C.blue, '#fff', C.green];
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
-        <g transform={camTransform(c.z, c.cx, c.cy, shake(t, impacts))}>
+        <g transform={camTransform(cz, ccx, c.cy, shake(t, impacts))}>
           <rect x={-300} y={-300} width={1680} height={2520} fill={INK} />
           {children(t)}
           {cuts.map((k, i) => <Wipe key={k} t={t} at={k} color={wipeColors[i % wipeColors.length]} />)}

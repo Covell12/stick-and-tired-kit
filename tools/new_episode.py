@@ -91,8 +91,21 @@ export const __COMP__: React.FC = () => (
 export const duration = tm.duration;
 '''.replace('__COMP__', comp).replace('__NAME__', name))
 open(f'{d}/sources.md', 'w').write(f'# Sources: {name}\n\n| Fact in the script | Date | Source |\n|---|---|---|\n|  |  |  |\n')
+open(f'{d}/thumb.tsx', 'w').write("""import React from 'react';
+import {POSE} from '../../kit/acts';
+import {Newsroom} from '../../kit/backgrounds';
+import {C} from '../../kit/props';
+import {Thumb} from '../../kit/Thumb';
+
+// Thumbnail rules: GUIDE.md section 7b. Every word here must be true of the video.
+export const Thumbnail: React.FC = () => (
+  <Thumb bg={<Newsroom t={1} />} pose={POSE.shock} tag="TAG" lines={[{text: 'TWO WORDS', fill: C.yel}, {text: 'THEN', fill: '#fff'}, {text: 'ONE', fill: C.red}]} />
+);
+""")
 idx = f'{root}/src/episodes/index.ts'; s = open(idx).read()
 s = s.replace("\n/** Every episode", f"import {{duration as {name.replace('-', '_')}Duration, {comp}}} from './{name}/Episode';\n\n/** Every episode", 1).replace('\n\n\n', '\n\n')
 s = s.replace("  // NEW_EPISODES_ABOVE", f"  {{id: '{name}', component: {comp}, duration: {name.replace('-', '_')}Duration}},\n  // NEW_EPISODES_ABOVE")
+s = s.replace("\n/** Every episode", f"import {{Thumbnail as {name.replace('-', '_')}Thumb}} from './{name}/thumb';\n\n/** Every episode", 1).replace('\n\n\n', '\n\n')
+s = s.replace("  // NEW_THUMBS_ABOVE", f"  '{name}': {name.replace('-', '_')}Thumb,\n  // NEW_THUMBS_ABOVE")
 open(idx, 'w').write(s)
 print(f'created src/episodes/{name}/ . Next: edit script.json, run  python3 tools/script_check.py {name} , then voice it')
