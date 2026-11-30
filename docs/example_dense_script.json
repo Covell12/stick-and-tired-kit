@@ -13,14 +13,14 @@
  },
  {
   "id": "s2",
-  "text": "It started February twenty-eighth, with U.S. and Israeli strikes.",
+  "text": "It started February twenty-eighth.",
   "gap": 0.2,
   "facts": [
-   "began Feb 28",
-   "US and Israeli strikes"
+   "began Feb 28"
   ],
   "screen": [
-   "calendar FEB 28, 2026"
+   "calendar FEB 28, 2026",
+   "chip: U.S. and Israeli strikes"
   ]
  },
  {
@@ -62,15 +62,16 @@
  },
  {
   "id": "s6",
-  "text": "In June, both presidents signed the Islamabad Memorandum to end it.",
+  "text": "In June, both presidents signed a memo to end it.",
   "gap": 0.45,
   "facts": [
    "June signing",
    "both presidents signed",
-   "named the Islamabad Memorandum"
+   "memo to end the war"
   ],
   "screen": [
-   "calendar JUN 17"
+   "calendar JUN 17",
+   "label: the Islamabad Memorandum"
   ]
  },
  {
@@ -94,19 +95,19 @@
  },
  {
   "id": "s9",
-  "text": "On Thanksgiving, Trump told troops victory comes whenever he wants.",
+  "text": "On Thanksgiving, Trump said victory comes whenever he wants.",
   "gap": 0.2,
   "facts": [
-   "Thanksgiving call with troops",
+   "Thanksgiving remarks",
    "Trump quote: whenever I want it to be"
   ],
   "screen": [
-   "chip: Nov 26"
+   "chip: Nov 26, after a call with troops"
   ]
  },
  {
   "id": "s10",
-  "text": "Three days later, Iran's Revolutionary Guard said the U.S. was defeated.",
+  "text": "Three days later, Iran's Revolutionary Guard said the U.S. lost.",
   "gap": 0.3,
   "facts": [
    "IRGC statement three days later",
@@ -119,7 +120,7 @@
  },
  {
   "id": "s11",
-  "text": "People are still getting killed, and that part isn't funny.",
+  "text": "People are still getting killed. That part isn't funny.",
   "gap": 0.3,
   "facts": [
    "fighting and deaths continue"

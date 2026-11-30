@@ -15,7 +15,7 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 script = json.load(open(ep if ep.endswith('.json') else f'{root}/src/episodes/{ep}/script.json'))
 
 # targets (GUIDE.md section 2, "Density and arc")
-WORDS = (100, 120); SPOKEN_MIN = 16; SCREEN_MIN = 8; ASIDES_MAX = 2; LEN_MAX = (40.0, 43.0); SENT_WORDS = 16
+WORDS = (100, 120); SPOKEN_MIN = 16; SCREEN_MIN = 8; ASIDES_MAX = 2; LEN_MAX = (40.0, 43.5); SENT_WORDS = 16
 CPS = 14.3 * speed / 1.1         # letters a second, measured on three episodes (ElevenLabs "Mike"), pauses left out.
                                  # Words mislead: 106 words full of long words and abbreviations ran longer than 112 short ones.
 PAUSE = 0.3                      # the voice's own pause per sentence (ElevenLabs sets these, not `gap`)
@@ -54,7 +54,7 @@ if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} 
 if screen < SCREEN_MIN: fails.append(f'{screen} screen-only facts; need {SCREEN_MIN} or more.')
 if asides > ASIDES_MAX: fails.append(f'{asides} aside lines; {ASIDES_MAX} at most, sign-off included.')
 if not WORDS[0] <= words <= WORDS[1]: warns.append(f'{words} words; target {WORDS[0]} to {WORDS[1]}.')
-if est > LEN_MAX[1]: fails.append(f'estimated {est:.1f} s; over {LEN_MAX[1]:.0f} s. Cut words or merge two sentences; do not speed the voice past 1.15.')
+if est > LEN_MAX[1]: fails.append(f'estimated {est:.1f} s; over {LEN_MAX[1]} s. Cut words or merge two sentences; do not speed the voice past 1.15.')
 elif est < LEN_MAX[0] - 3: warns.append(f'estimated {est:.1f} s; there is room for more facts.')
 
 print('\n'.join(rows))

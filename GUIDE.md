@@ -25,7 +25,7 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 |---|------|----------------|------------------------|
 | 1 | Research the story | web search, 2+ independent sources; write them in `sources.md` | Every fact you will say or show has a source. Dated timeline of 30+ facts written down (section 8). |
 | 2 | New episode folder | `python3 tools/new_episode.py <name>` | Folder exists, episode is listed in `src/episodes/index.ts` |
-| 3 | Write the script | `src/episodes/<name>/script.json`, then `python3 tools/script_check.py <name>` | Section 2 rules. The check prints OK (16+ spoken facts, 8+ screen facts, 40 to 43 s). Read it out loud once. |
+| 3 | Write the script | `src/episodes/<name>/script.json`, then `python3 tools/script_check.py <name>` | Section 2 rules. The check prints OK (16+ spoken facts, 8+ screen facts, estimate under 43.5 s). Read it out loud once. |
 | 4 | Voice it | ElevenLabs (section 3b), or built-in: `python3 tools/voice.py <name>` | **Read `voice_report.txt`. Section 3.** Redo until every warning is fixed or explained. |
 | 5 | Choreograph | `src/episodes/<name>/Episode.tsx` | Section 4 rules. `npx tsc` passes. |
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
@@ -81,7 +81,7 @@ In `script.json` each sentence lists what it says and shows, so the count is che
  "screen": ["calendar APR 8", "chip: talks held in Islamabad"]}
 ```
 
-A full example with 21 spoken and 11 shown facts in 114 words: `docs/example_dense_script.json` (the Iran story rewritten to this standard, from the same `sources.md`).
+A full example with 20 spoken and 13 shown facts in 105 words: `docs/example_dense_script.json` (the Iran story rewritten to this standard, from the same `sources.md`).
 
 `python3 tools/script_check.py <name>` counts words, facts and estimated length, flags sentences with no fact, too many numbers or a banned phrase, and fails under 16 spoken or 8 screen facts. Every entry in `facts` and `screen` must be a row in `sources.md`. Every `screen` entry must appear in `Episode.tsx`.
 
