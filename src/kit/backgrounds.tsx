@@ -324,6 +324,72 @@ export const LaunchPad: React.FC<{t: number; liftoff?: number; children?: React.
   );
 };
 
+/** Airport terminal. Content area: the departures board, x 120-960, y 220-720 (children are drawn there).
+ *  Below it a wide window: sky with drifting clouds, a control tower with a blinking light, a parked airliner (`taxi` px moves it right) and a baggage cart
+ *  that crosses the apron. A row of seats stands on the floor at the left and right edges. Added by faa-router. */
+export const Airport: React.FC<{t: number; taxi?: number; children?: React.ReactNode}> = ({t, taxi = 0, children}) => {
+  const cart = mod(t * 70, 1500) - 250;
+  return (
+    <g>
+      <rect width={1080} height={1920} fill="#dfe8f1" />
+      <rect y={0} width={1080} height={150} fill="#c6d3e0" />{[180, 540, 900].map((x) => <rect key={x} x={x - 110} y={60} width={220} height={24} rx={8} fill="#fffbe0" stroke={INK} strokeWidth={6} />)}
+      <rect x={96} y={196} width={888} height={548} rx={18} fill="#1c2333" stroke={INK} strokeWidth={10} />
+      <rect x={120} y={220} width={840} height={500} rx={8} fill={C.paper} stroke={INK} strokeWidth={5} />
+      {children}
+      {[300, 780].map((x) => <rect key={x} x={x - 12} y={150} width={24} height={50} fill="#5a6577" stroke={INK} strokeWidth={6} />)}
+      {/* window */}
+      <rect x={40} y={800} width={1000} height={470} fill="#9fd4f5" stroke={INK} strokeWidth={10} />
+      <g clipPath="url(#apWin)">
+        <defs><clipPath id="apWin"><rect x={45} y={805} width={990} height={460} /></clipPath></defs>
+        <Clouds t={t} ys={[860, 950]} speed={20} />
+        <rect x={40} y={1130} width={1000} height={140} fill="#8d97a5" /><path d="M40 1200 H1040" stroke="#f4f1e6" strokeWidth={6} strokeDasharray="50 40" />
+        <g transform="translate(150 1130)"><rect x={-16} y={-210} width={32} height={210} fill="#c9d2dc" stroke={INK} strokeWidth={7} /><path d="M-52 -210 H52 L40 -270 H-40Z" fill="#7fb6e0" stroke={INK} strokeWidth={7} /><rect x={-46} y={-286} width={92} height={18} fill="#c9d2dc" stroke={INK} strokeWidth={6} /><line x1={0} y1={-286} x2={0} y2={-330} stroke={INK} strokeWidth={6} /><circle cx={0} cy={-336} r={9} fill="#e23e3e" opacity={Math.sin(t * 5) > 0 ? 1 : 0.2} /></g>
+        <g transform={`translate(${620 + taxi} 1150)`}>
+          <path d="M-260 -40 Q-300 -74 -250 -84 H150 Q250 -80 280 -46 Q250 -14 150 -10 H-220Z" fill="#fff" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+          <path d="M-250 -84 L-300 -170 H-250 L-170 -84Z" fill="#3b82f6" stroke={INK} strokeWidth={8} strokeLinejoin="round" /><path d="M-40 -30 L-130 40 H-60 L60 -30Z" fill="#d9e2ec" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+          {[-150, -110, -70, -30, 10, 50, 90, 130].map((x) => <rect key={x} x={x} y={-66} width={20} height={18} rx={5} fill="#7fb6e0" stroke={INK} strokeWidth={3} />)}<path d="M200 -66 Q240 -64 252 -50 H206Z" fill="#7fb6e0" stroke={INK} strokeWidth={4} />
+          <circle cx={-90} cy={26} r={15} fill="#2a2a2e" stroke={INK} strokeWidth={5} /><circle cx={170} cy={10} r={13} fill="#2a2a2e" stroke={INK} strokeWidth={5} /><ellipse cx={-10} cy={14} rx={34} ry={17} fill="#c9d2dc" stroke={INK} strokeWidth={6} />
+        </g>
+        <g transform={`translate(${cart} 1236)`}><rect x={0} y={-34} width={70} height={30} rx={5} fill="#ffc93c" stroke={INK} strokeWidth={6} />{[90, 170].map((x) => <g key={x}><rect x={x} y={-30} width={66} height={26} fill="#a9744a" stroke={INK} strokeWidth={5} /><rect x={x + 8} y={-52} width={24} height={22} fill="#e23e3e" stroke={INK} strokeWidth={4} /><rect x={x + 36} y={-46} width={22} height={16} fill="#3b82f6" stroke={INK} strokeWidth={4} /></g>)}{[14, 56, 106, 140, 186, 220].map((x) => <circle key={x} cx={x} cy={0} r={9} fill="#2a2a2e" />)}</g>
+      </g>
+      {[373, 706].map((x) => <rect key={x} x={x - 7} y={800} width={14} height={470} fill="#eef3f8" stroke={INK} strokeWidth={5} />)}
+      <rect x={30} y={1262} width={1020} height={26} fill="#eef3f8" stroke={INK} strokeWidth={7} />
+      {/* floor and seats */}
+      <rect y={GROUND} width={1080} height={520} fill="#b9c4d2" />{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={0} y1={GROUND + 60 + i * i * 22} x2={1080} y2={GROUND + 60 + i * i * 22} stroke="#a3afbf" strokeWidth={5} />)}
+      {[-30, 900].map((x0) => <g key={x0} transform={`translate(${x0} ${GROUND})`}>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${i * 72} 0)`}><rect x={0} y={-150} width={62} height={90} rx={10} fill="#3b82f6" stroke={INK} strokeWidth={7} /><rect x={-2} y={-66} width={66} height={22} rx={8} fill="#2f6fdc" stroke={INK} strokeWidth={7} /></g>)}<path d="M10 -44 V0 M196 -44 V0" stroke={INK} strokeWidth={9} strokeLinecap="round" /></g>)}
+    </g>
+  );
+};
+
+/** Parliament chamber. Content area: the wall screen, x 120-960, y 220-720 (children are drawn there).
+ *  Below it a half-circle of 120 seats in five rows. `seats` colours them in order from the left: [[count, colour], ...]; the rest stay grey.
+ *  `lit` (0..1) is how many of the coloured seats are filled in, for an animated count. Lamps on the dais blink; a wall clock runs. Added by same-wavelength.
+ *  A generic chamber: no country's emblem or flag is drawn. */
+export const Parliament: React.FC<{t: number; seats?: [number, string][]; lit?: number; children?: React.ReactNode}> = ({t, seats = [], lit = 1, children}) => {
+  const rows = [16, 20, 24, 28, 32], order: {x: number; y: number; a: number}[] = [];
+  rows.forEach((n, r) => { for (let i = 0; i < n; i++) { const a = Math.PI * (1 - (i + 0.5) / n), rad = 190 + r * 62; order.push({x: 540 + rad * Math.cos(a), y: 1330 - rad * Math.sin(a) * 0.92, a}); } });
+  order.sort((p1, p2) => p2.a - p1.a);
+  const total = seats.reduce((n, sg) => n + sg[0], 0), colour = (i: number) => { let k = i; for (const [n, c] of seats) { if (k < n) return c; k -= n; } return '#cfc6b4'; };
+  return (
+    <g>
+      <rect width={1080} height={1920} fill="#efe3c8" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={i} x={i * 180 - 20} y={0} width={24} height={GROUND} fill="#dccba6" />)}
+      <rect y={150} width={1080} height={22} fill="#a9744a" stroke={INK} strokeWidth={6} />
+      <rect x={96} y={196} width={888} height={548} rx={18} fill="#6d4a2e" stroke={INK} strokeWidth={10} />
+      <rect x={120} y={220} width={840} height={500} rx={8} fill={C.paper} stroke={INK} strokeWidth={5} />
+      {children}
+      <g transform="translate(990 96)"><circle r={44} fill="#fff" stroke={INK} strokeWidth={7} /><line x1={0} y1={0} x2={0} y2={-30} stroke={INK} strokeWidth={5} strokeLinecap="round" transform={`rotate(${t * 40})`} /><line x1={0} y1={0} x2={0} y2={-20} stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`rotate(${120 + t * 3.3})`} /></g>
+      {/* seats */}
+      <path d={`M40 1345 A500 470 0 0 1 1040 1345`} fill="#e2d3b0" stroke={INK} strokeWidth={8} />
+      {order.map((o, i) => { const on = i < total * lit; return <circle key={i} cx={o.x} cy={o.y} r={15} fill={on ? colour(i) : '#cfc6b4'} stroke={INK} strokeWidth={4} opacity={on ? 0.86 + 0.14 * Math.sin(t * 3 + i) : 1} />; })}
+      {/* dais */}
+      <rect x={430} y={1250} width={220} height={150} rx={10} fill="#8a5a36" stroke={INK} strokeWidth={8} /><rect x={410} y={1236} width={260} height={26} rx={8} fill="#a9744a" stroke={INK} strokeWidth={7} />
+      {[460, 620].map((x, i) => <circle key={x} cx={x} cy={1222} r={10} fill="#ffc93c" stroke={INK} strokeWidth={4} opacity={Math.sin(t * 4 + i * 2) > 0 ? 1 : 0.35} />)}
+      <rect y={GROUND} width={1080} height={520} fill="#9c3b3b" />{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={0} y1={GROUND + 60 + i * i * 22} x2={1080} y2={GROUND + 60 + i * i * 22} stroke="#863030" strokeWidth={5} />)}
+    </g>
+  );
+};
+
 /** Colour treatment for a whole set: wrap the set in <Mono> to draw it in black and white (amount 1) or washed out (0.5).
  *  Put the coloured things (screen content, props, the host) OUTSIDE the wrapper, drawn after it, so they keep their colour.
  *  tint lays a flat colour over the grey set (e.g. tint="#2b4bd8" tintOpacity={0.18} for a cold look). */

@@ -1,0 +1,21 @@
+imported elevenlabs.mp3   duration 42.14s   words 103  (158 words/min)
+
+s1     0.35   4.90  The F.A.A. says one router in Arkansas grounded America for five hours.
+s2     5.15  10.25  On November thirteenth, nearly every departure stopped, and eighteen thousand flights were hit.
+s3    10.67  13.15  Today the F.A.A.'s boss told Congress why.
+s4    13.55  16.89  A contractor tried to install the router in October. It failed.
+s5    17.23  19.54  He came back in November and forced it through.
+s6    19.95  24.16  The new fiber line had a fault, so the mess spilled onto the copper backup.
+s7    24.19  27.07  Seventeen of twenty-two control centers got flooded.
+s8    27.55  30.33  The contractor blames two routers that can't work together.
+s9    30.59  32.46  The router's maker blames the setup.
+s10   32.75  37.77  The transportation secretary wants fifty billion dollars more.
+s11   37.87  39.23  I'm going to go lie down.
+
+heard back (whole recording):
+  The FAA says one router in Arkansas grounded America for five hours. On November 13th, nearly every departure stopped and 18,000 flights were hit. Today, the FAA's boss told Congress why. A contractor tried to install the router in October. It failed. He came back in November and forced it through. The new fiber line had a fault, so the mess spilled onto the copper backup. 17 of 22 control centers got flooded. The contractor blames two routers that can't work together. The router's maker blames the setup. The transportation secretary wants$50 billion more. I'm going to go lie down.
+
+!! WARNING [s2]: script vs heard: eighteen thousand -> 18000
+!! WARNING [s10]: script vs heard: fifty -> 50
+!! WARNING [s10]: script vs heard: dollars -> (nothing)
+WARNINGS: 3

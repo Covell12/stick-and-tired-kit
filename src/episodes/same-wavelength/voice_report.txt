@@ -1,0 +1,21 @@
+imported elevenlabs.mp3   duration 40.49s   words 109  (175 words/min)
+
+s1     0.35   5.19  Trump backed Netanyahu in Israel's election. Now he's on the same wavelength as his rival.
+s2     5.71   9.61  Israel voted in October. Netanyahu's side fell eight seats short.
+s3     9.95  13.62  Gadi Eisenkot, a former army chief, got the first try at a government.
+s4    14.03  18.51  On Monday, the A.P. reported Netanyahu asked Washington's permission to strike Iran.
+s5    18.91  21.12  Officials said the White House talked him out of it.
+s6    21.15  23.49  Netanyahu's office called that fake news.
+s7    23.87  26.47  That night, Trump called Eisenkot for the first time.
+s8    26.83  28.68  Trump says it was a very good talk.
+s9    28.99  31.99  Eisenkot has now signed a deal with former prime minister Bennett.
+s10   32.27  35.93  Netanyahu posted a video offering to be number two.
+s11   36.27  37.57  I'm going to go lie down.
+
+heard back (whole recording):
+  Trump backed Netanyahu in Israel's election. Now, he's on the same wavelength as his rival. Israel voted in October. Netanyahu's side fell eight seats short. Gaddi Eisencott, a former army chief, got the first try at a government. On Monday, the AP reported Netanyahu asked Washington's permission to strike Iran. Officials said the White House talked him out of it. Netanyahu's office called that fake news. That night, Trump called Eisencott for the first time. Trump says it was a very good talk. Eisencott has now signed a deal with former Prime Minister Bennett. Netanyahu posted a video offering to be number two. I'm going to go lie down.
+
+!! WARNING [s3]: script vs heard: gadi eisenkot -> gaddi eisencott
+!! WARNING [s7]: script vs heard: eisenkot -> eisencott
+!! WARNING [s9]: script vs heard: eisenkot -> eisencott
+WARNINGS: 3

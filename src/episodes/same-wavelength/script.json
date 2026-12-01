@@ -1,0 +1,120 @@
+[
+ {
+  "id": "s1",
+  "format": "news",
+  "text": "Trump backed Netanyahu in Israel's election. Now he's on the same wavelength as his rival.",
+  "facts": [
+   "Trump endorsed Netanyahu before the election",
+   "Trump says same wavelength as Eisenkot"
+  ],
+  "screen": [
+   "label: Dec 1, 2026"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Israel voted in October. Netanyahu's side fell eight seats short.",
+  "facts": [
+   "October election",
+   "Netanyahu bloc 8 short of a majority"
+  ],
+  "screen": [
+   "calendar OCT 27",
+   "chip: 53 of 120 seats, 61 needed"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Gadi Eisenkot, a former army chief, got the first try at a government.",
+  "facts": [
+   "Gadi Eisenkot",
+   "former chief of staff",
+   "given the mandate"
+  ],
+  "screen": [
+   "chip: his side: 48, Arab parties: 19",
+   "chip: mandate from President Herzog"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "On Monday, the A.P. reported Netanyahu asked Washington's permission to strike Iran.",
+  "say": "On Monday, the A P reported Netanyahu asked Washington's permission to strike Iran.",
+  "facts": [
+   "AP report Nov 30",
+   "Netanyahu sought US permission to strike Iran"
+  ],
+  "screen": [
+   "chip: source: officials from 2 countries"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Officials said the White House talked him out of it.",
+  "facts": [
+   "administration discouraged the strike"
+  ],
+  "screen": [
+   "quote: a step away"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Netanyahu's office called that fake news.",
+  "facts": [
+   "office: fake news"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s7",
+  "text": "That night, Trump called Eisenkot for the first time.",
+  "facts": [
+   "call on Monday night",
+   "their first call"
+  ],
+  "screen": [
+   "calendar NOV 30"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Trump says it was a very good talk.",
+  "facts": [
+   "Trump: a very good talk"
+  ],
+  "screen": [
+   "quote: we're all on the same wavelength",
+   "chip: White House, Dec 1"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Eisenkot has now signed a deal with former prime minister Bennett.",
+  "facts": [
+   "coalition deal signed",
+   "Bennett, former prime minister"
+  ],
+  "screen": [
+   "chip: still short of 61"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Netanyahu posted a video offering to be number two.",
+  "facts": [
+   "Netanyahu posted a video",
+   "willing to be second"
+  ],
+  "screen": [
+   "quote: willing to give up the top spot",
+   "chip: deadline can stretch to Dec 20"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

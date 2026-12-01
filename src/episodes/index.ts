@@ -9,6 +9,8 @@ import {duration as ai_planetDuration, AiPlanetEpisode} from './ai-planet/Episod
 import {duration as locked_boxDuration, LockedBoxEpisode} from './locked-box/Episode';
 import {duration as emu_warDuration, EmuWarEpisode} from './emu-war/Episode';
 import {duration as no_sleepDuration, NoSleepEpisode} from './no-sleep/Episode';
+import {duration as faa_routerDuration, FaaRouterEpisode} from './faa-router/Episode';
+import {duration as same_wavelengthDuration, SameWavelengthEpisode} from './same-wavelength/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -22,5 +24,7 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'locked-box', component: LockedBoxEpisode, duration: locked_boxDuration},
   {id: 'emu-war', component: EmuWarEpisode, duration: emu_warDuration},
   {id: 'no-sleep', component: NoSleepEpisode, duration: no_sleepDuration},
+  {id: 'faa-router', component: FaaRouterEpisode, duration: faa_routerDuration},
+  {id: 'same-wavelength', component: SameWavelengthEpisode, duration: same_wavelengthDuration},
   // NEW_EPISODES_ABOVE
 ];

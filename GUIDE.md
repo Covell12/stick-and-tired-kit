@@ -205,6 +205,8 @@ Set log (add a row per episode):
 | locked-box (explainer) | painted, day and sunset; server room softened with `<Painted>` | Meadow, ServerRoom | `Meadow` |
 | emu-war (story) | old sepia film over a painted set, facts and emus in colour | WheatField | `WheatField`, plus the `Emu` prop |
 | no-sleep (list) | chalk drawings and lettering on a classroom board | Chalkboard | `Chalkboard`, plus the `Chalk` look |
+| faa-router (news) | full colour ink | Street, Airport, Capitol (twice), ServerRoom, Newsroom | `Airport` |
+| same-wavelength (news) | full colour ink | Street, Parliament (twice), Newsroom, PressRoom | `Parliament` (120 seats that light up by bloc) |
 
 **Motion** (owner, Nov 30, 2026: "more dynamics")
 
@@ -295,6 +297,8 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `TradingFloor` | chart screen x 100-980, y 210-740 | `tape` text scrolls |
 | `ServerRoom` | wall monitor x 120-960, y 220-720 | data centre racks with blinking lights, cable tray (added by openai-limits) |
 | `LaunchPad` | jumbotron x 120-960, y 220-720 | dusk launch site, rocket and gantry on the right (host at px 620 or less), `liftoff` time launches the rocket (added by google-rent) |
+| `Airport` | departures board x 120-960, y 220-720 | window with clouds, control tower light, parked airliner (`taxi` moves it), baggage cart (added by faa-router) |
+| `Parliament` | wall screen x 120-960, y 220-720 | half-circle of 120 seats; `seats={[[53, colour], ...]}` colours them from the left, `lit` 0..1 fills them in; no country's emblem (added by same-wavelength) |
 | `Meadow` (painted.tsx) | signboard x 120-960, y 220-720 | painted hills, drifting clouds, house with chimney smoke, swaying tree; `time` = `day` or `sunset` |
 | `NightHill` (painted.tsx) | signboard x 120-960, y 220-720 | painted night sky, twinkling stars, moon, fireflies, telescope on the right (host at px 700 or less) |
 | `WheatField` (painted.tsx) | signboard x 120-960, y 220-720 | painted wheat, turning wind pump, fence; `time` = `day` or `dusk` |
@@ -427,6 +431,10 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **A new episode listed in `index.ts` with a key out of time order breaks every render that starts after it**, including one queued for another episode. Run `python3 tools/sheet.py <ep>` (it fails fast) before a queued render reaches its next episode, or list the episode only after its sheets work.
 - **The four Nov 30 episodes all failed `motion_check.py`** (ai-planet 6.2%, locked-box 6.4%, emu-war 6.7%, no-sleep 5.7% and still 13% of the time; target 9%). Soft painted sets and a single classroom change fewer pixels than ink sets, and each episode had less walking than google-rent. On the chalkboard a light beam, dust motes and `drift={0.1}` took 'still' from 35% to 13%. Next time: give painted and one-set episodes a second location, and something large that moves in every scene (emus, a truck, the bird) rather than only stickers.
 - **`Math.min` where `Math.max` was meant sent an emu off the wrong side.** Anything that enters and stops needs a contact-sheet frame after it has stopped.
+
+- **What the first nine videos did (Dec 1, 2026, two days in).** Views: Iran war 575, Trump renames AI 304, Nvidia CEO 227, encrypted AI explainer 110, emu war 100, sleep countdown 89, ChatGPT limits 70, dwarf planet 67, Google/SpaceX 16. The three leaders are world or US politics told through official statements that contradict each other, in the full-colour ink look. The painted, sepia and chalk looks and the non-news formats all sit near 100. Until the numbers say otherwise: news first, politics and government over tech-company stories, full-colour ink sets, a title that names the person people know and the contradiction.
+- **An act move lasts longer than its `dur`.** `walkTo` ends 0.14 s after `dur`, `recoil` 0.5 s, `stomp` 0.45 s, `shock` and `skid` 0.6 s. In a short sentence, plan the keys from those ends or wrap the next time in `Math.max(...)`.
+- **ElevenLabs showed an upgrade pop-up at 20% credits left** and swallowed the clicks meant for the page behind it (the download did not happen and the old text stayed). After any click there, take a screenshot before typing. Credits left on Dec 1: about 1,400, enough for two more narrations this month.
 
 ## 11. Roadmap (open items)
 

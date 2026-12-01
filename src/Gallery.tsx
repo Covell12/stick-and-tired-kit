@@ -3,7 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {DEF, Pose, Tracks} from './kit/anim';
 import {act, POSE} from './kit/acts';
 import {Chalkboard, Meadow, NightHill, OldFilm, Painted, WheatField} from './kit/painted';
-import {Boardroom, Capitol, LaunchPad, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
+import {Airport, Parliament, Boardroom, Capitol, LaunchPad, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
 import {Arrow, BigWord, C, Calendar, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SpeechBubble, Stamp, Txt} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
 
@@ -18,7 +18,7 @@ const Label: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, 
 
 export const Gallery: React.FC<{page: string}> = ({page}) => {
   const names = Object.keys(POSE).filter((n) => !['rest', 'stand', 'neutralFace'].includes(n));
-  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['LaunchPad', <LaunchPad t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Painted Meadow', <Painted><Meadow t={1} /></Painted>], ['Painted NightHill', <Painted><NightHill t={1} /></Painted>], ['Chalkboard', <Chalkboard t={1} />], ['OldFilm + WheatField', <OldFilm t={1}><Painted><WheatField t={1} /></Painted></OldFilm>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
+  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['LaunchPad', <LaunchPad t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Painted Meadow', <Painted><Meadow t={1} /></Painted>], ['Painted NightHill', <Painted><NightHill t={1} /></Painted>], ['Chalkboard', <Chalkboard t={1} />], ['Airport', <Airport t={1} />], ['Parliament', <Parliament t={1} seats={[[53, '#3b82f6'], [19, '#9aa3ad'], [48, '#f59e0b']]} />], ['OldFilm + WheatField', <OldFilm t={1}><Painted><WheatField t={1} /></Painted></OldFilm>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>

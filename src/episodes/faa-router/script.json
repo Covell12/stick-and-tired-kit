@@ -1,0 +1,122 @@
+[
+ {
+  "id": "s1",
+  "format": "news",
+  "text": "The F.A.A. says one router in Arkansas grounded America for five hours.",
+  "say": "The F A A says one router in Arkansas grounded America for five hours.",
+  "facts": [
+   "FAA's finding: one router",
+   "site in Arkansas",
+   "about five hours"
+  ],
+  "screen": [
+   "chip: El Dorado, Arkansas",
+   "label: FAA, Dec 1"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "On November thirteenth, nearly every departure stopped, and eighteen thousand flights were hit.",
+  "facts": [
+   "Nov 13",
+   "nearly all departures halted",
+   "18,000 flights"
+  ],
+  "screen": [
+   "calendar NOV 13",
+   "chip: longest ground stop since 2001"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Today the F.A.A.'s boss told Congress why.",
+  "say": "Today the F A A's boss told Congress why.",
+  "facts": [
+   "FAA chief testified to Congress Dec 1"
+  ],
+  "screen": [
+   "chip: Bryan Bedford, House aviation panel",
+   "quote: We had a bad installation."
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "A contractor tried to install the router in October. It failed.",
+  "facts": [
+   "first attempt in October",
+   "it failed"
+  ],
+  "screen": [
+   "calendar OCT 21",
+   "chip: contractor L3Harris"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "He came back in November and forced it through.",
+  "facts": [
+   "second attempt in November",
+   "forced it through"
+  ],
+  "screen": [
+   "quote: ultimately forced it through"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "The new fiber line had a fault, so the mess spilled onto the copper backup.",
+  "facts": [
+   "fault in primary fiber line",
+   "cascaded onto copper backup"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s7",
+  "text": "Seventeen of twenty-two control centers got flooded.",
+  "facts": [
+   "17 of 22 en route centers",
+   "network flooded"
+  ],
+  "screen": [
+   "quote: essentially a firestorm"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "The contractor blames two routers that can't work together.",
+  "facts": [
+   "L3Harris: incompatible routers"
+  ],
+  "screen": [
+   "chip: made worse by a copper-to-fiber upgrade"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "The router's maker blames the setup.",
+  "facts": [
+   "HPE: functioned as configured"
+  ],
+  "screen": [
+   "chip: Juniper, owned by HPE"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "The transportation secretary wants fifty billion dollars more.",
+  "facts": [
+   "Duffy asks $50 billion more"
+  ],
+  "screen": [
+   "chip: $12.5 billion given in 2025",
+   "chip: installs paused Nov 17"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]
