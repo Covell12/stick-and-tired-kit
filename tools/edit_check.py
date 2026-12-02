@@ -49,7 +49,7 @@ for f, m in media.items():
     if not OK.match(m.get('licence', '').strip()): bad.append(f'{f}: licence "{m.get("licence")}" is not public domain, CC0 or CC BY')
     if m.get('people'): bad.append(f'{f} shows real people; not allowed')
     if not m.get('page') or not m.get('author'): bad.append(f'{f}: author or source page missing')
-for f in os.listdir(f'{root}/public/{ep}/media'):
+for f in (os.listdir(f'{root}/public/{ep}/media') if os.path.isdir(f'{root}/public/{ep}/media') else []):   # a drawn edit (ipo-scale) has no media folder
     if f not in media: bad.append(f'{f} is in the media folder but not listed in edit.json')
 mu = d.get('music', {})
 if mu.get('added_in') == 'youtube_app': print(f'  music: "{mu.get("title")}" is added in the YouTube app; render has sound effects only')
