@@ -1,5 +1,6 @@
 import React from 'react';
 import {clamp, Pose, rnd} from './anim';
+import {HeadWear, Outfit, Sleeve, Torso, TrouserLeg} from './outfits';
 
 export const INK = '#1b1b1f';
 const L1 = 78, BODY = 140, HR = 66;
@@ -98,7 +99,9 @@ export const BowTie: React.FC = () => (
 );
 
 /** The channel character. x = where the feet are, ground = floor y, scale = size. handA / handB are things held in the back / front hand. */
-export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: number; mouth?: number; handA?: React.ReactNode; handB?: React.ReactNode; handBUp?: React.ReactNode; shadow?: boolean; hat?: boolean; boil?: number}> = ({p, t, ground, scale = 1.55, mouth = 0, handA, handB, handBUp, shadow = true, hat = true, boil = 0}) => {
+export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: number; mouth?: number; handA?: React.ReactNode; handB?: React.ReactNode; handBUp?: React.ReactNode; shadow?: boolean; hat?: boolean; boil?: number; outfit?: Outfit}> = ({p, t, ground, scale = 1.55, mouth = 0, handA, handB, handBUp, shadow = true, hat = true, boil = 0, outfit}) => {
+  // in costume (playing a real person, see outfits.tsx) the host's own hat and bow tie come off
+  if (outfit) hat = false;
   const R = rig(p, t, boil);
   const st = {stroke: INK, strokeWidth: 15, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   const lying = p.rot < -0.5;
@@ -110,24 +113,28 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
     <g transform={`translate(${p.px} ${ground}) scale(${scale})`}>
       {shadow && <ellipse cx={lying ? -95 : 0} cy={4} rx={lying ? 190 : 92 * lift} ry={13} fill="#000" opacity={0.13} />}
       <path d={noodle(R.sh, R.ae, R.ah)} {...st} />
+      {outfit && <Sleeve o={outfit} sh={R.sh} el={R.ae} hand={R.ah} />}
       <circle cx={R.ah[0]} cy={R.ah[1]} r={10.5} fill={INK} />
       {handA && <g transform={`translate(${R.ah[0]} ${R.ah[1]})`}>{handA}</g>}
       {([['lk', 'lf', -1], ['rk', 'rf', 1]] as const).map(([k, f, side]) => { const fd = 25 * legDir(p, side); return (
         <g key={k}>
-          <path d={noodle(R.hip, R[k], R[f])} {...st} />
-          <line x1={R[f][0]} y1={R[f][1]} x2={R[f][0] + fd * cr} y2={R[f][1] + fd * sr} {...st} />
+          {outfit?.pants ? <TrouserLeg o={outfit} d={noodle(R.hip, R[k], R[f])} /> : <path d={noodle(R.hip, R[k], R[f])} {...st} />}
+          <line x1={R[f][0]} y1={R[f][1]} x2={R[f][0] + fd * cr} y2={R[f][1] + fd * sr} {...st} stroke={outfit?.shoes ?? INK} />
         </g>
       ); })}
       <line x1={R.hip[0]} y1={R.hip[1]} x2={R.neck[0]} y2={R.neck[1]} {...st} />
+      {outfit && <Torso o={outfit} hip={R.hip} neck={R.neck} />}
       <g transform={`translate(${R.head[0]} ${R.head[1]}) rotate(${deg(R.ang)}) scale(${1 / sq} ${sq})`}>
         <circle r={HR} fill="#fff" stroke={INK} strokeWidth={12} />
         <Face p={p} mouth={mouth} />
         {hat && <Hat lift={Math.max(0, p.eo - 1.45) * 70} />}
+        {outfit && <HeadWear o={outfit} />}
       </g>
-      <g transform={`translate(${R.neck[0]} ${R.neck[1] + 4}) rotate(${deg(p.rot + p.lean)})`}><BowTie /></g>
+      {!outfit && <g transform={`translate(${R.neck[0]} ${R.neck[1] + 4}) rotate(${deg(p.rot + p.lean)})`}><BowTie /></g>}
       {handB && <g transform={`translate(${R.bh[0]} ${R.bh[1]}) rotate(${fore(R.be, R.bh)})`}>{handB}</g>}
       {handBUp && <g transform={`translate(${R.bh[0]} ${R.bh[1]})`}>{handBUp}</g>}
       <path d={noodle(R.sh, R.be, R.bh)} {...st} />
+      {outfit && <Sleeve o={outfit} sh={R.sh} el={R.be} hand={R.bh} />}
       <circle cx={R.bh[0]} cy={R.bh[1]} r={10.5} fill={INK} />
     </g>
   );

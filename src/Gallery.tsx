@@ -6,9 +6,10 @@ import {Chalkboard, Meadow, NightHill, OldFilm, Painted, WheatField} from './kit
 import {Airport, Parliament, Boardroom, Capitol, LaunchPad, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
 import {Arrow, BigWord, C, Calendar, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SpeechBubble, Stamp, Txt} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
+import {OUTFITS} from './kit/outfits';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
-export const galleryIds = ['poses', 'sets', 'props', 'moves'];
+export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
 // the movement moves, drawn as six frames each (docs/moves.jpg)
 const MOVES: [string, (P: Tracks) => void, number][] = [
   ['walkTo', (P) => act.walkTo(P, 0.2, 760, 0.8), 1.0], ['bounce', (P) => act.bounce(P, 0.2, 2), 0.6], ['recoil', (P) => act.recoil(P, 0.2, 90), 0.55],
@@ -27,6 +28,10 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
           const p = {...DEF, ...(POSE as Record<string, Pose>)[n], px: x} as Pose;
           const lying = (p.rot ?? 0) < -0.5;
           return (<g key={n}><Stickman p={{...p, px: lying ? x + 110 : x}} t={0} ground={y} scale={0.78} /><Label x={x} y={y + 50}>{n}</Label></g>);
+        })}
+        {page === 'outfits' && Object.entries(OUTFITS).map(([n, o], i) => {
+          const x = 220 + (i % 5) * 430, y = 820 + Math.floor(i / 5) * 900, poses = [{...POSE.stand, ...POSE.lookCam}, POSE.presentUp, POSE.armsCrossed, POSE.smug, POSE.fingerUp];
+          return (<g key={n}><Stickman p={{...DEF, ...(poses[i % poses.length] as Pose), px: x} as Pose} t={0} ground={y} scale={1.25} outfit={o} /><Label x={x} y={y + 70}>{n}</Label></g>);
         })}
         {page === 'moves' && MOVES.map(([n, fn, dur], r) => {
           const P = new Tracks(); P.K(0, {px: 540, face: 0.4}, 'lin'); fn(P);
