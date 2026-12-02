@@ -17,6 +17,7 @@ import {duration as super_editDuration, SuperEditEpisode} from './super-edit/Epi
 import {duration as ipo_editDuration, IpoEditEpisode} from './ipo-edit/Episode';
 import {duration as iran_editDuration, IranEditEpisode} from './iran-edit/Episode';
 import {duration as chip_explainerDuration, ChipExplainerEpisode} from './chip-explainer/Episode';
+import {duration as ipo_scaleDuration, IpoScaleEpisode} from './ipo-scale/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -38,5 +39,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'ipo-edit', component: IpoEditEpisode, duration: ipo_editDuration},
   {id: 'iran-edit', component: IranEditEpisode, duration: iran_editDuration},
   {id: 'chip-explainer', component: ChipExplainerEpisode, duration: chip_explainerDuration},
+  {id: 'ipo-scale', component: IpoScaleEpisode, duration: ipo_scaleDuration},
   // NEW_EPISODES_ABOVE
 ];

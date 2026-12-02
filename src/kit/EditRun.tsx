@@ -29,7 +29,7 @@ export const beatsOf = (E: EditData) => {
  * white with only a soft shadow (no thick outline), no scale slam: each line cuts in on its beat with a short blur, the way an editor keys text by hand.
  */
 export const SERIF = 'Instrument Serif';
-const Serif: React.FC<{t: number; at: number; out: number; y: number; size: number; italic?: boolean; rot?: number; children: string}> = ({t, at, out, y, size, italic, rot = 0, children}) => {
+export const Serif: React.FC<{t: number; at: number; out: number; y: number; size: number; italic?: boolean; rot?: number; children: string}> = ({t, at, out, y, size, italic, rot = 0, children}) => {
   if (t < at || t >= out) return null;
   const u = Math.min(1, (t - at) / 0.07);
   return (
@@ -45,7 +45,7 @@ const SerifLines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Lay
   const total = rows.reduce((h, r) => h + r.h, 0); let top = cy - total / 2;
   return <>{rows.map((r, k) => { const y = top + r.h * 0.78; top += r.h; return <Serif key={k} t={t} at={N(c.at?.[k] ?? c.beats[0] + k * 0.5)} out={out} y={y} size={r.size} italic={r.quote} rot={L.rot ?? 0}>{r.line}</Serif>; })}</>;
 };
-const SerifTag: React.FC<{t: number; at: number; out: number; y: number; children: string}> = ({t, at, out, y, children}) => (t < at || t >= out ? null : (
+export const SerifTag: React.FC<{t: number; at: number; out: number; y: number; children: string}> = ({t, at, out, y, children}) => (t < at || t >= out ? null : (
   <text x={70} y={y} fontFamily={SERIF} fontStyle="italic" fontSize={58} fill="#fff" opacity={0.9 * Math.min(1, (t - at) / 0.1)} style={{filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.6))'}}>{children}</text>
 ));
 

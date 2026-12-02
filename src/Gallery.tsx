@@ -7,6 +7,8 @@ import {Airport, Cleanroom, Parliament, Boardroom, Capitol, LaunchPad, Mono, New
 import {Arrow, BigWord, C, Calendar, Chip, Ingot, LightBeam, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SandPile, SpeechBubble, Stamp, Txt, Wafer} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
 import {OUTFITS} from './kit/outfits';
+import {AltitudeSky, AltRuler, CashStack, Ground, Landmark, makeView, SpaceLine} from './kit/scale';
+const SV = makeView(110000);
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
