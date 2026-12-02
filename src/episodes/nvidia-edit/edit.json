@@ -303,5 +303,6 @@
   21.092
  ],
  "bpm": 128.0,
- "drop_beat": 16
+ "drop_beat": 16,
+ "before_text_rule": true
 }

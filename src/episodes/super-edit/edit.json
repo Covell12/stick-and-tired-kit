@@ -231,5 +231,6 @@
    "owner_supplied": true,
    "people": true
   }
- ]
+ ],
+ "before_text_rule": true
 }

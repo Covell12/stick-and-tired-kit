@@ -370,5 +370,6 @@
    "people": false,
    "note": "US government work"
   }
- ]
+ ],
+ "before_text_rule": true
 }

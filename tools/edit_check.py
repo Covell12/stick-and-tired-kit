@@ -16,6 +16,12 @@ for i, c in enumerate(cards):
     flag = ''
     if b - a > 3.05 and not last: bad.append(f'shot {i + 1} lasts {b - a:.1f} s; 3 s at most'); flag = ' LONG'
     if words > 9: bad.append(f'shot {i + 1} has {words} words; 9 at most'); flag += ' WORDY'
+    # owner, Dec 1, 2026: after the drop only statistics and short quotes or phrases
+    if d.get('drop_beat') is not None and c['beats'][0] >= d['drop_beat'] and not last and not d.get('before_text_rule'):   # edits made before the rule are marked and left as they are
+        quote = bool(c['text']) and c['text'][0].lstrip()[:1] in '“"‘'
+        cap = 6 if quote else 4
+        if words > cap: bad.append(f'shot {i + 1} (after the drop) has {words} words; {cap} at most for a {"quote" if quote else "stat or phrase"}'); flag += ' WORDY'
+        if c.get('tag') and len(c['tag'].replace('·', ' ').split()) > 4: bad.append(f'shot {i + 1}: tag "{c["tag"]}" is longer than 4 words')
     if not c.get('source') and not last: bad.append(f'shot {i + 1} has no source')
     for f in ([c['media']] if isinstance(c.get('media'), str) else c.get('media') or []):
         if f not in media: bad.append(f'shot {i + 1}: {f} is not in the media list')

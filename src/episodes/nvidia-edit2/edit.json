@@ -403,5 +403,6 @@
    "people": true,
    "note": "supplied by the channel owner on Dec 1, 2026; kept out of the public repo (public/*/owner/ is ignored)"
   }
- ]
+ ],
+ "before_text_rule": true
 }

@@ -26,7 +26,7 @@ export const beatsOf = (E: EditData) => {
 
 const Lines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout}> = ({t, c, N, L}) => {
   const n = c.text.length, cy = L.y ?? 960, out = N(c.beats[1]);
-  const rows = c.text.map((line) => { const quote = /^[“"‘]/.test(line); const size = Math.min(L.max ?? (quote ? 110 : 140), Math.floor(980 / (line.length * (quote ? 0.56 : 0.7)))); return {line, quote, size, h: size * (quote ? 1.25 : 1.08)}; });
+  const rows = c.text.map((line) => { const quote = /^[“"‘]/.test(line); const size = Math.min(L.max ?? (quote ? 120 : n === 1 ? 240 : 140), Math.floor(980 / (line.length * (quote ? 0.56 : 0.7)))); return {line, quote, size, h: size * (quote ? 1.25 : 1.08)}; });
   const total = rows.reduce((h, r) => h + r.h, 0); let top = cy - total / 2;
   return (
     <>
