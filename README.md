@@ -2,7 +2,7 @@
 
 Reusable kit for the Stick and Tired channel (@stickandtiredtv): vertical stickman news Shorts built with Remotion.
 
-**Start with `GUIDE.md`.** It is the rulebook and the manual. Helping out? Read `HELPERS.md`: what to set up and the prompt to give your Claude.
+**Start with `GUIDE.md`.** It is the rulebook and the manual. Helping out? Give `START_HERE_FOR_CLAUDE.md` to your Claude and it will walk you through setup. `HELPERS.md` explains how it all works.
 
 Quick commands
 - new episode: `python3 tools/new_episode.py <name>`
