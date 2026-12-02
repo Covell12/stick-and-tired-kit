@@ -390,6 +390,45 @@ export const Parliament: React.FC<{t: number; seats?: [number, string][]; lit?: 
   );
 };
 
+/** Chip fab cleanroom under yellow lithography light. Content area: the wall monitor, x 120-960, y 220-720 (children are drawn there).
+ *  Ceiling filter units, an overhead track whose wafer pods (FOUPs) glide across above the monitor, three process tools with yellow windows
+ *  (a robot arm inside each swings a wafer back and forth) and stack lights that blink, on a perforated raised floor. Added by chip-explainer. */
+export const Cleanroom: React.FC<{t: number; children?: React.ReactNode}> = ({t, children}) => (
+  <g>
+    <rect width={1080} height={1920} fill="#f4e4a0" />
+    {Array.from({length: 9}).map((_, i) => <line key={i} x1={i * 135 + 20} y1={110} x2={i * 135 + 20} y2={800} stroke="#e6d38a" strokeWidth={6} />)}
+    {/* ceiling filter units */}
+    <rect x={-10} y={-10} width={1100} height={112} fill="#ece6cc" stroke={INK} strokeWidth={7} />
+    {Array.from({length: 6}).map((_, i) => <g key={i} transform={`translate(${20 + i * 180} 14)`}><rect width={160} height={70} rx={6} fill="#fbf7e6" stroke={INK} strokeWidth={4} />{Array.from({length: 24}).map((_, k) => <circle key={k} cx={16 + (k % 8) * 18.5} cy={18 + Math.floor(k / 8) * 17} r={3} fill="#d5cca8" />)}</g>)}
+    {/* overhead track and wafer pods */}
+    <rect x={-10} y={116} width={1100} height={14} fill="#9aa1b0" stroke={INK} strokeWidth={5} />
+    {[0, 1, 2, 3].map((i) => { const x = mod(t * 110 + i * 360, 1440) - 180; return (
+      <g key={i} transform={`translate(${x} 130)`}><rect x={-30} y={0} width={60} height={14} fill="#6c7383" stroke={INK} strokeWidth={4} /><line x1={0} y1={14} x2={0} y2={26} stroke={INK} strokeWidth={4} /><rect x={-34} y={24} width={68} height={40} rx={8} fill="#eef0f4" stroke={INK} strokeWidth={5} /><rect x={-22} y={34} width={44} height={8} rx={3} fill="#f5c236" stroke={INK} strokeWidth={2.5} /></g>
+    ); })}
+    {/* wall monitor */}
+    <rect x={96} y={196} width={888} height={548} rx={18} fill="#3b3f4a" stroke={INK} strokeWidth={10} />
+    <rect x={120} y={220} width={840} height={500} rx={8} fill={C.paper} stroke={INK} strokeWidth={5} />
+    {children}
+    {/* three process tools */}
+    {[30, 390, 750].map((x0, i) => { const sw = Math.sin(t * (1.6 + i * 0.35) + i * 2); return (
+      <g key={x0}>
+        <rect x={x0} y={840} width={300} height={GROUND - 840} rx={10} fill="#e4e6ea" stroke={INK} strokeWidth={8} />
+        <rect x={x0 + 24} y={880} width={252} height={180} rx={8} fill="#ffe98a" stroke={INK} strokeWidth={6} />
+        <g transform={`translate(${x0 + 150} 1040)`}><rect x={-30} y={-14} width={60} height={20} rx={4} fill="#9aa1b0" stroke={INK} strokeWidth={4} /><g transform={`rotate(${sw * 40})`}><line x1={0} y1={-10} x2={0} y2={-80} stroke={INK} strokeWidth={10} strokeLinecap="round" /><ellipse cx={0} cy={-92} rx={46} ry={12} fill="#b9bfcc" stroke={INK} strokeWidth={4} /></g></g>
+        {[0, 1, 2].map((k) => <rect key={k} x={x0 + 40 + k * 80} y={1110} width={60} height={22} rx={5} fill="#cfd3da" stroke={INK} strokeWidth={4} />)}
+        <rect x={x0 + 24} y={1170} width={252} height={14} rx={4} fill="#cfd3da" stroke={INK} strokeWidth={4} />
+        
+        {['#26a05a', '#ffc93c', '#e23e3e'].map((c, k) => <rect key={k} x={x0 + 248} y={814 - k * 26} width={28} height={26} fill={c} stroke={INK} strokeWidth={4} opacity={k === (i + Math.floor(t * 1.3)) % 3 || k === 0 ? 1 : 0.28} />)}
+      </g>
+    ); })}
+    {/* raised floor */}
+    <rect y={GROUND} width={1080} height={520} fill="#d9d6c8" />
+    {Array.from({length: 6}).map((_, i) => <line key={i} x1={0} y1={GROUND + 50 + i * i * 16} x2={1080} y2={GROUND + 50 + i * i * 16} stroke="#bdb9a8" strokeWidth={5} />)}
+    {[-3, -2, -1, 0, 1, 2, 3].map((i) => <line key={i} x1={540 + i * 170} y1={GROUND} x2={540 + i * 430} y2={1920} stroke="#bdb9a8" strokeWidth={5} />)}
+    <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+  </g>
+);
+
 /** Colour treatment for a whole set: wrap the set in <Mono> to draw it in black and white (amount 1) or washed out (0.5).
  *  Put the coloured things (screen content, props, the host) OUTSIDE the wrapper, drawn after it, so they keep their colour.
  *  tint lays a flat colour over the grey set (e.g. tint="#2b4bd8" tintOpacity={0.18} for a cold look). */

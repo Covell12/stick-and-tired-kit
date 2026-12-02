@@ -254,6 +254,7 @@ Set log (add a row per episode):
 | no-sleep (list) | chalk drawings and lettering on a classroom board | Chalkboard | `Chalkboard`, plus the `Chalk` look |
 | faa-router (news) | full colour ink | Street, Airport, Capitol (twice), ServerRoom, Newsroom | `Airport` |
 | same-wavelength (news) | full colour ink | Street, Parliament (twice), Newsroom, PressRoom | `Parliament` (120 seats that light up by bloc) |
+| chip-explainer (explainer) | full colour ink; the fab scenes under yellow lithography light, host in a bunny suit | ServerRoom (twice), Boardroom, Cleanroom (twice), TradingFloor | `Cleanroom`, plus the `bunnysuit` outfit and the `Wafer`, `Ingot`, `LightBeam`, `SandPile` props |
 
 **Motion** (owner, Nov 30, 2026: "more dynamics")
 
@@ -346,6 +347,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `LaunchPad` | jumbotron x 120-960, y 220-720 | dusk launch site, rocket and gantry on the right (host at px 620 or less), `liftoff` time launches the rocket (added by google-rent) |
 | `Airport` | departures board x 120-960, y 220-720 | window with clouds, control tower light, parked airliner (`taxi` moves it), baggage cart (added by faa-router) |
 | `Parliament` | wall screen x 120-960, y 220-720 | half-circle of 120 seats; `seats={[[53, colour], ...]}` colours them from the left, `lit` 0..1 fills them in; no country's emblem (added by same-wavelength) |
+| `Cleanroom` | wall monitor x 120-960, y 220-720 | chip fab bay in yellow light: ceiling filter units, wafer pods gliding along an overhead track, three tools with swinging robot arms and blinking stack lights under the monitor (added by chip-explainer) |
 | `Meadow` (painted.tsx) | signboard x 120-960, y 220-720 | painted hills, drifting clouds, house with chimney smoke, swaying tree; `time` = `day` or `sunset` |
 | `NightHill` (painted.tsx) | signboard x 120-960, y 220-720 | painted night sky, twinkling stars, moon, fireflies, telescope on the right (host at px 700 or less) |
 | `WheatField` (painted.tsx) | signboard x 120-960, y 220-720 | painted wheat, turning wind pump, fence; `time` = `day` or `dusk` |
@@ -357,6 +359,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 **Props** — `src/kit/props.tsx`
 - Text: `Txt`, `BigWord` (sticker headline), `Pill` (label), `Stamp` + `slam()` (stamp hitting paper), `SpeechBubble`
 - Light and objects added Nov 30: `Spotlight` (soft light behind the host on a dark set; draw it after the set), `Chip` (computer chip with a label)
+- Chipmaking, added by chip-explainer: `Wafer` (die grid; `coat` resist, `printed`, `cut` gaps, `bad` dies in red, `shine` polish sweep, `spin`, `tilt`), `Ingot` (crystal hanging from its seed rod, grows with `len`), `LightBeam` (widening beam, purple for EUV), `SandPile`. Outfit `OUTFITS.bunnysuit` (hood, face mask that moves with the voice, blue gloves and booties; pass `{...OUTFITS.bunnysuit, mask: false}` for a scene where his mouth must show, such as a spit take)
 - Alive: `Float` (wrap anything that stays on screen), `CountUp` (number that counts to its value), `Meter` (bar that fills)
 - Objects: `Calendar` (with `flip`), `Phone` (rings), `Mug`, `Magnifier`, `Popcorn`, `Mic`, `LineChart`, `Arrow`
 - Effects: `Pop` (anything popping in/out), `Confetti`, `Particles`, `Dust`, `Burst`, `SpeedLines`, `Stars`, `Questions`, `Zzz`, `Wipe`
@@ -483,6 +486,11 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 - **What the first nine videos did (Dec 1, 2026, two days in).** Views: Iran war 575, Trump renames AI 304, Nvidia CEO 227, encrypted AI explainer 110, emu war 100, sleep countdown 89, ChatGPT limits 70, dwarf planet 67, Google/SpaceX 16. The three leaders are world or US politics told through official statements that contradict each other, in the full-colour ink look. The painted, sepia and chalk looks and the non-news formats all sit near 100. Until the numbers say otherwise: news first, politics and government over tech-company stories, full-colour ink sets, a title that names the person people know and the contradiction.
 - **An act move lasts longer than its `dur`.** `walkTo` ends 0.14 s after `dur`, `recoil` 0.5 s, `stomp` 0.45 s, `shock` and `skid` 0.6 s. In a short sentence, plan the keys from those ends or wrap the next time in `Math.max(...)`.
 - **ElevenLabs showed an upgrade pop-up at 20% credits left** and swallowed the clicks meant for the page behind it (the download did not happen and the old text stayed). After any click there, take a screenshot before typing. Credits left on Dec 1: about 1,400, enough for two more narrations this month.
+- **chip-explainer (Dec 2): the first draft of an explainer came out at 60 s.** Process steps are long words; the script went from 184 to 121 words before `script_check.py` passed. Write explainers at about 105 words from the start.
+- **Run the free built-in voice before spending ElevenLabs credits.** `python3 tools/voice.py <ep>` takes a minute and its report caught three lines that read badly ("goo goes on" heard as "googles", "tin drops fifty" heard as "ten drops", "Next, bunny suits, in air" heard as "a bunny suits an air"). After rewording, the one ElevenLabs generation came back with only number-format warnings (words vs digits, as in locked-box). The built-in run overwrites `timing.json`; the import of the real recording replaces it.
+- **Parallel agents share one ElevenLabs account.** The text box opened with another episode's script in it, and the credit counter is shared: on Dec 2 one 677-character generation left about 720 credits, enough for one more narration this month. Clear the box with select-all and Delete, and check the counter before generating.
+- **A `Burst` drawn after the set covers the number it celebrates.** Put it inside the set's children, before the number, so the number stays on top.
+- **The Cleanroom stack lights sit just under the wall monitor.** Anything drawn after the monitor's children (lights, tools) covers the bottom of the content area, so keep facts above y 700 on that set.
 
 ## 11. Roadmap (open items)
 

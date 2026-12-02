@@ -3,8 +3,8 @@ import {AbsoluteFill} from 'remotion';
 import {DEF, Pose, Tracks} from './kit/anim';
 import {act, POSE} from './kit/acts';
 import {Chalkboard, Meadow, NightHill, OldFilm, Painted, WheatField} from './kit/painted';
-import {Airport, Parliament, Boardroom, Capitol, LaunchPad, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
-import {Arrow, BigWord, C, Calendar, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SpeechBubble, Stamp, Txt} from './kit/props';
+import {Airport, Cleanroom, Parliament, Boardroom, Capitol, LaunchPad, Mono, Newsroom, PressRoom, Rays, ServerRoom, Street, TradingFloor} from './kit/backgrounds';
+import {Arrow, BigWord, C, Calendar, Chip, Ingot, LightBeam, LineChart, Magnifier, Mic, Mug, Phone, Pill, Popcorn, SandPile, SpeechBubble, Stamp, Txt, Wafer} from './kit/props';
 import {INK, Stickman} from './kit/Stickman';
 import {OUTFITS} from './kit/outfits';
 
@@ -19,7 +19,7 @@ const Label: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, 
 
 export const Gallery: React.FC<{page: string}> = ({page}) => {
   const names = Object.keys(POSE).filter((n) => !['rest', 'stand', 'neutralFace'].includes(n));
-  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['LaunchPad', <LaunchPad t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Painted Meadow', <Painted><Meadow t={1} /></Painted>], ['Painted NightHill', <Painted><NightHill t={1} /></Painted>], ['Chalkboard', <Chalkboard t={1} />], ['Airport', <Airport t={1} />], ['Parliament', <Parliament t={1} seats={[[53, '#3b82f6'], [19, '#9aa3ad'], [48, '#f59e0b']]} />], ['OldFilm + WheatField', <OldFilm t={1}><Painted><WheatField t={1} /></Painted></OldFilm>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
+  const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['LaunchPad', <LaunchPad t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Painted Meadow', <Painted><Meadow t={1} /></Painted>], ['Painted NightHill', <Painted><NightHill t={1} /></Painted>], ['Chalkboard', <Chalkboard t={1} />], ['Airport', <Airport t={1} />], ['Cleanroom', <Cleanroom t={1} />], ['Parliament', <Parliament t={1} seats={[[53, '#3b82f6'], [19, '#9aa3ad'], [48, '#f59e0b']]} />], ['OldFilm + WheatField', <OldFilm t={1}><Painted><WheatField t={1} /></Painted></OldFilm>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
@@ -53,9 +53,10 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
               ['BigWord', <BigWord size={90} fill={C.red}>WEIRD</BigWord>, 0.9], ['Phone', <Phone t={0.1} ring />, 0.6], ['Mug', <Mug t={0} steam />, 1.6],
               ['Magnifier', <g transform="translate(-60 0)"><Magnifier /></g>, 1.1], ['Popcorn', <Popcorn />, 1.5], ['Mic', <g transform="translate(0 50)"><Mic /></g>, 1.5],
               ['SpeechBubble', <SpeechBubble w={320} h={160}><Txt size={54} y={18}>hello</Txt></SpeechBubble>, 0.9], ['LineChart', <g><rect x={-180} y={-110} width={360} height={220} fill="#fff" stroke={INK} strokeWidth={6} /><LineChart w={300} h={170} values={[0.2, 0.35, 0.3, 0.6, 0.5, 0.9]} /></g>, 0.9], ['Arrow', <g transform="translate(-130 0)"><Arrow len={260} /></g>, 0.9],
+              ['Chip', <Chip label="AI" />, 0.9], ['Wafer', <Wafer r={150} cut={1} bad={[3, 17]} shine={0.4} id="gal" />, 1], ['Ingot', <g transform="translate(0 -120)"><Ingot len={260} /></g>, 0.8], ['LightBeam + SandPile', <g><rect x={-150} y={-160} width={300} height={260} fill="#1b1b1f" /><g transform="translate(0 -150)"><LightBeam w1={200} h={240} id="gal" /></g><g transform="translate(0 160)"><SandPile w={240} /></g></g>, 0.8],
             ] as [string, React.ReactNode, number][]).map(([n, el, s], i) => {
-              const x = 280 + (i % 4) * 530, y = 330 + Math.floor(i / 4) * 600;
-              return (<g key={n}><g transform={`translate(${x} ${y}) scale(${s})`}>{el}</g><Label x={x} y={y + 250}>{n}</Label></g>);
+              const x = 280 + (i % 4) * 530, y = 280 + Math.floor(i / 4) * 450;
+              return (<g key={n}><g transform={`translate(${x} ${y}) scale(${s})`}>{el}</g><Label x={x} y={y + 200}>{n}</Label></g>);
             })}
           </g>
         )}

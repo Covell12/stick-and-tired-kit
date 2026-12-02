@@ -114,7 +114,7 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
       {shadow && <ellipse cx={lying ? -95 : 0} cy={4} rx={lying ? 190 : 92 * lift} ry={13} fill="#000" opacity={0.13} />}
       <path d={noodle(R.sh, R.ae, R.ah)} {...st} />
       {outfit && <Sleeve o={outfit} sh={R.sh} el={R.ae} hand={R.ah} />}
-      <circle cx={R.ah[0]} cy={R.ah[1]} r={10.5} fill={INK} />
+      <circle cx={R.ah[0]} cy={R.ah[1]} r={outfit?.gloves ? 12 : 10.5} fill={outfit?.gloves ?? INK} stroke={INK} strokeWidth={outfit?.gloves ? 4 : 0} />
       {handA && <g transform={`translate(${R.ah[0]} ${R.ah[1]})`}>{handA}</g>}
       {([['lk', 'lf', -1], ['rk', 'rf', 1]] as const).map(([k, f, side]) => { const fd = 25 * legDir(p, side); return (
         <g key={k}>
@@ -128,14 +128,14 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
         <circle r={HR} fill="#fff" stroke={INK} strokeWidth={12} />
         <Face p={p} mouth={mouth} />
         {hat && <Hat lift={Math.max(0, p.eo - 1.45) * 70} />}
-        {outfit && <HeadWear o={outfit} />}
+        {outfit && <HeadWear o={outfit} face={p.face} mouth={mouth} />}
       </g>
       {!outfit && <g transform={`translate(${R.neck[0]} ${R.neck[1] + 4}) rotate(${deg(p.rot + p.lean)})`}><BowTie /></g>}
       {handB && <g transform={`translate(${R.bh[0]} ${R.bh[1]}) rotate(${fore(R.be, R.bh)})`}>{handB}</g>}
       {handBUp && <g transform={`translate(${R.bh[0]} ${R.bh[1]})`}>{handBUp}</g>}
       <path d={noodle(R.sh, R.be, R.bh)} {...st} />
       {outfit && <Sleeve o={outfit} sh={R.sh} el={R.be} hand={R.bh} />}
-      <circle cx={R.bh[0]} cy={R.bh[1]} r={10.5} fill={INK} />
+      <circle cx={R.bh[0]} cy={R.bh[1]} r={outfit?.gloves ? 12 : 10.5} fill={outfit?.gloves ?? INK} stroke={INK} strokeWidth={outfit?.gloves ? 4 : 0} />
     </g>
   );
 };

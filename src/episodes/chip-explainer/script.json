@@ -1,0 +1,127 @@
+[
+ {
+  "id": "s1",
+  "text": "How does sand become a chip with two hundred billion switches?",
+  "format": "explainer",
+  "facts": [
+   "chips are made of silicon that comes from quartz sand",
+   "the biggest chips have about 200 billion transistors (switches)"
+  ],
+  "screen": [
+   "label: Nvidia Blackwell, 208 billion transistors"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "It's cooked into silicon and purified to one stray atom per billion.",
+  "facts": [
+   "quartz is reduced to silicon in a furnace",
+   "electronic-grade silicon is purified to about one foreign atom per billion (9N)"
+  ],
+  "screen": [
+   "chip: furnace about 1,800 °C",
+   "chip: 99.9999999% pure"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "From the melt, a seed pulls one giant crystal.",
+  "facts": [
+   "a seed crystal is dipped into molten silicon and pulled up (Czochralski method)",
+   "the ingot is one single crystal"
+  ],
+  "screen": [
+   "chip: up to 300 mm wide"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "It's sliced into wafers as thin as a credit card.",
+  "facts": [
+   "the ingot is sliced into wafers",
+   "a wafer is about as thick as a credit card"
+  ],
+  "screen": [
+   "label: wafer 0.775 mm, card 0.76 mm",
+   "chip: then polished mirror smooth"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Then comes a bunny suit, in air ten thousand times cleaner than outside.",
+  "facts": [
+   "cleanroom workers wear bunny suits",
+   "fab air is about 10,000 times cleaner than outside air"
+  ],
+  "screen": [
+   "label: ISO class 1 cleanroom"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "The wafer gets light-sensitive goo, and light prints the circuit on.",
+  "facts": [
+   "the wafer is coated with light-sensitive photoresist",
+   "the circuit pattern is printed with light"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s7",
+  "text": "That's lithography, and only ASML makes the best machines.",
+  "facts": [
+   "this step is called lithography",
+   "only ASML makes EUV lithography machines"
+  ],
+  "screen": [
+   "label: size of a school bus, 150 tons",
+   "chip: $250M to $400M each"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Their lasers hit drops of tin fifty thousand times a second.",
+  "facts": [
+   "EUV light is made by a laser hitting tin droplets 50,000 times a second"
+  ],
+  "screen": [
+   "chip: extreme ultraviolet, 13.5 nm"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Gas etches it, ions get fired in, and it repeats for three months.",
+  "facts": [
+   "the exposed pattern is etched",
+   "ions are implanted to dope the silicon",
+   "the loop repeats layer after layer",
+   "a wafer takes about three months"
+  ],
+  "screen": [
+   "chip: up to 100 layers",
+   "chip: 700 to 1,400 steps"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Then a saw cuts out chips, and good ones get packaged.",
+  "facts": [
+   "a saw cuts the wafer into chips (dies)",
+   "chips are tested and the working ones packaged"
+  ],
+  "screen": [
+   "chip: dozens to thousands per wafer"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "That's a lot of work for sand.",
+  "aside": true
+ },
+ {
+  "id": "s12",
+  "text": "I'm going to go lie down.",
+  "say": "[sighs] I'm going to go lie down.",
+  "aside": true
+ }
+]

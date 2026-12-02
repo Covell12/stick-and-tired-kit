@@ -8,11 +8,14 @@ import React from 'react';
  *   color   main garment colour; inner = shirt / tee under a jacket; tie = tie colour (suit only; long = a long tie)
  *   pants   trouser colour (legs become trousers); shoes = shoe colour
  *   cap     a plain baseball cap in that colour (never with text or slogans); glasses = round frames
+ *   'bunnysuit' (cleanroom coverall with a zip): add hood (hood colour, frames the face), mask (face mask over mouth and cheeks), gloves (hand colour).
+ *           Not a person: the host's work clothes for a chip-fab scene (added by chip-explainer). OUTFITS.bunnysuit is the preset.
  * Add a preset for every new person to OUTFITS (and to the gallery: python3 tools/gallery.py -> docs/outfits.jpg).
  */
 export type Outfit = {
-  top: 'leather' | 'suit' | 'sweater' | 'henley' | 'turtleneck' | 'hoodie' | 'tee' | 'blazer';
+  top: 'leather' | 'suit' | 'sweater' | 'henley' | 'turtleneck' | 'hoodie' | 'tee' | 'blazer' | 'bunnysuit';
   color: string; inner?: string; tie?: string; long?: boolean; pants?: string; shoes?: string; cap?: string; glasses?: boolean; note?: string;
+  hood?: string; mask?: boolean; gloves?: string;
 };
 
 export const OUTFITS: Record<string, Outfit> = {
@@ -22,6 +25,7 @@ export const OUTFITS: Record<string, Outfit> = {
   vance: {top: 'suit', color: '#2a3347', inner: '#ffffff', tie: '#8c1d2a', pants: '#2a3347', shoes: '#121214', note: 'JD Vance: dark suit, dark red tie'},
   amodei: {top: 'sweater', color: '#3d5a80', inner: '#e8eef5', pants: '#2b2f36', shoes: '#1a1a1a', glasses: true, note: 'Dario Amodei: blue sweater over a shirt, glasses'},
   zuckerberg: {top: 'tee', color: '#8a8f96', pants: '#2f4a73', shoes: '#e9e9e9', note: 'Mark Zuckerberg: grey tee, jeans'},
+  bunnysuit: {top: 'bunnysuit', color: '#f7f8fb', pants: '#f7f8fb', shoes: '#9fc3ea', hood: '#f7f8fb', mask: true, gloves: '#7fb0ea', note: 'Cleanroom bunny suit: white coverall, hood, face mask, blue gloves and booties (chip fabs)'},
   jobs: {top: 'turtleneck', color: '#141416', pants: '#3a5a86', shoes: '#c9c4b8', glasses: true, note: 'Steve Jobs: black turtleneck, jeans, round glasses'},
 };
 
@@ -52,6 +56,7 @@ export const Torso: React.FC<{o: Outfit; hip: Pt; neck: Pt}> = ({o, hip, neck}) 
         <path d={`M24 ${top + 30} Q28 ${top + 50} 27 ${top + 64}`} stroke="#fff" strokeOpacity={0.2} strokeWidth={3} fill="none" strokeLinecap="round" />
       </>}
       {(o.top === 'sweater' || o.top === 'henley' || o.top === 'tee') && <path d={`M-14 ${top + 1} Q0 ${top + 14} 14 ${top + 1}`} fill={o.inner ?? dark} stroke={INK} strokeWidth={3} />}
+      {o.top === 'bunnysuit' && <><path d={`M0 ${top + 4} L0 2`} stroke="#aab2c0" strokeWidth={3} /><rect x={-4} y={top + 10} width={8} height={12} rx={2} fill="#aab2c0" stroke={INK} strokeWidth={2} /><path d="M-30 -6 Q0 2 30 -6" stroke="#d5dae3" strokeWidth={5} fill="none" /></>}
       {o.top === 'henley' && [12, 22, 32].map((y) => <circle key={y} cx={0} cy={top + y} r={2.6} fill="#e8e2d6" stroke={INK} strokeWidth={1.2} />)}
       {(o.top === 'sweater' || o.top === 'henley' || o.top === 'turtleneck' || o.top === 'hoodie') && <path d="M-30 2 Q0 9 30 2" stroke={dark} strokeWidth={6} fill="none" />}
       {o.top === 'turtleneck' && <rect x={-13} y={top - 14} width={26} height={18} rx={6} fill={o.color} stroke={INK} strokeWidth={3} />}
@@ -73,9 +78,14 @@ export const Sleeve: React.FC<{o: Outfit; sh: Pt; el: Pt; hand: Pt}> = ({o, sh, 
 export const TrouserLeg: React.FC<{o: Outfit; d: string}> = ({o, d}) => <g strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={d} stroke={INK} strokeWidth={31} /><path d={d} stroke={o.pants} strokeWidth={22} /></g>;
 
 /** Cap and glasses, drawn in head space (head centre at 0,0, radius 66). */
-export const HeadWear: React.FC<{o: Outfit}> = ({o}) => (
+export const HeadWear: React.FC<{o: Outfit; face?: number; mouth?: number}> = ({o, face = 0, mouth = 0}) => {
+  const fx = face * 14;
+  return (
   <>
+    {o.hood && <path fillRule="evenodd" d={`M-82 6 A84 86 0 0 1 82 6 L74 80 Q0 98 -74 80Z M${fx - 56} 2 A56 54 0 1 0 ${fx + 56} 2 A56 54 0 1 0 ${fx - 56} 2Z`} fill={o.hood} stroke={INK} strokeWidth={7} strokeLinejoin="round" />}
+    {o.mask && <g transform={`translate(${fx * 1.15} ${8}) scale(1 ${1 + 0.08 * mouth})`}><path d="M-58 -2 L-74 -6 M58 -2 L74 -6" stroke={INK} strokeWidth={4} /><path d="M-50 -4 Q0 -14 50 -4 L44 30 Q0 44 -44 30Z" fill="#cfe6ff" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><path d="M-40 8 Q0 2 40 8 M-38 20 Q0 16 38 20" stroke="#9dbfe6" strokeWidth={3} fill="none" /></g>}
     {o.glasses && <g fill="none" stroke={INK} strokeWidth={5}><circle cx={-20} cy={-8} r={15} /><circle cx={24} cy={-8} r={15} /><path d="M-5 -10 Q2 -15 9 -10" /></g>}
     {o.cap && <g stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d="M-60 -24 Q-58 -76 0 -78 Q58 -76 62 -24Z" fill={o.cap} /><path d="M40 -26 Q84 -28 96 -18 Q70 -12 38 -16Z" fill={shade(o.cap, 0.8)} /></g>}
   </>
-);
+  );
+};

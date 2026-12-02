@@ -16,6 +16,7 @@ import {duration as nvidia_edit2Duration, NvidiaEdit2Episode} from './nvidia-edi
 import {duration as super_editDuration, SuperEditEpisode} from './super-edit/Episode';
 import {duration as ipo_editDuration, IpoEditEpisode} from './ipo-edit/Episode';
 import {duration as iran_editDuration, IranEditEpisode} from './iran-edit/Episode';
+import {duration as chip_explainerDuration, ChipExplainerEpisode} from './chip-explainer/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -36,5 +37,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'super-edit', component: SuperEditEpisode, duration: super_editDuration},
   {id: 'ipo-edit', component: IpoEditEpisode, duration: ipo_editDuration},
   {id: 'iran-edit', component: IranEditEpisode, duration: iran_editDuration},
+  {id: 'chip-explainer', component: ChipExplainerEpisode, duration: chip_explainerDuration},
   // NEW_EPISODES_ABOVE
 ];

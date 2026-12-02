@@ -266,3 +266,53 @@ export const Chip: React.FC<{color?: string; label?: string}> = ({color = C.gree
     {label && <Txt y={12} size={34} fill="#fff">{label}</Txt>}
   </g>
 );
+
+// ---------- chipmaking (added by chip-explainer) ----------
+/** Silicon wafer, origin at its centre, radius r. tilt squashes it (1 = face on, 0.3 = lying flat seen from the side).
+ *  coat 0..1 spreads a layer of resist from the middle (colour coatColor); printed 0..1 reveals the chip pattern; cut = gaps sawn between the dies;
+ *  bad = indexes of dies marked as failed (red); shine = 0..1 position of a light sweep (polish); spin = rotation in degrees. */
+export const Wafer: React.FC<{r?: number; tilt?: number; coat?: number; coatColor?: string; printed?: number; cut?: number; bad?: number[]; shine?: number; spin?: number; id?: string}> =
+  ({r = 150, tilt = 1, coat = 0, coatColor = '#d9822b', printed = 1, cut = 0, bad = [], shine = -1, spin = 0, id = 'w'}) => {
+    const n = 7, d = (2 * r * 0.84) / n, g = cut * d * 0.16;
+    const dies: [number, number, number][] = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r * 0.84 + i * d, y = -r * 0.84 + j * d, cx = x + d / 2, cy = y + d / 2; if (Math.hypot(Math.abs(cx) + d / 2, Math.abs(cy) + d / 2) < r * 0.97) dies.push([x, y, i * n + j]); }
+    return (
+      <g transform={`scale(1 ${tilt}) rotate(${spin})`}>
+        <defs><clipPath id={`wc-${id}`}><circle r={r - 4} /></clipPath><linearGradient id={`wg-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e6e9f0" /><stop offset="0.5" stopColor="#b9bfcc" /><stop offset="1" stopColor="#d7dbe4" /></linearGradient></defs>
+        <circle r={r} fill={`url(#wg-${id})`} stroke={INK} strokeWidth={8} />
+        <g clipPath={`url(#wc-${id})`}>
+          {dies.map(([x, y, k], i) => <rect key={k} x={x + g} y={y + g} width={d - 2 * g} height={d - 2 * g} rx={3} fill={bad.includes(i) ? C.red : ['#8f9ad8', '#a98fd8', '#8fc3d8'][(k * 7) % 3]} stroke={INK} strokeWidth={2.5} opacity={i < dies.length * printed ? 0.9 : 0} />)}
+          {coat > 0 && <circle r={r * coat} fill={coatColor} opacity={0.75} />}
+          {shine >= 0 && <rect x={-r * 1.4 + shine * r * 2.8} y={-r * 1.2} width={r * 0.35} height={r * 2.4} fill="#fff" opacity={0.6} transform="rotate(25)" />}
+        </g>
+        <path d={`M-14 ${r - 1} L0 ${r - 14} L14 ${r - 1}`} fill={C.paper} stroke={INK} strokeWidth={5} />
+      </g>
+    );
+  };
+/** Single-crystal silicon ingot hanging from its seed rod: origin at the top of the rod, the crystal grows down to `len` px long (w wide). */
+export const Ingot: React.FC<{len: number; w?: number}> = ({len, w = 120}) => {
+  const sh = Math.min(len, 60), body = Math.max(0, len - sh);
+  return (
+    <g stroke={INK} strokeLinejoin="round">
+      <rect x={-6} y={-90} width={12} height={92} fill="#8a8f9c" strokeWidth={4} />
+      {len > 2 && <path d={`M-8 0 L${-w / 2} ${sh} V${sh + body} Q0 ${sh + body + 26} ${w / 2} ${sh + body} V${sh} L8 0Z`} fill="#9aa1b0" strokeWidth={7} />}
+      {len > 2 && <path d={`M${-w / 2 + 18} ${sh + 6} V${sh + body - 6}`} stroke="#e6eaf2" strokeWidth={9} strokeLinecap="round" fill="none" />}
+      {len > 2 && <path d={`M${w / 2 - 22} ${sh + 10} V${sh + body - 10}`} stroke="#6c7383" strokeWidth={7} strokeLinecap="round" fill="none" />}
+    </g>
+  );
+};
+/** A beam of light from a slit at (0,0) widening downwards to w1 at depth h. color = '#b46cff' for extreme ultraviolet; a = 0..1 strength. */
+export const LightBeam: React.FC<{w0?: number; w1: number; h: number; color?: string; a?: number; t?: number; id?: string}> = ({w0 = 30, w1, h, color = '#b46cff', a = 1, t = 0, id = 'lb'}) => (
+  <g opacity={a * (0.85 + 0.15 * Math.sin(t * 40))}>
+    <defs><linearGradient id={`lbg-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.95} /><stop offset="0.25" stopColor={color} stopOpacity={0.8} /><stop offset="1" stopColor={color} stopOpacity={0.35} /></linearGradient></defs>
+    <polygon points={`${-w0 / 2},0 ${w0 / 2},0 ${w1 / 2},${h} ${-w1 / 2},${h}`} fill={`url(#lbg-${id})`} />
+    <line x1={0} y1={0} x2={0} y2={h} stroke="#fff" strokeWidth={6} opacity={0.7} />
+  </g>
+);
+/** Pile of sand, origin at the middle of its base, w wide. */
+export const SandPile: React.FC<{w?: number}> = ({w = 260}) => (
+  <g>
+    <path d={`M${-w / 2} 0 Q${-w * 0.3} ${-w * 0.08} ${-w * 0.12} ${-w * 0.36} Q0 ${-w * 0.46} ${w * 0.12} ${-w * 0.36} Q${w * 0.3} ${-w * 0.08} ${w / 2} 0Z`} fill="#f0cf82" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+    {Array.from({length: 18}).map((_, i) => <circle key={i} cx={rnd('sp' + i, -w * 0.32, w * 0.32)} cy={-rnd('sq' + i, 0.03, 0.3) * w * (1 - Math.abs(rnd('sp' + i, -0.6, 0.6)))} r={3} fill="#b8924a" />)}
+  </g>
+);
