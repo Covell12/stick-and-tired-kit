@@ -1,0 +1,266 @@
+{
+ "format": "edit",
+ "title": "4k edit altman vs amodei",
+ "stickman": true,
+ "music": {
+  "title": "Volatile Reaction",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64735185",
+  "section": "23.669 s to 45.3 s of the track (21.6 s, 30 ms fade in, 0.7 s fade out); the drop is at 29.86 s of the track, beat 16 of the cut",
+  "note": "measured 155.0 BPM (grid fit over the first 90 s and tools/edit_beats.py agree); the published 152 drifts a beat off within 20 s"
+ },
+ "bpm": 155.0,
+ "beats": [
+  0.024,
+  0.411,
+  0.798,
+  1.185,
+  1.572,
+  1.959,
+  2.346,
+  2.733,
+  3.12,
+  3.507,
+  3.894,
+  4.281,
+  4.668,
+  5.055,
+  5.442,
+  5.829,
+  6.216,
+  6.603,
+  6.99,
+  7.377,
+  7.764,
+  8.151,
+  8.538,
+  8.925,
+  9.312,
+  9.699,
+  10.086,
+  10.473,
+  10.86,
+  11.247,
+  11.634,
+  12.021,
+  12.408,
+  12.795,
+  13.182,
+  13.569,
+  13.956,
+  14.343,
+  14.73,
+  15.117,
+  15.504,
+  15.891,
+  16.278,
+  16.665,
+  17.052,
+  17.439,
+  17.826,
+  18.213,
+  18.6,
+  18.987,
+  19.374,
+  19.761,
+  20.148,
+  20.535,
+  20.922,
+  21.309
+ ],
+ "drop_beat": 16,
+ "cards": [
+  {
+   "beats": [
+    0,
+    4
+   ],
+   "media": null,
+   "text": [
+    "Anthropic was started",
+    "by people from OpenAI"
+   ],
+   "at": [
+    0.5,
+    1.5
+   ],
+   "tag": "2021",
+   "source": "https://techcrunch.com/2021/05/28/anthropic-is-the-new-ai-research-outfit-from-openais-dario-amodei-and-it-has-124m-to-burn ; https://www.aibusiness.com/verticals/eleven-openai-employees-break-off-to-establish-anthropic-raise-124m"
+  },
+  {
+   "beats": [
+    4,
+    8
+   ],
+   "media": null,
+   "text": [
+    "Sam Altman"
+   ],
+   "at": [
+    5
+   ],
+   "tag": "OpenAI CEO",
+   "source": "https://openai.com/index/accelerating-the-next-phase-ai/ (Altman runs OpenAI; costume: grey henley, jeans, white sneakers)"
+  },
+  {
+   "beats": [
+    8,
+    12
+   ],
+   "media": null,
+   "text": [
+    "Dario Amodei"
+   ],
+   "at": [
+    9
+   ],
+   "tag": "Anthropic CEO · ex OpenAI",
+   "source": "https://techcrunch.com/2021/05/28/anthropic-is-the-new-ai-research-outfit-from-openais-dario-amodei-and-it-has-124m-to-burn (former OpenAI VP of research) ; https://www.aibusiness.com/verticals/eleven-openai-employees-break-off-to-establish-anthropic-raise-124m"
+  },
+  {
+   "beats": [
+    12,
+    16
+   ],
+   "media": null,
+   "text": [
+    "2026"
+   ],
+   "at": [
+    13
+   ],
+   "source": "date of the events that follow (rows below)"
+  },
+  {
+   "beats": [
+    16,
+    18
+   ],
+   "media": null,
+   "text": [
+    "Super Bowl ads"
+   ],
+   "tag": "Anthropic · Feb 2026",
+   "source": "https://www.theregister.com/2026/02/05/anthropic_superbowl_openai_chatgpt_ads/ ; https://techcrunch.com/2026/02/04/sam-altman-got-exceptionally-testy-over-claude-super-bowl-ads"
+  },
+  {
+   "beats": [
+    18,
+    21
+   ],
+   "media": null,
+   "text": [
+    "“so clearly dishonest”"
+   ],
+   "tag": "Altman · Feb 4",
+   "source": "https://techcrunch.com/2026/02/04/sam-altman-got-exceptionally-testy-over-claude-super-bowl-ads ; https://www.tomsguide.com/ai/chatgpt/so-clearly-dishonest-sam-altman-responds-to-anthropics-super-bowl-ad-targeting-chatgpt-heres-what-he-said"
+  },
+  {
+   "beats": [
+    21,
+    24
+   ],
+   "media": null,
+   "text": [
+    "900M weekly users"
+   ],
+   "tag": "ChatGPT · Feb 27",
+   "source": "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users ; https://9to5mac.com/2026/02/27/chatgpt-approaching-1-billion-weekly-active-users/"
+  },
+  {
+   "beats": [
+    24,
+    26
+   ],
+   "media": null,
+   "text": [
+    "$852B"
+   ],
+   "tag": "OpenAI · Mar 31",
+   "source": "https://openai.com/index/accelerating-the-next-phase-ai/ ; https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round"
+  },
+  {
+   "beats": [
+    26,
+    28
+   ],
+   "media": null,
+   "text": [
+    "$965B"
+   ],
+   "tag": "Anthropic · May 28",
+   "source": "https://www.anthropic.com/news/series-h ; https://aljazeera.com/economy/2026/5/29/anthropic-soars-to-965bn-valuation-leapfrogging-openai"
+  },
+  {
+   "beats": [
+    28,
+    31
+   ],
+   "media": null,
+   "text": [
+    "“pace the frontier”"
+   ],
+   "tag": "Amodei · Sept 12",
+   "source": "https://www.kuow.org/npr-news/2026-09-12/anthropic-and-openai-ceos-call-for-ai-development-to-slow-down ; https://siliconangle.com/2026/09/13/sam-altman-and-elon-musk-back-dario-amodeis-call-to-slow-down-the-frontier"
+  },
+  {
+   "beats": [
+    31,
+    34
+   ],
+   "media": null,
+   "text": [
+    "“I agree with Dario”"
+   ],
+   "tag": "Altman · Sept 12",
+   "source": "https://siliconangle.com/2026/09/13/sam-altman-and-elon-musk-back-dario-amodeis-call-to-slow-down-the-frontier (his post on X) ; https://www.kuow.org/npr-news/2026-09-12/anthropic-and-openai-ceos-call-for-ai-development-to-slow-down"
+  },
+  {
+   "beats": [
+    34,
+    38
+   ],
+   "media": null,
+   "text": [
+    "$1.28T"
+   ],
+   "tag": "Anthropic IPO · Nov 19",
+   "source": "https://cryptoticker.io/en/anthropic-market-cap-first-day-close-ant-stock/ ; https://stockanalysis.com/news/anthropic-market-cap-never-2-trillion/ (day-one close, shares outstanding)"
+  },
+  {
+   "beats": [
+    38,
+    41
+   ],
+   "media": null,
+   "text": [],
+   "source": "no winner: the edit ends the fight on a draw (a cartoon, not an event)"
+  },
+  {
+   "beats": [
+    41,
+    48
+   ],
+   "media": null,
+   "text": [
+    "Draw"
+   ],
+   "at": [
+    42
+   ],
+   "source": "no winner: the edit ends the fight on a draw (a cartoon, not an event)"
+  },
+  {
+   "beats": [
+    48,
+    55
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "media": []
+}
