@@ -27,6 +27,8 @@ for i, c in enumerate(cards):
         for line in c['text'] + ([c['tag']] if c.get('tag') else []):
             for pat, why in AI_TELLS:
                 if re.search(pat, line, re.I): bad.append(f'shot {i + 1}: "{line}" {why}')
+            letters = re.sub(r'[^A-Za-z]', '', line)
+            if len(letters) > 5 and letters.isupper(): bad.append(f'shot {i + 1}: "{line}" is in capitals; edits are set in sentence case in the serif (GUIDE 2c)')
     # owner, Dec 1, 2026: after the drop only statistics and short quotes or phrases
     if d.get('drop_beat') is not None and c['beats'][0] >= d['drop_beat'] and not last and not d.get('before_text_rule'):   # edits made before the rule are marked and left as they are
         quote = bool(c['text']) and c['text'][0].lstrip()[:1] in '“"‘'

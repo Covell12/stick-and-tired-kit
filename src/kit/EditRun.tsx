@@ -24,6 +24,31 @@ export const beatsOf = (E: EditData) => {
   return (n: number) => { const i = Math.floor(n), f = n - i; const at = (k: number) => (k < b.length ? b[k] : b[b.length - 1] + (k - b.length + 1) * step); return at(i) + f * (at(i + 1) - at(i)); };
 };
 
+/**
+ * EDIT lettering since Dec 1, 2026 (owner: one colour, nothing that looks AI-made, "no AI font"): Instrument Serif in sentence case, quotes in italic,
+ * white with only a soft shadow (no thick outline), no scale slam: each line cuts in on its beat with a short blur, the way an editor keys text by hand.
+ */
+export const SERIF = 'Instrument Serif';
+const Serif: React.FC<{t: number; at: number; out: number; y: number; size: number; italic?: boolean; rot?: number; children: string}> = ({t, at, out, y, size, italic, rot = 0, children}) => {
+  if (t < at || t >= out) return null;
+  const u = Math.min(1, (t - at) / 0.07);
+  return (
+    <g transform={`translate(540 ${y}) rotate(${rot})`} opacity={u}>
+      <text textAnchor="middle" fontFamily={SERIF} fontStyle={italic ? 'italic' : 'normal'} fontSize={size} fill="#000" opacity={0.55} transform="translate(0 4)" style={{filter: 'blur(10px)', whiteSpace: 'pre'}}>{children}</text>
+      <text textAnchor="middle" fontFamily={SERIF} fontStyle={italic ? 'italic' : 'normal'} fontSize={size} letterSpacing={-size * 0.01} fill="#fff" style={{filter: u < 1 ? `blur(${(1 - u) * 6}px)` : undefined, whiteSpace: 'pre'}}>{children}</text>
+    </g>
+  );
+};
+const SerifLines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout}> = ({t, c, N, L}) => {
+  const cy = L.y ?? 960, out = N(c.beats[1]);
+  const rows = c.text.map((line) => { const quote = /^[“"‘]/.test(line); const size = Math.min(L.max ?? (c.text.length === 1 ? 190 : 130), Math.floor(1100 / (line.length * 0.46))); return {line, quote, size, h: size * 1.02}; });
+  const total = rows.reduce((h, r) => h + r.h, 0); let top = cy - total / 2;
+  return <>{rows.map((r, k) => { const y = top + r.h * 0.78; top += r.h; return <Serif key={k} t={t} at={N(c.at?.[k] ?? c.beats[0] + k * 0.5)} out={out} y={y} size={r.size} italic={r.quote} rot={L.rot ?? 0}>{r.line}</Serif>; })}</>;
+};
+const SerifTag: React.FC<{t: number; at: number; out: number; y: number; children: string}> = ({t, at, out, y, children}) => (t < at || t >= out ? null : (
+  <text x={70} y={y} fontFamily={SERIF} fontStyle="italic" fontSize={58} fill="#fff" opacity={0.9 * Math.min(1, (t - at) / 0.1)} style={{filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.6))'}}>{children}</text>
+));
+
 const Lines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout; oneColor: boolean}> = ({t, c, N, L, oneColor}) => {
   const n = c.text.length, cy = L.y ?? 960, out = N(c.beats[1]);
   const rows = c.text.map((line) => { const quote = /^[“"‘]/.test(line); const size = Math.min(L.max ?? (quote ? 120 : n === 1 ? 240 : 140), Math.floor(980 / (line.length * (quote ? 0.56 : 0.7)))); return {line, quote, size, h: size * (quote ? 1.25 : 1.08)}; });
@@ -58,9 +83,9 @@ export const EditRun: React.FC<{
           {letterbox && <Letterbox t={t} until={DROP} />}
           <Words>
             {extra?.(t)}
-            {E.cards.map((c, i) => (c.tag ? <Tag key={i} t={t} at={N(c.at?.[0] ?? c.beats[0])} out={N(c.beats[1])} y={layout[i]?.tagY ?? (letterbox && N(c.beats[0]) < DROP ? 340 : 250)} plain={!E.before_text_rule}>{c.tag}</Tag> : null))}
-            {E.cards.map((c, i) => (c.end ? null : <Lines key={i} t={t} c={c} N={N} L={layout[i] ?? {}} oneColor={!E.before_text_rule} />))}
-            {shots.map((s, i) => { const f = s.src?.split('/').pop(); const cr = f && credit(f); return cr ? <Credit key={i} t={t} a={s.a} b={s.b}>{cr}</Credit> : null; })}
+            {E.cards.map((c, i) => { if (!c.tag) return null; const y = layout[i]?.tagY ?? (letterbox && N(c.beats[0]) < DROP ? 340 : 250), at = N(c.at?.[0] ?? c.beats[0]); return E.before_text_rule ? <Tag key={i} t={t} at={at} out={N(c.beats[1])} y={y}>{c.tag}</Tag> : <SerifTag key={i} t={t} at={at} out={N(c.beats[1])} y={y}>{c.tag}</SerifTag>; })}
+            {E.cards.map((c, i) => (c.end ? null : E.before_text_rule ? <Lines key={i} t={t} c={c} N={N} L={layout[i] ?? {}} oneColor={false} /> : <SerifLines key={i} t={t} c={c} N={N} L={layout[i] ?? {}} />))}
+            {shots.map((s, i) => { const f = s.src?.split('/').pop(); const cr = f && credit(f); return cr ? <Credit key={i} t={t} a={s.a} b={s.b} font={E.before_text_rule ? undefined : SERIF}>{cr}</Credit> : null; })}
           </Words>
           <CutOverlays t={t} shots={shots} flashes={flashes} />
           {sfx.map(([name, at, vol], i) => <Sfx key={i} name={name} at={at} vol={vol} />)}

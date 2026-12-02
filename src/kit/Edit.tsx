@@ -89,13 +89,13 @@ export const Tag: React.FC<{t: number; at: number; out?: number; x?: number; y?:
   return <g transform={`translate(${x - (1 - u) * 80} ${y})`} opacity={u}><rect x={0} y={-size * 0.95} width={w} height={size * 1.3} fill={fill} /><text x={size * 0.35} y={0} fontFamily={FONT} fontWeight={800} fontSize={size} fill={color}>{children}</text></g>;
 };
 /** The picture credit, small, bottom left: who made it and the licence. Required on every shot that is not public domain or CC0; show it on those too. */
-export const Credit: React.FC<{t: number; a: number; b: number; children: string}> = ({t, a, b, children}) => (t < a || t >= b ? null : <text x={36} y={1890} fontFamily={FONT} fontWeight={500} fontSize={24} fill="#fff" opacity={0.75} stroke="#000" strokeOpacity={0.5} strokeWidth={5} paintOrder="stroke">{children}</text>);
+export const Credit: React.FC<{t: number; a: number; b: number; font?: string; children: string}> = ({t, a, b, font, children}) => (t < a || t >= b ? null : <text x={36} y={1890} fontFamily={font ?? FONT} fontWeight={font ? 400 : 500} fontSize={font ? 28 : 24} fill="#fff" opacity={0.75} stroke="#000" strokeOpacity={0.5} strokeWidth={5} paintOrder="stroke">{children}</text>);
 /** A source line for a quote or number, small, under the words. */
 export const Src: React.FC<{t: number; at: number; out?: number; y: number; children: string}> = ({t, at, out = 1e9, y, children}) => (t < at || t >= out ? null : <text x={540} y={y} textAnchor="middle" fontFamily={FONT} fontWeight={500} fontSize={30} fill="#fff" opacity={0.85 * seg(t, at, at + 0.2)} stroke="#000" strokeOpacity={0.5} strokeWidth={6} paintOrder="stroke">{children}</text>);
 
 /** A line chart that draws itself between t = a and t = b and goes at `out`. pts = [label, value][]; only the first `upTo` points are drawn (default all). Box: x, y, w, h.
  *  Give it real numbers only, and put where they come from in sources.md. */
-export const LineChart: React.FC<{t: number; a: number; b: number; out?: number; pts: [string, number][]; upTo?: number; x?: number; y?: number; w?: number; h?: number; color?: string; min?: number; max?: number; fmt?: (v: number) => string}> = ({t, a, b, out = 1e9, pts, upTo = pts.length, x = 110, y = 760, w = 860, h = 520, color = EC.green, min, max, fmt = (v) => `$${v.toFixed(0)}`}) => {
+export const LineChart: React.FC<{t: number; a: number; b: number; out?: number; pts: [string, number][]; upTo?: number; x?: number; y?: number; w?: number; h?: number; color?: string; min?: number; max?: number; fmt?: (v: number) => string; font?: string}> = ({t, a, b, out = 1e9, pts, upTo = pts.length, x = 110, y = 760, w = 860, h = 520, color = EC.green, min, max, fmt = (v) => `$${v.toFixed(0)}`, font}) => {
   if (t < a || t >= out) return null;
   const vs = pts.map((p) => p[1]), lo = min ?? Math.min(...vs) * 0.92, hi = max ?? Math.max(...vs) * 1.04, n = pts.length;
   const X = (i: number) => x + (w * i) / (n - 1), Y = (v: number) => y + h - (h * (v - lo)) / (hi - lo), prog = seg(t, a, b) * (upTo - 1);
@@ -107,8 +107,8 @@ export const LineChart: React.FC<{t: number; a: number; b: number; out?: number;
       <rect x={x - 50} y={y - 60} width={w + 100} height={h + 150} rx={18} fill="#000" opacity={0.62} />
       {[0, 0.5, 1].map((g) => <line key={g} x1={x} y1={y + h * g} x2={x + w} y2={y + h * g} stroke="#fff" strokeOpacity={0.18} strokeWidth={3} />)}
       <polyline points={shown.map((p) => p.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={14} strokeLinejoin="round" strokeLinecap="round" />
-      {pts.map((p, i) => (i <= prog && i < upTo ? <g key={i}><circle cx={X(i)} cy={Y(vs[i])} r={13} fill="#fff" /><text x={X(i)} y={y + h + 56} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} fontFamily={FONT} fontWeight={600} fontSize={30} fill="#fff">{p[0]}</text>
-        <text x={X(i)} y={Y(vs[i]) - 28} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} fontFamily={FONT} fontWeight={800} fontSize={38} fill="#fff" stroke="#000" strokeWidth={8} paintOrder="stroke">{fmt(vs[i])}</text></g> : null))}
+      {pts.map((p, i) => (i <= prog && i < upTo ? <g key={i}><circle cx={X(i)} cy={Y(vs[i])} r={13} fill="#fff" /><text x={X(i)} y={y + h + 56} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} fontFamily={font ?? FONT} fontWeight={font ? 400 : 600} fontSize={font ? 36 : 30} fill="#fff">{p[0]}</text>
+        <text x={X(i)} y={Y(vs[i]) - 28} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} fontFamily={font ?? FONT} fontWeight={font ? 400 : 800} fontSize={font ? 48 : 38} fill="#fff" stroke="#000" strokeWidth={font ? 0 : 8} paintOrder="stroke">{fmt(vs[i])}</text></g> : null))}
       {head && <circle cx={head[0]} cy={head[1]} r={20} fill={color} stroke="#fff" strokeWidth={6} />}
     </g>
   );
