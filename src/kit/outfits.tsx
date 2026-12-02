@@ -8,11 +8,14 @@ import React from 'react';
  *   color   main garment colour; inner = shirt / tee under a jacket; tie = tie colour (suit only; long = a long tie)
  *   pants   trouser colour (legs become trousers); shoes = shoe colour
  *   cap     a plain baseball cap in that colour (never with text or slogans); glasses = round frames
+ *   hat     period headwear in hatColor: 'kepi' (Civil War forage cap, peaked crown tipped forward, leather visor) or 'tophat' (tall stovepipe hat)
+ *   top 'tunic' = a buttoned military coat (one row of brass buttons, belt with a brass plate; color = coat, inner = collar trim)
  * Add a preset for every new person to OUTFITS (and to the gallery: python3 tools/gallery.py -> docs/outfits.jpg).
  */
 export type Outfit = {
-  top: 'leather' | 'suit' | 'sweater' | 'henley' | 'turtleneck' | 'hoodie' | 'tee' | 'blazer';
+  top: 'leather' | 'suit' | 'sweater' | 'henley' | 'turtleneck' | 'hoodie' | 'tee' | 'blazer' | 'tunic';
   color: string; inner?: string; tie?: string; long?: boolean; pants?: string; shoes?: string; cap?: string; glasses?: boolean; note?: string;
+  hat?: 'kepi' | 'tophat'; hatColor?: string;
 };
 
 export const OUTFITS: Record<string, Outfit> = {
@@ -22,6 +25,10 @@ export const OUTFITS: Record<string, Outfit> = {
   vance: {top: 'suit', color: '#2a3347', inner: '#ffffff', tie: '#8c1d2a', pants: '#2a3347', shoes: '#121214', note: 'JD Vance: dark suit, dark red tie'},
   amodei: {top: 'sweater', color: '#3d5a80', inner: '#e8eef5', pants: '#2b2f36', shoes: '#1a1a1a', glasses: true, note: 'Dario Amodei: blue sweater over a shirt, glasses'},
   zuckerberg: {top: 'tee', color: '#8a8f96', pants: '#2f4a73', shoes: '#e9e9e9', note: 'Mark Zuckerberg: grey tee, jeans'},
+  // 1863 (added for gettysburg-edit). Soldiers are not real named people; the presets are period uniforms. No flags or insignia.
+  union: {top: 'tunic', color: '#2b3a67', inner: '#3b4f86', pants: '#7d97c0', shoes: '#16161a', hat: 'kepi', hatColor: '#26335c', note: 'Union soldier, 1863: dark blue sack coat, sky-blue trousers, blue kepi'},
+  confederate: {top: 'tunic', color: '#8b8d8c', inner: '#a9aaa6', pants: '#7d7163', shoes: '#2a2118', hat: 'kepi', hatColor: '#7f8180', note: 'Confederate soldier, 1863: grey jacket, grey-brown trousers, grey kepi'},
+  lincoln: {top: 'suit', color: '#151517', inner: '#f4f1ea', tie: '#0c0c0d', pants: '#151517', shoes: '#0c0c0d', hat: 'tophat', hatColor: '#121214', note: 'Abraham Lincoln: black frock suit, white shirt, black tie, black top hat (clothes only: no beard or likeness)'},
   jobs: {top: 'turtleneck', color: '#141416', pants: '#3a5a86', shoes: '#c9c4b8', glasses: true, note: 'Steve Jobs: black turtleneck, jeans, round glasses'},
 };
 
@@ -54,6 +61,13 @@ export const Torso: React.FC<{o: Outfit; hip: Pt; neck: Pt}> = ({o, hip, neck}) 
       {(o.top === 'sweater' || o.top === 'henley' || o.top === 'tee') && <path d={`M-14 ${top + 1} Q0 ${top + 14} 14 ${top + 1}`} fill={o.inner ?? dark} stroke={INK} strokeWidth={3} />}
       {o.top === 'henley' && [12, 22, 32].map((y) => <circle key={y} cx={0} cy={top + y} r={2.6} fill="#e8e2d6" stroke={INK} strokeWidth={1.2} />)}
       {(o.top === 'sweater' || o.top === 'henley' || o.top === 'turtleneck' || o.top === 'hoodie') && <path d="M-30 2 Q0 9 30 2" stroke={dark} strokeWidth={6} fill="none" />}
+      {o.top === 'tunic' && <>
+        <path d={`M-13 ${top + 1} Q0 ${top + 9} 13 ${top + 1}`} fill={o.inner ?? dark} stroke={INK} strokeWidth={3} />
+        <path d={`M0 ${top + 8} L0 2`} stroke={dark} strokeWidth={3} />
+        {[18, 38, 58, 78].map((y) => <circle key={y} cx={4} cy={top + y} r={3.4} fill="#d9b450" stroke={INK} strokeWidth={1.4} />)}
+        <path d={`M-33 ${top + 96} Q0 ${top + 102} 33 ${top + 96}`} stroke="#2a2118" strokeWidth={9} fill="none" />
+        <rect x={-8} y={top + 92} width={16} height={11} rx={2} fill="#d9b450" stroke={INK} strokeWidth={1.6} />
+      </>}
       {o.top === 'turtleneck' && <rect x={-13} y={top - 14} width={26} height={18} rx={6} fill={o.color} stroke={INK} strokeWidth={3} />}
       {o.top === 'hoodie' && <><path d={`M-7 ${top + 4} L-8 ${top + 36}`} stroke="#eee" strokeWidth={2.5} /><path d={`M7 ${top + 4} L8 ${top + 36}`} stroke="#eee" strokeWidth={2.5} /></>}
     </g>
@@ -76,6 +90,18 @@ export const TrouserLeg: React.FC<{o: Outfit; d: string}> = ({o, d}) => <g strok
 export const HeadWear: React.FC<{o: Outfit}> = ({o}) => (
   <>
     {o.glasses && <g fill="none" stroke={INK} strokeWidth={5}><circle cx={-20} cy={-8} r={15} /><circle cx={24} cy={-8} r={15} /><path d="M-5 -10 Q2 -15 9 -10" /></g>}
+    {o.hat === 'kepi' && <g stroke={INK} strokeWidth={6} strokeLinejoin="round" transform="rotate(-4)">
+      <path d="M-58 -34 L-50 -96 Q-8 -112 40 -104 L58 -34 Q0 -24 -58 -34Z" fill={o.hatColor ?? '#2b3a67'} />
+      <path d="M-58 -36 Q0 -26 58 -36" fill="none" stroke={shade(o.hatColor ?? '#2b3a67', 0.6)} strokeWidth={7} />
+      <path d="M-46 -35 Q0 -14 46 -35 Q0 -27 -46 -35Z" fill="#1a1612" strokeWidth={5} />
+      <circle cx={-46} cy={-38} r={4} fill="#d9b450" strokeWidth={1.5} />
+    </g>}
+    {o.hat === 'tophat' && <g stroke={INK} strokeWidth={6} strokeLinejoin="round" transform="translate(4 0) rotate(-4)">
+      <path d="M-42 -50 L-38 -178 Q0 -184 38 -178 L42 -50Z" fill={o.hatColor ?? '#121214'} />
+      <path d="M-41.5 -66 L-41 -84 Q0 -80 41 -84 L41.5 -66 Q0 -62 -41.5 -66Z" fill={shade(o.hatColor ?? '#121214', 2.2)} strokeWidth={3} />
+      <path d="M-28 -164 Q-30 -120 -30 -94" stroke="#fff" strokeOpacity={0.18} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <ellipse cy={-50} rx={70} ry={12} fill={o.hatColor ?? '#121214'} />
+    </g>}
     {o.cap && <g stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d="M-60 -24 Q-58 -76 0 -78 Q58 -76 62 -24Z" fill={o.cap} /><path d="M40 -26 Q84 -28 96 -18 Q70 -12 38 -16Z" fill={shade(o.cap, 0.8)} /></g>}
   </>
 );
