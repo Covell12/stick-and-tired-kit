@@ -39,7 +39,7 @@ export const Serif: React.FC<{t: number; at: number; out: number; y: number; siz
     </g>
   );
 };
-const SerifLines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout}> = ({t, c, N, L}) => {
+export const SerifLines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout}> = ({t, c, N, L}) => {
   const cy = L.y ?? 960, out = N(c.beats[1]);
   const rows = c.text.map((line) => { const quote = /^[“"‘]/.test(line); const size = Math.min(L.max ?? (c.text.length === 1 ? 190 : 130), Math.floor(1100 / (line.length * 0.46))); return {line, quote, size, h: size * 1.02}; });
   const total = rows.reduce((h, r) => h + r.h, 0); let top = cy - total / 2;
