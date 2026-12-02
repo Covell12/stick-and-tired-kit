@@ -4,10 +4,17 @@ into out/sheets/<episode>_N.jpg (12 frames per sheet, each labelled with its tim
 import sys, json, os, subprocess
 from PIL import Image, ImageDraw
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); ep = sys.argv[1]
-tm = json.load(open(f'{root}/src/episodes/{ep}/timing.json')); fps = tm['fps']
 frames = set(int(x) for x in sys.argv[2].split(',')) if len(sys.argv) > 2 else set()
-for s in tm['sentences']:
-    frames.add(round((s['start'] + min(0.45, (s['end'] - s['start']) * 0.5)) * fps)); frames.add(round((s['end'] - 0.05) * fps))
+if os.path.exists(f'{root}/src/episodes/{ep}/edit.json'):   # EDIT format: one frame early in each shot and one near its end
+    ed = json.load(open(f'{root}/src/episodes/{ep}/edit.json')); fps = 30; bts = ed['beats']
+    bt = lambda n: bts[n] if n < len(bts) else bts[-1] + (n - len(bts) + 1) * (bts[-1] - bts[-2])
+    for c in ed['cards']:
+        a, b = bt(c['beats'][0]), bt(c['beats'][1]); frames.add(round((a + min(0.35, (b - a) * 0.4)) * fps)); frames.add(round((b - 0.07) * fps))
+    tm = {'duration': bt(ed['cards'][-1]['beats'][1])}
+else:
+    tm = json.load(open(f'{root}/src/episodes/{ep}/timing.json')); fps = tm['fps']
+    for s in tm['sentences']:
+        frames.add(round((s['start'] + min(0.45, (s['end'] - s['start']) * 0.5)) * fps)); frames.add(round((s['end'] - 0.05) * fps))
 last = round(tm['duration'] * fps) - 1
 frames |= {4, last - 45, last - 15}
 frames = sorted(f for f in frames if 0 <= f <= last)

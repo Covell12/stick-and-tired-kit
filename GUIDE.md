@@ -123,6 +123,30 @@ Not every episode is a news item. Put `"format"` on the first item of `script.js
 - List: keep ONE chart on screen for the whole episode and add a row per item (`Row` in `no-sleep`), so the ranking is visible at a glance; say in `sources.md` that it ranks these three, not everything. Science facts that do not change can be the topic; each still needs its study or source.
 - Every format keeps the run-in, the captions and the "lie down" ending.
 
+### 2c. The EDIT format (owner, Dec 1, 2026)
+
+A second kind of Short: about **20 seconds**, **music only** (no narration, no ElevenLabs), **real photos and video clips** cut on the beat, a few words on each shot, and the host only on the end card, lying down. Reference: `nvidia-edit`. Components: `src/kit/Edit.tsx`.
+
+| Step | What | Tool |
+|---|---|---|
+| 1 | Pick a story already covered or in the news. Write 9 to 12 shots: one fact per shot, at most 9 words, plus a date tag. Put the turn of the story on the music's drop. | `src/episodes/<ep>/edit.json` (`cards`: `beats`, `media`, `text`, `tag`, `source`) |
+| 2 | Find pictures and clips (rules below) and one music track. Save each file to `public/<ep>/media/`, and its title, author, licence and page in `edit.json` `media`. | Wikimedia Commons in Chrome; its API gives licence and author for each file |
+| 3 | Cut 20 to 22 s of the track around the drop into `public/<ep>/music.mp3`, then find the beats. | `python3 tools/edit_beats.py --scan <track>`, then `python3 tools/edit_beats.py <ep>` |
+| 4 | Check the shot list: length, words per shot, a source on every shot, every file listed and licensed, a shot starting on the drop. | `python3 tools/edit_check.py <ep>` |
+| 5 | Write `Episode.tsx` (copy `nvidia-edit`), contact sheets, render, upload copy. | `tools/sheet.py` (knows edit.json), `tools/render.sh`, `tools/upload_copy.sh` |
+| 6 | `sources.md` and `public/<ep>/CREDITS.md`; credits in the description. | |
+
+**Media rules (fixed):**
+- Licences: public domain, CC0 or CC BY only (the repo is public, so files must be ones we may republish). No CC BY-SA or NC, no news-agency photos, TV clips, screenshots of articles, or "free" stock sites whose licence forbids redistribution (Pixabay, Mixkit, Pexels).
+- **No photos or footage of real people** (Claude will not put a public figure's photo into a file it makes). Use places, objects, buildings, documents, charts. Crop out people in the background, or skip the file. A photo of a named person may only go in if the owner adds it himself.
+- Credit every CC BY item on screen while it shows (`<Credit>`), and every item in the description and `CREDITS.md`.
+- A generic picture (a stock boardroom) must not look like the real place: say so in `sources.md`.
+- Charts: real numbers only, each in `sources.md` with its source; derived numbers marked as such.
+
+**Music:** Kevin MacLeod's tracks on Wikimedia Commons are CC BY 3.0 (credit "Kevin MacLeod (incompetech.com)"). Pick 120 to 130 BPM with a clear drop. YouTube may still claim a well-known track; that only routes ads, it does not block the video.
+
+**Style:** cut every 2 to 4 beats (about 1 to 2 s), never longer than 3 s; slow push or slide on every still; one flash on the drop; white capitals with a dark edge, the last line in yellow (red for a fall, green for a rise); a yellow date tag top left; nothing in the bottom 300 px except the credit (the Shorts buttons cover it).
+
 **Test before voicing**: read it aloud. Cut any sentence you would not say to a friend. If a line could open any video on any topic, cut it.
 
 ---
@@ -429,6 +453,7 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 - **Four episodes in one sitting (Nov 30).** What worked: write all the scripts, record all the voices, then build; render one while writing the next. What went wrong: (1) a patch script that failed half way still let the render start, so chain the render with `&&` after the type check; (2) text placed near the board edge is cut when the camera punches in, so keep facts between x 200 and 880 on any shot with zoom above 1.1; (3) two pills side by side need their widths added up first (a 28 px pill is about 14 px per letter); (4) the source links for two scripts were only in the conversation and were lost. Fill in `sources.md` in the same step as the script, never later.
 - **A new episode listed in `index.ts` with a key out of time order breaks every render that starts after it**, including one queued for another episode. Run `python3 tools/sheet.py <ep>` (it fails fast) before a queued render reaches its next episode, or list the episode only after its sheets work.
+- **The first EDIT (nvidia-edit, Dec 1).** Music-only audio came out of `loudnorm` at +0.9 dB true peak; `render.sh` now adds a limiter (`alimiter=limit=0.84`). Lines of different sizes in one shot overlapped until they were stacked by their own heights (`Lines` in the episode). A clip used in a shot list must be cut to the seconds wanted with ffmpeg first; the Commons originals are hundreds of MB.
 - **The four Nov 30 episodes all failed `motion_check.py`** (ai-planet 6.2%, locked-box 6.4%, emu-war 6.7%, no-sleep 5.7% and still 13% of the time; target 9%). Soft painted sets and a single classroom change fewer pixels than ink sets, and each episode had less walking than google-rent. On the chalkboard a light beam, dust motes and `drift={0.1}` took 'still' from 35% to 13%. Next time: give painted and one-set episodes a second location, and something large that moves in every scene (emus, a truck, the bird) rather than only stickers.
 - **`Math.min` where `Math.max` was meant sent an emu off the wrong side.** Anything that enters and stops needs a contact-sheet frame after it has stopped.
 

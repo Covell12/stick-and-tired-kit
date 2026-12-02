@@ -1,0 +1,307 @@
+{
+ "format": "edit",
+ "title": "Nvidia's CEO was out for 11 days",
+ "music": {
+  "file": "music.mp3",
+  "title": "EDM Detection Mode",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64734450",
+  "section": "7.546 s to 29.0 s of the track; the drop is at 15.05 s"
+ },
+ "media": [
+  {
+   "file": "hq.jpg",
+   "title": "Nvidia HQ.jpg",
+   "author": "Kevin McCarthy",
+   "licence": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/?curid=150379957",
+   "people": false,
+   "note": "Nvidia headquarters, Santa Clara"
+  },
+  {
+   "file": "die.jpg",
+   "title": "Nvidia GM200 GeForce GTX 980 Ti die shot.jpg",
+   "author": "Flickr - Fritzchens Fritz",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/?curid=199707890",
+   "people": false,
+   "note": "an Nvidia graphics chip under a microscope"
+  },
+  {
+   "file": "h100.jpg",
+   "title": "NVIDIA H100 (极客湾Geekerwan) 011.png",
+   "author": "极客湾Geekerwan",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/?curid=147108810",
+   "people": false,
+   "note": "Nvidia H100 cards; cropped to remove the uploader's watermark"
+  },
+  {
+   "file": "boardroom.jpg",
+   "title": "Elegant boardroom (Unsplash).jpg",
+   "author": "Benjamin Child bchild311",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/?curid=61804846",
+   "people": false,
+   "note": "a generic empty boardroom, not Nvidia's"
+  },
+  {
+   "file": "rayburn.jpg",
+   "title": "Flickr - USCapitol - Rayburn House Office Building (1).jpg",
+   "author": "USCapitol",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=21977666",
+   "people": false,
+   "note": "Rayburn House Office Building, where the Dec 1 interview was held"
+  },
+  {
+   "file": "dome.jpg",
+   "title": "US Capitol dome Jan 2006.jpg",
+   "author": "Diliff",
+   "licence": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/?curid=517895",
+   "people": false,
+   "note": "US Capitol dome"
+  },
+  {
+   "file": "capitol_dawn.mp4",
+   "title": "United States Capitol Dome Restoration.webm",
+   "author": "U.S. Capitol",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=52720062",
+   "people": false,
+   "note": "6.3 to 8.9 s of the film"
+  },
+  {
+   "file": "capitol_flag.mp4",
+   "title": "United States Capitol Dome Restoration.webm",
+   "author": "U.S. Capitol",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=52720062",
+   "people": false,
+   "note": "19.3 to 22.6 s of the film"
+  }
+ ],
+ "cards": [
+  {
+   "beats": [
+    0,
+    4
+   ],
+   "media": "hq.jpg",
+   "text": [
+    "NVIDIA'S CEO",
+    "JENSEN HUANG",
+    "RESIGNS"
+   ],
+   "source": "https://techcrunch.com/2026/11/13/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
+   "tag": "NOV 12"
+  },
+  {
+   "beats": [
+    4,
+    8
+   ],
+   "media": "die.jpg",
+   "text": [
+    "THE STOCK FALLS",
+    "23% IN A WEEK"
+   ],
+   "source": "https://admiralmarkets.com/analytics/traders-blog/why-is-nvidia-stock-up-jensen-huang-reinstated-ceo"
+  },
+  {
+   "beats": [
+    8,
+    12
+   ],
+   "media": "boardroom.jpg",
+   "text": [
+    "“does not intend to",
+    "reinstate Jensen as CEO”"
+   ],
+   "source": "https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864",
+   "tag": "NOV 17 · THE BOARD"
+  },
+  {
+   "beats": [
+    12,
+    16
+   ],
+   "media": null,
+   "text": [
+    "SIX DAYS",
+    "LATER"
+   ],
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "beats": [
+    16,
+    20
+   ],
+   "media": "hq.jpg",
+   "text": [
+    "THE SAME BOARD",
+    "VOTES HIM BACK"
+   ],
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+   "tag": "NOV 23"
+  },
+  {
+   "beats": [
+    20,
+    22
+   ],
+   "media": "boardroom.jpg",
+   "text": [
+    "UNANIMOUSLY"
+   ],
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "beats": [
+    22,
+    28
+   ],
+   "media": "h100.jpg",
+   "text": [
+    "+31% IN ONE DAY",
+    "+$950 BILLION"
+   ],
+   "source": "https://www.fool.com/investing/2026/11/23/nvidia-stock-adds-usd950-billion-in-a-day-as-jensen-huang-returns-here-s-what-analysts-now-project/",
+   "y": 420,
+   "chart": [
+    [
+     "NOV 11",
+     173.73
+    ],
+    [
+     "NOV 20",
+     125.53
+    ],
+    [
+     "NOV 23",
+     165.05
+    ]
+   ],
+   "chart_source": "Nov 23 close $165.05 and Nov 20 close $125.53: Motley Fool (link above); Nov 11 close is $166.19 / (1 - 0.0434) from the Nov 12 close and fall (Admiral Markets), which matches LeapRate's 'Nov 24 close $155.38 is 10.56% below Nov 11'"
+  },
+  {
+   "beats": [
+    28,
+    31
+   ],
+   "media": "die.jpg",
+   "text": [
+    "BIGGEST ONE-DAY GAIN",
+    "BY ANY COMPANY.",
+    "EVER."
+   ],
+   "source": "https://www.sentisight.ai/nvidia-950-billion-day-huang-return-numbers/"
+  },
+  {
+   "beats": [
+    31,
+    35
+   ],
+   "media": "rayburn.jpg",
+   "text": [
+    "QUESTIONED",
+    "UNDER OATH,",
+    "BEHIND CLOSED DOORS"
+   ],
+   "source": "https://political.org/2026/12/01/nvidia-ceo-jensen-huang-tells-congress-he-didnt-compromise-national-security/",
+   "tag": "DEC 1"
+  },
+  {
+   "beats": [
+    35,
+    39
+   ],
+   "media": [
+    "capitol_flag.mp4",
+    "capitol_dawn.mp4",
+    "dome.jpg"
+   ],
+   "text": [
+    "PUBLIC SENATE",
+    "HEARING"
+   ],
+   "source": "https://www.nacionale.com/en/articles/can-you-watch-jensen-huang-testify-house-closed-door-senate-hearing-public",
+   "tag": "DEC 3"
+  },
+  {
+   "beats": [
+    39,
+    42
+   ],
+   "media": null,
+   "text": [
+    "OUT FOR",
+    "11 DAYS"
+   ],
+   "source": "count of days from Nov 12 to Nov 23 (TechCrunch, Nvidia release)"
+  },
+  {
+   "beats": [
+    42,
+    45
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "beats": [
+  0.0,
+  0.469,
+  0.938,
+  1.406,
+  1.875,
+  2.344,
+  2.813,
+  3.281,
+  3.75,
+  4.219,
+  4.687,
+  5.156,
+  5.625,
+  6.093,
+  6.562,
+  7.031,
+  7.5,
+  7.968,
+  8.437,
+  8.906,
+  9.374,
+  9.843,
+  10.312,
+  10.781,
+  11.249,
+  11.718,
+  12.187,
+  12.655,
+  13.124,
+  13.593,
+  14.061,
+  14.53,
+  14.999,
+  15.468,
+  15.936,
+  16.405,
+  16.874,
+  17.342,
+  17.811,
+  18.28,
+  18.749,
+  19.217,
+  19.686,
+  20.155,
+  20.623,
+  21.092
+ ],
+ "bpm": 128.0,
+ "drop_beat": 16
+}

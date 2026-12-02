@@ -11,6 +11,7 @@ import {duration as emu_warDuration, EmuWarEpisode} from './emu-war/Episode';
 import {duration as no_sleepDuration, NoSleepEpisode} from './no-sleep/Episode';
 import {duration as faa_routerDuration, FaaRouterEpisode} from './faa-router/Episode';
 import {duration as same_wavelengthDuration, SameWavelengthEpisode} from './same-wavelength/Episode';
+import {duration as nvidia_editDuration, NvidiaEditEpisode} from './nvidia-edit/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -26,5 +27,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'no-sleep', component: NoSleepEpisode, duration: no_sleepDuration},
   {id: 'faa-router', component: FaaRouterEpisode, duration: faa_routerDuration},
   {id: 'same-wavelength', component: SameWavelengthEpisode, duration: same_wavelengthDuration},
+  {id: 'nvidia-edit', component: NvidiaEditEpisode, duration: nvidia_editDuration},
   // NEW_EPISODES_ABOVE
 ];

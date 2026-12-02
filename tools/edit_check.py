@@ -1,0 +1,37 @@
+"""python3 tools/edit_check.py <episode>     Checks an EDIT (GUIDE section 2c) before it is rendered. Reads src/episodes/<episode>/edit.json.
+Fails on: length outside 18-22 s; a shot longer than 3 s (the end card may be longer); more than 9 words on a shot (the date tag does not count); a shot with no source;
+a media file that is missing, not listed, marked as showing people, or under a licence other than public domain, CC0 or CC BY; music with no licence."""
+import sys, os, json, re
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); ep = sys.argv[1]
+d = json.load(open(f'{root}/src/episodes/{ep}/edit.json')); beats = d['beats']; bad = []
+bt = lambda n: beats[n] if n < len(beats) else beats[-1] + (n - len(beats) + 1) * (beats[-1] - beats[-2])
+OK = re.compile(r'^(public domain|cc0|cc by [0-9.]+)$', re.I)
+cards = d['cards']; total = bt(cards[-1]['beats'][1]); media = {m['file']: m for m in d['media']}
+print(f'{ep}: {len(cards)} shots, {total:.1f} s, {d.get("bpm")} BPM, drop on beat {d.get("drop_beat")}')
+if not 18 <= total <= 22: bad.append(f'length {total:.1f} s; an edit is 18 to 22 s')
+for i, c in enumerate(cards):
+    a, b = bt(c['beats'][0]), bt(c['beats'][1]); words = sum(len(x.split()) for x in c['text']); last = i == len(cards) - 1
+    flag = ''
+    if b - a > 3.05 and not last: bad.append(f'shot {i + 1} lasts {b - a:.1f} s; 3 s at most'); flag = ' LONG'
+    if words > 9: bad.append(f'shot {i + 1} has {words} words; 9 at most'); flag += ' WORDY'
+    if not c.get('source') and not last: bad.append(f'shot {i + 1} has no source')
+    for f in ([c['media']] if isinstance(c.get('media'), str) else c.get('media') or []):
+        if f not in media: bad.append(f'shot {i + 1}: {f} is not in the media list')
+    print(f'  {i + 1:2d}  {a:5.2f}-{b:5.2f}  {str(c.get("media") or "card"):22s} {" / ".join(c["text"])}{flag}')
+if i and cards[0]['beats'][0] != 0: bad.append('the first shot must start on beat 0')
+if d.get('drop_beat') is not None and d['drop_beat'] not in [c['beats'][0] for c in cards]: bad.append(f'no shot starts on the drop (beat {d["drop_beat"]}); put the turn of the story there')
+for f, m in media.items():
+    if not os.path.exists(f'{root}/public/{ep}/media/{f}'): bad.append(f'{f} is listed but missing from public/{ep}/media')
+    if not OK.match(m.get('licence', '').strip()): bad.append(f'{f}: licence "{m.get("licence")}" is not public domain, CC0 or CC BY')
+    if m.get('people'): bad.append(f'{f} shows real people; not allowed')
+    if not m.get('page') or not m.get('author'): bad.append(f'{f}: author or source page missing')
+for f in os.listdir(f'{root}/public/{ep}/media'):
+    if f not in media: bad.append(f'{f} is in the media folder but not listed in edit.json')
+mu = d.get('music', {})
+if not OK.match(mu.get('licence', '')) or not mu.get('page'): bad.append('music: licence or source page missing')
+used = {f for c in cards for f in ([c['media']] if isinstance(c.get('media'), str) else c.get('media') or [])}
+for f in media:
+    if f not in used: bad.append(f'{f} is listed but no shot uses it')
+print('credits for the description:'); print('  Music: "%s" by %s, %s' % (mu.get('title'), mu.get('artist'), mu.get('licence')))
+for f, m in media.items(): print('  %s: %s, %s' % (m['title'], m['author'], m['licence']))
+print('\n'.join('FAIL ' + b for b in bad) if bad else 'OK'); sys.exit(1 if bad else 0)
