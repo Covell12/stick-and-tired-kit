@@ -1,0 +1,407 @@
+{
+ "format": "edit",
+ "title": "Nvidia's board said never. Six days later:",
+ "music": {
+  "added_in": "youtube_app",
+  "title": "Rather Be (feat. Jess Glynne)",
+  "artist": "Clean Bandit",
+  "note": "not in the file: the owner adds it from the YouTube Shorts library in the phone app. The edit is cut to its 121 BPM; the drop (beat 16, 7.93 s) should land on a big hit of the song."
+ },
+ "bpm": 121.0,
+ "beats": [
+  0.0,
+  0.4959,
+  0.9917,
+  1.4876,
+  1.9835,
+  2.4793,
+  2.9752,
+  3.4711,
+  3.9669,
+  4.4628,
+  4.9587,
+  5.4545,
+  5.9504,
+  6.4463,
+  6.9421,
+  7.438,
+  7.9339,
+  8.4298,
+  8.9256,
+  9.4215,
+  9.9174,
+  10.4132,
+  10.9091,
+  11.405,
+  11.9008,
+  12.3967,
+  12.8926,
+  13.3884,
+  13.8843,
+  14.3802,
+  14.876,
+  15.3719,
+  15.8678,
+  16.3636,
+  16.8595,
+  17.3554,
+  17.8512,
+  18.3471,
+  18.843,
+  19.3388,
+  19.8347,
+  20.3306,
+  20.8264,
+  21.3223,
+  21.8182
+ ],
+ "drop_beat": 16,
+ "cards": [
+  {
+   "beats": [
+    0,
+    4
+   ],
+   "media": "huang_portrait.jpg",
+   "text": [
+    "NVIDIA'S CEO",
+    "RESIGNS"
+   ],
+   "at": [
+    1,
+    2.5
+   ],
+   "tag": "NOV 12",
+   "source": "https://techcrunch.com/2026/11/13/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
+  },
+  {
+   "beats": [
+    4,
+    8
+   ],
+   "media": "die.jpg",
+   "text": [
+    "THE STOCK FALLS",
+    "23% IN A WEEK"
+   ],
+   "at": [
+    4.5,
+    6
+   ],
+   "source": "https://admiralmarkets.com/analytics/traders-blog/why-is-nvidia-stock-up-jensen-huang-reinstated-ceo"
+  },
+  {
+   "beats": [
+    8,
+    12
+   ],
+   "media": "boardroom.jpg",
+   "text": [
+    "“does not intend to",
+    "reinstate Jensen as CEO”"
+   ],
+   "at": [
+    8.5,
+    9.5
+   ],
+   "tag": "NOV 17 · THE BOARD",
+   "source": "https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864"
+  },
+  {
+   "beats": [
+    12,
+    16
+   ],
+   "media": "hq.jpg",
+   "text": [
+    "SIX DAYS",
+    "LATER"
+   ],
+   "at": [
+    12,
+    14
+   ],
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "beats": [
+    16,
+    18
+   ],
+   "media": "huang_stage.jpg",
+   "text": [
+    "THE SAME BOARD",
+    "VOTES HIM BACK"
+   ],
+   "at": [
+    16,
+    17
+   ],
+   "tag": "NOV 23",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "beats": [
+    18,
+    20
+   ],
+   "media": "boardroom.jpg",
+   "text": [
+    "UNANIMOUSLY."
+   ],
+   "at": [
+    19
+   ],
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "beats": [
+    20,
+    23
+   ],
+   "media": "trump.jpg",
+   "text": [
+    "TRUMP SPOKE",
+    "TO THE BOARD"
+   ],
+   "at": [
+    20,
+    20.5
+   ],
+   "source": "https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864"
+  },
+  {
+   "beats": [
+    23,
+    24
+   ],
+   "media": "trump.jpg",
+   "text": [
+    "“directly",
+    "and indirectly”"
+   ],
+   "at": [
+    23,
+    23.5
+   ],
+   "source": "https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864"
+  },
+  {
+   "beats": [
+    24,
+    28
+   ],
+   "media": "h100.jpg",
+   "text": [
+    "+31% IN ONE DAY",
+    "+$950 BILLION"
+   ],
+   "at": [
+    24,
+    26
+   ],
+   "source": "https://www.fool.com/investing/2026/11/23/nvidia-stock-adds-usd950-billion-in-a-day-as-jensen-huang-returns-here-s-what-analysts-now-project/",
+   "chart": [
+    [
+     "NOV 11",
+     173.73
+    ],
+    [
+     "NOV 20",
+     125.53
+    ],
+    [
+     "NOV 23",
+     165.05
+    ]
+   ],
+   "chart_source": "Nov 23 close $165.05 and Nov 20 close $125.53: Motley Fool (link above); Nov 11 close is $166.19 / (1 - 0.0434) from the Nov 12 close and fall (Admiral Markets), which matches LeapRate's 'Nov 24 close $155.38 is 10.56% below Nov 11'"
+  },
+  {
+   "beats": [
+    28,
+    31
+   ],
+   "media": "die.jpg",
+   "text": [
+    "BIGGEST ONE-DAY GAIN",
+    "BY ANY COMPANY.",
+    "EVER."
+   ],
+   "at": [
+    28,
+    29,
+    30
+   ],
+   "source": "https://www.sentisight.ai/nvidia-950-billion-day-huang-return-numbers/"
+  },
+  {
+   "beats": [
+    31,
+    32
+   ],
+   "media": "huang_portrait.jpg",
+   "text": [
+    "ONE PROBLEM."
+   ],
+   "at": [
+    31
+   ],
+   "source": "framing line, no claim; the next two shots carry the facts"
+  },
+  {
+   "beats": [
+    32,
+    35
+   ],
+   "media": "rayburn.jpg",
+   "text": [
+    "QUESTIONED",
+    "UNDER OATH,",
+    "BEHIND CLOSED DOORS"
+   ],
+   "at": [
+    32,
+    32.5,
+    33
+   ],
+   "tag": "DEC 1",
+   "source": "https://political.org/2026/12/01/nvidia-ceo-jensen-huang-tells-congress-he-didnt-compromise-national-security/"
+  },
+  {
+   "beats": [
+    35,
+    38
+   ],
+   "media": [
+    "capitol_flag.mp4",
+    "dome.jpg"
+   ],
+   "text": [
+    "PUBLIC SENATE",
+    "HEARING"
+   ],
+   "at": [
+    35,
+    36
+   ],
+   "tag": "DEC 3",
+   "source": "https://www.nacionale.com/en/articles/can-you-watch-jensen-huang-testify-house-closed-door-senate-hearing-public"
+  },
+  {
+   "beats": [
+    38,
+    40
+   ],
+   "media": null,
+   "text": [
+    "OUT FOR",
+    "11 DAYS"
+   ],
+   "at": [
+    38,
+    38.5
+   ],
+   "source": "count of days from Nov 12 to Nov 23 (TechCrunch, Nvidia release)"
+  },
+  {
+   "beats": [
+    40,
+    44
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "media": [
+  {
+   "file": "hq.jpg",
+   "title": "Nvidia HQ.jpg",
+   "author": "Kevin McCarthy",
+   "licence": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/?curid=150379957",
+   "people": false,
+   "note": "Nvidia headquarters, Santa Clara"
+  },
+  {
+   "file": "die.jpg",
+   "title": "Nvidia GM200 GeForce GTX 980 Ti die shot.jpg",
+   "author": "Flickr - Fritzchens Fritz",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/?curid=199707890",
+   "people": false,
+   "note": "an Nvidia graphics chip under a microscope"
+  },
+  {
+   "file": "h100.jpg",
+   "title": "NVIDIA H100 (极客湾Geekerwan) 011.png",
+   "author": "极客湾Geekerwan",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/?curid=147108810",
+   "people": false,
+   "note": "Nvidia H100 cards; cropped to remove the uploader's watermark"
+  },
+  {
+   "file": "boardroom.jpg",
+   "title": "Elegant boardroom (Unsplash).jpg",
+   "author": "Benjamin Child bchild311",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/?curid=61804846",
+   "people": false,
+   "note": "a generic empty boardroom, not Nvidia's"
+  },
+  {
+   "file": "rayburn.jpg",
+   "title": "Flickr - USCapitol - Rayburn House Office Building (1).jpg",
+   "author": "USCapitol",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=21977666",
+   "people": false,
+   "note": "Rayburn House Office Building, where the Dec 1 interview was held"
+  },
+  {
+   "file": "dome.jpg",
+   "title": "US Capitol dome Jan 2006.jpg",
+   "author": "Diliff",
+   "licence": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/?curid=517895",
+   "people": false,
+   "note": "US Capitol dome"
+  },
+  {
+   "file": "capitol_flag.mp4",
+   "title": "United States Capitol Dome Restoration.webm",
+   "author": "U.S. Capitol",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=52720062",
+   "people": false,
+   "note": "19.3 to 22.6 s of the film"
+  },
+  {
+   "file": "huang_portrait.jpg",
+   "dir": "owner",
+   "title": "Jensen Huang, portrait",
+   "owner_supplied": true,
+   "people": true,
+   "note": "supplied by the channel owner on Dec 1, 2026; kept out of the public repo (public/*/owner/ is ignored)"
+  },
+  {
+   "file": "huang_stage.jpg",
+   "dir": "owner",
+   "title": "Jensen Huang on stage",
+   "owner_supplied": true,
+   "people": true,
+   "note": "supplied by the channel owner on Dec 1, 2026; kept out of the public repo (public/*/owner/ is ignored)"
+  },
+  {
+   "file": "trump.jpg",
+   "dir": "owner",
+   "title": "Donald Trump, portrait",
+   "owner_supplied": true,
+   "people": true,
+   "note": "supplied by the channel owner on Dec 1, 2026; kept out of the public repo (public/*/owner/ is ignored)"
+  }
+ ]
+}

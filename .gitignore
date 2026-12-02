@@ -4,3 +4,4 @@ models
 __pycache__/
 *.part
 .DS_Store
+public/*/owner/

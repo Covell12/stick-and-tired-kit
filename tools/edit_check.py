@@ -1,6 +1,8 @@
 """python3 tools/edit_check.py <episode>     Checks an EDIT (GUIDE section 2c) before it is rendered. Reads src/episodes/<episode>/edit.json.
 Fails on: length outside 18-22 s; a shot longer than 3 s (the end card may be longer); more than 9 words on a shot (the date tag does not count); a shot with no source;
-a media file that is missing, not listed, marked as showing people, or under a licence other than public domain, CC0 or CC BY; music with no licence."""
+a media file that is missing, not listed, marked as showing people, or under a licence other than public domain, CC0 or CC BY; music with no licence.
+Two owner exceptions (Dec 1, 2026): media marked owner_supplied (photos the owner sends; they live in public/<ep>/owner/, which git ignores, and may show people),
+and music marked added_in: youtube_app (a song the owner adds from the Shorts library in the phone app; the file then has no music)."""
 import sys, os, json, re
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); ep = sys.argv[1]
 d = json.load(open(f'{root}/src/episodes/{ep}/edit.json')); beats = d['beats']; bad = []
@@ -21,6 +23,9 @@ for i, c in enumerate(cards):
 if i and cards[0]['beats'][0] != 0: bad.append('the first shot must start on beat 0')
 if d.get('drop_beat') is not None and d['drop_beat'] not in [c['beats'][0] for c in cards]: bad.append(f'no shot starts on the drop (beat {d["drop_beat"]}); put the turn of the story there')
 for f, m in media.items():
+    if m.get('owner_supplied'):
+        if not os.path.exists(f'{root}/public/{ep}/owner/{f}'): bad.append(f'{f} (owner) is missing from public/{ep}/owner')
+        continue
     if not os.path.exists(f'{root}/public/{ep}/media/{f}'): bad.append(f'{f} is listed but missing from public/{ep}/media')
     if not OK.match(m.get('licence', '').strip()): bad.append(f'{f}: licence "{m.get("licence")}" is not public domain, CC0 or CC BY')
     if m.get('people'): bad.append(f'{f} shows real people; not allowed')
@@ -28,10 +33,11 @@ for f, m in media.items():
 for f in os.listdir(f'{root}/public/{ep}/media'):
     if f not in media: bad.append(f'{f} is in the media folder but not listed in edit.json')
 mu = d.get('music', {})
-if not OK.match(mu.get('licence', '')) or not mu.get('page'): bad.append('music: licence or source page missing')
+if mu.get('added_in') == 'youtube_app': print(f'  music: "{mu.get("title")}" is added in the YouTube app; render has sound effects only')
+elif not OK.match(mu.get('licence', '')) or not mu.get('page'): bad.append('music: licence or source page missing')
 used = {f for c in cards for f in ([c['media']] if isinstance(c.get('media'), str) else c.get('media') or [])}
 for f in media:
     if f not in used: bad.append(f'{f} is listed but no shot uses it')
-print('credits for the description:'); print('  Music: "%s" by %s, %s' % (mu.get('title'), mu.get('artist'), mu.get('licence')))
-for f, m in media.items(): print('  %s: %s, %s' % (m['title'], m['author'], m['licence']))
+print('credits for the description:'); print('  Music: "%s" by %s, %s' % (mu.get('title'), mu.get('artist'), mu.get('licence', 'added in the YouTube app')))
+for f, m in media.items(): print('  %s: %s' % (m['title'], 'supplied by the owner' if m.get('owner_supplied') else '%s, %s' % (m['author'], m['licence'])))
 print('\n'.join('FAIL ' + b for b in bad) if bad else 'OK'); sys.exit(1 if bad else 0)

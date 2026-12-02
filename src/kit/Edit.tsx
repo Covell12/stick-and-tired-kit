@@ -15,7 +15,7 @@ import {FONT} from './props';
  *   <LineChart>                        a chart that draws itself from real numbers
  * Media rules are in the guide: public domain, CC0 or CC BY only, no pictures of real people, every file listed in edit.json with its author and licence.
  */
-export const EditShort: React.FC<{duration: number; music: string; musicVol?: number; shake?: [number, number][]; children: (t: number) => React.ReactNode}> = ({duration, music, musicVol = 0.9, shake = [], children}) => {
+export const EditShort: React.FC<{duration: number; music?: string; musicVol?: number; shake?: [number, number][]; children: (t: number) => React.ReactNode}> = ({duration, music, musicVol = 0.9, shake = [], children}) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame(), t = frame / fps;
   let sx = 0, sy = 0;
@@ -24,7 +24,7 @@ export const EditShort: React.FC<{duration: number; music: string; musicVol?: nu
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${sx || sy ? 1.02 : 1})`, opacity: 1 - seg(t, duration - 0.35, duration)}}>{children(t)}</AbsoluteFill>
       <div style={{position: 'absolute', left: 0, top: 0, height: 8, width: `${clamp(t / duration) * 100}%`, background: '#ffd23f'}} />
-      <Audio src={staticFile(music)} volume={musicVol} />
+      {music && <Audio src={staticFile(music)} volume={musicVol} />}
     </AbsoluteFill>
   );
 };

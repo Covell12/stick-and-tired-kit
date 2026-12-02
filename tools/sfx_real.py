@@ -12,7 +12,9 @@ TITLES = {'1074': 'Bubbles Burst (made with the mouth)', '0648': 'Champagne cork
           '0105': 'Punch #1', '2452': 'Body Fall #1', '1588': 'Gavel, 1 blow', '0879': 'Squeaker toy #2', '0500': 'Tire squeal', '0164': 'Turned Page', '0193': 'Coins #1', '1553': 'Party horn #1',
           '0206': 'Large spring', '0352': 'Mouth Noises #1', '0253': 'Fixed Telephone Ring #4', '1114': 'Apple crunched #2', '0514': 'Footsteps, Shoe on Concrete', '1835': 'Jumping on concrete #1',
           '0148': 'Glass Burst', '0433': 'Battery Joke #1 (drum sting)', '2402': 'Drum Roll 1 L', '0170': 'Man Snoring', '0019': 'Applause: 150 People', '1405': 'Sigh by the Mouth',
-          '0483': 'Finger clashes (finger snaps)', '0007': 'Clock'}
+          '0483': 'Finger clashes (finger snaps)', '0007': 'Clock',
+          '0588': 'Vinyl Disc: End', '0587': 'Vinyl disc: Start #1', '2858': 'Vinyl Scratch #1', '2861': 'Vinyl Scratch #4', '2868': 'Vinyl Scratch #11', '1485': 'Gong, very strong',
+          '1023': 'Explosion far Away #1', '3113': 'Thunder #2', '0218': 'Heart Beat', '2390': 'Paparazzi #2', '2842': 'Typewriter, Key'}
 CUTS = {
     # the names the episodes already use
     'pop': ('1074', 0.16, 0.50), 'pop_hi': ('0483', 1.13, 1.45), 'pop_lo': ('0648', 0.20, 0.80), 'tick': ('0007', 0.21, 0.60), 'bell': ('2531', 0.10, 2.60),
@@ -23,6 +25,10 @@ CUTS = {
     # new names
     'click': ('0613', 0.26, 0.60), 'snap': ('0483', 0.11, 0.45), 'rimshot': ('0433', 0.0, 2.40), 'drumroll': ('2402', 0.0, 4.40), 'snore': ('0170', 0.38, 1.95),
     'applause': ('0019', 0.30, 5.00), 'sigh': ('1405', 0.58, 1.95),
+    # added Dec 1 for the EDIT format
+    'scratch': ('2858', 0.06, 1.13), 'scratch2': ('2868', 0.09, 0.87), 'scratch3': ('2861', 0.07, 1.30), 'record_stop': ('0588', 0.04, 1.44), 'record_start': ('0587', 0.48, 3.19),
+    'gong': ('1485', 0.10, 3.53), 'boom': ('1023', 0.03, 0.76), 'thunder': ('3113', 0.77, 4.52), 'heartbeat': ('0218', 0.05, 2.0),
+    'camera_burst': ('2390', 0.63, 3.38), 'shutter': ('2390', 0.05, 0.24), 'type': ('2842', 0.16, 0.30),
 }
 for name, (num, a, b) in CUTS.items():
     tmp = f'{root}/public/sfx/_tmp.wav'
