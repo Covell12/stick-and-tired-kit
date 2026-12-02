@@ -1,0 +1,235 @@
+{
+ "format": "edit",
+ "title": "Trump renamed AI. Then said it may get \"too super\"",
+ "music": {
+  "added_in": "youtube_app",
+  "title": "METAMORPHOSIS",
+  "artist": "INTERWORLD",
+  "note": "cut on an 87 BPM grid (published tempo; half-time feel), drop on beat 8"
+ },
+ "bpm": 87.0,
+ "beats": [
+  0.0,
+  0.6897,
+  1.3793,
+  2.069,
+  2.7586,
+  3.4483,
+  4.1379,
+  4.8276,
+  5.5172,
+  6.2069,
+  6.8966,
+  7.5862,
+  8.2759,
+  8.9655,
+  9.6552,
+  10.3448,
+  11.0345,
+  11.7241,
+  12.4138,
+  13.1034,
+  13.7931,
+  14.4828,
+  15.1724,
+  15.8621,
+  16.5517,
+  17.2414,
+  17.931,
+  18.6207,
+  19.3103,
+  20.0
+ ],
+ "drop_beat": 8,
+ "cards": [
+  {
+   "beats": [
+    0,
+    3
+   ],
+   "media": "un.jpg",
+   "text": [
+    "TRUMP, AT THE UN:",
+    "AI GETS A NEW NAME"
+   ],
+   "at": [
+    0.5,
+    1.5
+   ],
+   "tag": "SEPT 22",
+   "source": "https://cbs12.com/news/nation-world/trump-tells-world-leaders-ai-should-be-called-something-else-he-wont-rein-it-in-united-states-open-ai-claude-marco-rubio"
+  },
+  {
+   "beats": [
+    3,
+    6
+   ],
+   "media": "flags.jpg",
+   "text": [
+    "EVERY US DOCUMENT",
+    "SWITCHES TO “SUPER”"
+   ],
+   "at": [
+    3.5,
+    4.5
+   ],
+   "source": "https://cbs12.com/news/nation-world/trump-tells-world-leaders-ai-should-be-called-something-else-he-wont-rein-it-in-united-states-open-ai-claude-marco-rubio"
+  },
+  {
+   "beats": [
+    6,
+    8
+   ],
+   "media": "un.jpg",
+   "text": [
+    "THEN HE",
+    "EXPLAINED IT."
+   ],
+   "at": [
+    6,
+    7
+   ],
+   "tag": "OCT 14 · A RALLY",
+   "source": "https://wjla.com/news/nation-world/trump-pushes-to-rebrand-ai-as-super-intelligence-in-bid-to-reshape-tech-narrative-executive-order"
+  },
+  {
+   "beats": [
+    8,
+    10
+   ],
+   "media": "rally.mp4",
+   "text": [],
+   "source": "https://wjla.com/news/nation-world/trump-pushes-to-rebrand-ai-as-super-intelligence-in-bid-to-reshape-tech-narrative-executive-order (his words, in the clip's own captions)"
+  },
+  {
+   "beats": [
+    10,
+    12
+   ],
+   "media": "rally.mp4",
+   "text": [],
+   "source": "https://wjla.com/news/nation-world/trump-pushes-to-rebrand-ai-as-super-intelligence-in-bid-to-reshape-tech-narrative-executive-order"
+  },
+  {
+   "beats": [
+    12,
+    15
+   ],
+   "media": "rally.mp4",
+   "text": [],
+   "source": "the owner's clip of the Oct 14 rally; the line is in its captions"
+  },
+  {
+   "beats": [
+    15,
+    16
+   ],
+   "media": "flags.jpg",
+   "text": [
+    "“too super.”"
+   ],
+   "at": [
+    15
+   ],
+   "source": "same clip"
+  },
+  {
+   "beats": [
+    16,
+    18
+   ],
+   "media": "rally.mp4",
+   "text": [],
+   "source": "same clip"
+  },
+  {
+   "beats": [
+    18,
+    20
+   ],
+   "media": "un.jpg",
+   "text": [
+    "A NEW BILL WOULD",
+    "BAN SUPERINTELLIGENCE"
+   ],
+   "at": [
+    18,
+    19
+   ],
+   "tag": "SEPT 2026",
+   "source": "https://thenextweb.com/news/trump-tells-the-un-that-ai-is-now-super-intelligence"
+  },
+  {
+   "beats": [
+    20,
+    22
+   ],
+   "media": "portrait.jpg",
+   "text": [
+    "NOW IT’S THE NAME",
+    "FOR ALL AI"
+   ],
+   "at": [
+    20,
+    21
+   ],
+   "source": "https://thenextweb.com/news/trump-tells-the-un-that-ai-is-now-super-intelligence"
+  },
+  {
+   "beats": [
+    22,
+    25
+   ],
+   "media": "un.jpg",
+   "text": [
+    "THERE’S ALSO A",
+    "SUPER INTELLIGENCE FORCE"
+   ],
+   "at": [
+    22,
+    23
+   ],
+   "source": "https://thehill.com/homenews/administration/6128176-trump-creates-super-intelligence-force/amp/"
+  },
+  {
+   "beats": [
+    25,
+    29
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "media": [
+  {
+   "file": "un.jpg",
+   "dir": "owner",
+   "title": "Trump at the UN podium",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "flags.jpg",
+   "dir": "owner",
+   "title": "Trump in front of flags (top of a Business Insider Africa graphic, cropped above its logo)",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "portrait.jpg",
+   "dir": "owner",
+   "title": "Trump portrait",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "rally.mp4",
+   "dir": "owner",
+   "title": "Oct 14 rally clip with captions (screen recording)",
+   "owner_supplied": true,
+   "people": true
+  }
+ ]
+}

@@ -13,6 +13,9 @@ import {duration as faa_routerDuration, FaaRouterEpisode} from './faa-router/Epi
 import {duration as same_wavelengthDuration, SameWavelengthEpisode} from './same-wavelength/Episode';
 import {duration as nvidia_editDuration, NvidiaEditEpisode} from './nvidia-edit/Episode';
 import {duration as nvidia_edit2Duration, NvidiaEdit2Episode} from './nvidia-edit2/Episode';
+import {duration as super_editDuration, SuperEditEpisode} from './super-edit/Episode';
+import {duration as ipo_editDuration, IpoEditEpisode} from './ipo-edit/Episode';
+import {duration as iran_editDuration, IranEditEpisode} from './iran-edit/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -30,5 +33,8 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'same-wavelength', component: SameWavelengthEpisode, duration: same_wavelengthDuration},
   {id: 'nvidia-edit', component: NvidiaEditEpisode, duration: nvidia_editDuration},
   {id: 'nvidia-edit2', component: NvidiaEdit2Episode, duration: nvidia_edit2Duration},
+  {id: 'super-edit', component: SuperEditEpisode, duration: super_editDuration},
+  {id: 'ipo-edit', component: IpoEditEpisode, duration: ipo_editDuration},
+  {id: 'iran-edit', component: IranEditEpisode, duration: iran_editDuration},
   // NEW_EPISODES_ABOVE
 ];

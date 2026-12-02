@@ -1,0 +1,306 @@
+{
+ "format": "edit",
+ "title": "Anthropic warned AI could end humanity. Then raised $81 billion",
+ "music": {
+  "added_in": "youtube_app",
+  "title": "Sahara",
+  "artist": "Hensonn",
+  "note": "placeholder 128 BPM grid until measured; drop on beat 12"
+ },
+ "bpm": 128.0,
+ "beats": [
+  0.0,
+  0.4688,
+  0.9375,
+  1.4062,
+  1.875,
+  2.3438,
+  2.8125,
+  3.2812,
+  3.75,
+  4.2188,
+  4.6875,
+  5.1562,
+  5.625,
+  6.0938,
+  6.5625,
+  7.0312,
+  7.5,
+  7.9688,
+  8.4375,
+  8.9062,
+  9.375,
+  9.8438,
+  10.3125,
+  10.7812,
+  11.25,
+  11.7188,
+  12.1875,
+  12.6562,
+  13.125,
+  13.5938,
+  14.0625,
+  14.5312,
+  15.0,
+  15.4688,
+  15.9375,
+  16.4062,
+  16.875,
+  17.3438,
+  17.8125,
+  18.2812,
+  18.75
+ ],
+ "drop_beat": 12,
+ "cards": [
+  {
+   "beats": [
+    0,
+    4
+   ],
+   "media": "claude_icon.png",
+   "text": [
+    "ANTHROPIC FILES",
+    "TO GO PUBLIC"
+   ],
+   "at": [
+    0.5,
+    1.5
+   ],
+   "tag": "OCT 26",
+   "source": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/"
+  },
+  {
+   "beats": [
+    4,
+    8
+   ],
+   "media": "claude_icon.png",
+   "text": [
+    "93 PAGES",
+    "OF RISKS"
+   ],
+   "at": [
+    4.5,
+    6
+   ],
+   "source": "https://abc30.com/story/risks-spelled-anthropic-investors-include-possible-harms-runaway-ai/19984698/ (93 of 335 pages are risk factors)"
+  },
+  {
+   "beats": [
+    8,
+    12
+   ],
+   "media": "dario.jpg",
+   "text": [
+    "“existential risks",
+    "to humanity”"
+   ],
+   "at": [
+    8.5,
+    10
+   ],
+   "source": "https://abc30.com/story/risks-spelled-anthropic-investors-include-possible-harms-runaway-ai/19984698/"
+  },
+  {
+   "beats": [
+    12,
+    14
+   ],
+   "media": "nasdaq.jpg",
+   "text": [
+    "PRICED AT",
+    "$83"
+   ],
+   "at": [
+    12,
+    13
+   ],
+   "tag": "NOV 18",
+   "source": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/ (above the $70 to $78 range)"
+  },
+  {
+   "beats": [
+    14,
+    16
+   ],
+   "media": "dario.jpg",
+   "text": [
+    "FIRST TRADE:",
+    "$111.50"
+   ],
+   "at": [
+    14,
+    15
+   ],
+   "tag": "NOV 19",
+   "source": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/"
+  },
+  {
+   "beats": [
+    16,
+    18
+   ],
+   "media": "crab_card.jpg",
+   "text": [
+    "+34%"
+   ],
+   "at": [
+    16
+   ],
+   "source": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/"
+  },
+  {
+   "beats": [
+    18,
+    21
+   ],
+   "media": "nasdaq.jpg",
+   "text": [
+    "BIGGEST IPO EVER:",
+    "$81.3 BILLION"
+   ],
+   "at": [
+    18,
+    19
+   ],
+   "source": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/"
+  },
+  {
+   "beats": [
+    21,
+    24
+   ],
+   "media": "claude_icon.png",
+   "text": [
+    "SPACEX’S OLD RECORD:",
+    "ABOUT $75 BILLION"
+   ],
+   "at": [
+    21,
+    22
+   ],
+   "source": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/"
+  },
+  {
+   "beats": [
+    24,
+    25
+   ],
+   "media": "dario.jpg",
+   "text": [
+    "THEN IT SLID."
+   ],
+   "at": [
+    24
+   ],
+   "source": "https://valueaddvc.com/pulse/anthropic-ipo-first-day-close-97-17-up-17-percent-2026"
+  },
+  {
+   "beats": [
+    25,
+    29
+   ],
+   "media": "nasdaq.jpg",
+   "text": [
+    "DAY ONE CLOSE:",
+    "$97.17"
+   ],
+   "at": [
+    25,
+    27
+   ],
+   "source": "https://valueaddvc.com/pulse/anthropic-ipo-first-day-close-97-17-up-17-percent-2026",
+   "chart": [
+    [
+     "IPO",
+     83
+    ],
+    [
+     "OPEN",
+     111.5
+    ],
+    [
+     "HIGH",
+     115.1
+    ],
+    [
+     "CLOSE",
+     97.17
+    ]
+   ]
+  },
+  {
+   "beats": [
+    29,
+    32
+   ],
+   "media": "claude_icon.png",
+   "text": [
+    "IT LOST $80.7 BILLION",
+    "IN SIX MONTHS"
+   ],
+   "at": [
+    29,
+    30
+   ],
+   "source": "https://abc7chicago.com/story/what-know-before-anthropic-goes-public/20054746/ (net loss, first six months of 2026)"
+  },
+  {
+   "beats": [
+    32,
+    36
+   ],
+   "media": "crab_card.jpg",
+   "text": [
+    "STILL WORTH",
+    "$1.28 TRILLION"
+   ],
+   "at": [
+    32,
+    33
+   ],
+   "source": "https://fourweekmba.com/ai-anthropic-closes-day-one-at-97-17-up-17-from-83-ipo/ (value at the day-one close, basic share count)"
+  },
+  {
+   "beats": [
+    36,
+    40
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "media": [
+  {
+   "file": "claude_icon.png",
+   "dir": "owner",
+   "title": "Claude app icon",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "dario.jpg",
+   "dir": "owner",
+   "title": "photo the owner sent for the Anthropic CEO (not named on screen)",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "nasdaq.jpg",
+   "dir": "owner",
+   "title": "\"Nasdaq Welcomes Anthropic\" tower, Times Square",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "crab_card.jpg",
+   "dir": "owner",
+   "title": "Anthropic pixel crab mascot on a dark card",
+   "owner_supplied": true,
+   "people": true
+  }
+ ]
+}

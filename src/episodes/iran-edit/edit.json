@@ -1,0 +1,374 @@
+{
+ "format": "edit",
+ "title": "Trump on Iran in 9 months: deal, no deal, \"in any way, shape, or form\"",
+ "music": {
+  "added_in": "youtube_app",
+  "title": "Memory Reboot",
+  "artist": "VØJ, Narvent",
+  "note": "placeholder 128 BPM grid until measured; drop on beat 12"
+ },
+ "bpm": 128.0,
+ "beats": [
+  0.0,
+  0.4688,
+  0.9375,
+  1.4062,
+  1.875,
+  2.3438,
+  2.8125,
+  3.2812,
+  3.75,
+  4.2188,
+  4.6875,
+  5.1562,
+  5.625,
+  6.0938,
+  6.5625,
+  7.0312,
+  7.5,
+  7.9688,
+  8.4375,
+  8.9062,
+  9.375,
+  9.8438,
+  10.3125,
+  10.7812,
+  11.25,
+  11.7188,
+  12.1875,
+  12.6562,
+  13.125,
+  13.5938,
+  14.0625,
+  14.5312,
+  15.0,
+  15.4688,
+  15.9375,
+  16.4062,
+  16.875,
+  17.3438,
+  17.8125,
+  18.2812,
+  18.75
+ ],
+ "drop_beat": 12,
+ "cards": [
+  {
+   "beats": [
+    0,
+    4
+   ],
+   "media": "navy0.mp4",
+   "text": [
+    "THE US AND ISRAEL",
+    "STRIKE IRAN"
+   ],
+   "at": [
+    0.5,
+    1.5
+   ],
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "tag": "FEB 28"
+  },
+  {
+   "beats": [
+    4,
+    8
+   ],
+   "media": "navy1.mp4",
+   "text": [
+    "9 MONTHS LATER,",
+    "WHAT’S THE PLAN?"
+   ],
+   "at": [
+    4.5,
+    6
+   ],
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war"
+  },
+  {
+   "beats": [
+    8,
+    12
+   ],
+   "media": "portrait.jpg",
+   "text": [
+    "IN HIS",
+    "OWN WORDS"
+   ],
+   "at": [
+    8.5,
+    10
+   ],
+   "source": "framing line; every quote after it is sourced"
+  },
+  {
+   "beats": [
+    12,
+    14
+   ],
+   "media": "un.jpg",
+   "text": [
+    "CEASEFIRE"
+   ],
+   "at": [
+    12
+   ],
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire",
+   "tag": "APR 8"
+  },
+  {
+   "beats": [
+    14,
+    16
+   ],
+   "media": "araghchi.jpg",
+   "text": [
+    "A DEAL TO",
+    "END THE WAR"
+   ],
+   "at": [
+    14,
+    14.5
+   ],
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war (Islamabad Memorandum)",
+   "tag": "JUNE 17"
+  },
+  {
+   "beats": [
+    16,
+    18
+   ],
+   "media": "portrait.jpg",
+   "text": [
+    "THE CEASEFIRE:",
+    "“it’s over”"
+   ],
+   "at": [
+    16,
+    17
+   ],
+   "source": "https://www.washingtontimes.com/news/2026/jul/8/us-iran-ceasefire-collapses-amid-new-strikes-trump-mulls-restarting/",
+   "tag": "JULY 8"
+  },
+  {
+   "beats": [
+    18,
+    20
+   ],
+   "media": "navy1.mp4",
+   "text": [
+    "“We’ve got their money",
+    "and their Strait”"
+   ],
+   "at": [
+    18,
+    18.5
+   ],
+   "source": "https://www.iranintl.com/en/202611124226",
+   "tag": "NOV 12"
+  },
+  {
+   "beats": [
+    20,
+    22
+   ],
+   "media": "navy0.mp4",
+   "text": [
+    "“we don’t need",
+    "a deal”"
+   ],
+   "at": [
+    20,
+    20.5
+   ],
+   "source": "https://cbsnews.com/live-updates/iran-war-us-nuclear-strait-of-hormuz?id=1"
+  },
+  {
+   "beats": [
+    22,
+    24
+   ],
+   "media": "vance.jpg",
+   "text": [
+    "VANCE IS MOVED",
+    "OFF THE IRAN TALKS"
+   ],
+   "at": [
+    22,
+    22.5
+   ],
+   "source": "https://www.iranintl.com/en/united-states"
+  },
+  {
+   "beats": [
+    24,
+    26
+   ],
+   "media": "flags.jpg",
+   "text": [
+    "“victory…",
+    "whenever I want it to be”"
+   ],
+   "at": [
+    24,
+    24.5
+   ],
+   "source": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/",
+   "tag": "NOV 26"
+  },
+  {
+   "beats": [
+    26,
+    28
+   ],
+   "media": "navy0.mp4",
+   "text": [
+    "“very bad shape”"
+   ],
+   "at": [
+    26
+   ],
+   "source": "https://english.alarabiya.net/News/middle-east/2026/12/01/trump-says-us-wants-longterm-end-to-war-with-iran",
+   "tag": "DEC 1"
+  },
+  {
+   "beats": [
+    28,
+    30
+   ],
+   "media": "un.jpg",
+   "text": [
+    "“not looking",
+    "for an agreement”"
+   ],
+   "at": [
+    28,
+    28.5
+   ],
+   "source": "https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913"
+  },
+  {
+   "beats": [
+    30,
+    32
+   ],
+   "media": "portrait.jpg",
+   "text": [
+    "“in any way,",
+    "shape, or form”"
+   ],
+   "at": [
+    30,
+    30.5
+   ],
+   "source": "https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913"
+  },
+  {
+   "beats": [
+    32,
+    34
+   ],
+   "media": "navy3.mp4",
+   "text": [
+    "9 MONTHS.",
+    "NO DEAL."
+   ],
+   "at": [
+    32,
+    33
+   ],
+   "source": "https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913 (talks stalled)"
+  },
+  {
+   "beats": [
+    34,
+    36
+   ],
+   "media": null,
+   "text": [
+    "NEXT MOVE?",
+    "MAYBE 2027"
+   ],
+   "at": [
+    34,
+    35
+   ],
+   "source": "https://www.cbsnews.com/us-iran-tensions/"
+  },
+  {
+   "beats": [
+    36,
+    40
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "media": [
+  {
+   "file": "un.jpg",
+   "dir": "owner",
+   "title": "Trump at the UN podium",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "flags.jpg",
+   "dir": "owner",
+   "title": "Trump in front of flags",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "portrait.jpg",
+   "dir": "owner",
+   "title": "Trump portrait",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "vance.jpg",
+   "dir": "owner",
+   "title": "JD Vance portrait",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "araghchi.jpg",
+   "dir": "owner",
+   "title": "Iranian official at a microphone (photo the owner sent for Abbas Araghchi; not named on screen)",
+   "owner_supplied": true,
+   "people": true
+  },
+  {
+   "file": "navy0.mp4",
+   "title": "Iranian IRGC speedboat approaching USS Sirocco and USNS Choctaw.webm",
+   "author": "U.S. Navy",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Iranian_IRGC_speedboat_approaching_USS_Sirocco_and_USNS_Choctaw.webm",
+   "people": false,
+   "note": "US government work"
+  },
+  {
+   "file": "navy1.mp4",
+   "title": "Iranian IRGC speedboats fire rockets near US warship in Strait of Hormuz.webm",
+   "author": "U.S. Navy",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Iranian_IRGC_speedboats_fire_rockets_near_US_warship_in_Strait_of_Hormuz.webm",
+   "people": false,
+   "note": "US government work"
+  },
+  {
+   "file": "navy3.mp4",
+   "title": "USS Abraham Lincoln supports Operation Epic Fury (998118).webm",
+   "author": "U.S. Navy",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:USS_Abraham_Lincoln_supports_Operation_Epic_Fury_(998118).webm",
+   "people": false,
+   "note": "US government work"
+  }
+ ]
+}
