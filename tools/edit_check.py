@@ -8,6 +8,12 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); ep = sys.
 d = json.load(open(f'{root}/src/episodes/{ep}/edit.json')); beats = d['beats']; bad = []
 bt = lambda n: beats[n] if n < len(beats) else beats[-1] + (n - len(beats) + 1) * (beats[-1] - beats[-2])
 OK = re.compile(r'^(public domain|cc0|cc by [0-9.]+)$', re.I)
+# Patterns that make on-screen text read as machine-written (owner, Dec 1, 2026). A real quote is exempt from none of these except the ellipsis inside it.
+AI_TELLS = [(r'[\u2014\u2013]|--', 'has a dash; split it into two lines or cut it'), (r'^[^“"‘]*\u2026|^[^“"‘]*\.\.\.', 'trails off with an ellipsis'),
+            (r';', 'has a semicolon'), (r'^[A-Z ’\']{2,24}\?$', 'is a rhetorical question; state the fact instead'),
+            (r'^[^“"‘0-9$]{3,30}:$', 'is a colon set-up ("THE PLAN:"); put the fact itself on screen'),
+            (r'\b(plot twist|buckle up|here.s the thing|game.?changer|unveil|delve|meanwhile|little did|in his own words|the result\?|enter |spoiler)\b', 'uses a stock phrase'),
+            (r'\b(\w+), (\w+),? and (\w+)\b', 'lists three things (the rule of three reads as written by a machine)')]
 cards = d['cards']; total = bt(cards[-1]['beats'][1]); media = {m['file']: m for m in d['media']}
 print(f'{ep}: {len(cards)} shots, {total:.1f} s, {d.get("bpm")} BPM, drop on beat {d.get("drop_beat")}')
 if not 18 <= total <= 22: bad.append(f'length {total:.1f} s; an edit is 18 to 22 s')
@@ -16,6 +22,11 @@ for i, c in enumerate(cards):
     flag = ''
     if b - a > 3.05 and not last: bad.append(f'shot {i + 1} lasts {b - a:.1f} s; 3 s at most'); flag = ' LONG'
     if words > 9: bad.append(f'shot {i + 1} has {words} words; 9 at most'); flag += ' WORDY'
+    # owner, Dec 1, 2026: text must not look machine-written (GUIDE 2c, "Text")
+    if not d.get('before_text_rule'):
+        for line in c['text'] + ([c['tag']] if c.get('tag') else []):
+            for pat, why in AI_TELLS:
+                if re.search(pat, line, re.I): bad.append(f'shot {i + 1}: "{line}" {why}')
     # owner, Dec 1, 2026: after the drop only statistics and short quotes or phrases
     if d.get('drop_beat') is not None and c['beats'][0] >= d['drop_beat'] and not last and not d.get('before_text_rule'):   # edits made before the rule are marked and left as they are
         quote = bool(c['text']) and c['text'][0].lstrip()[:1] in '“"‘'

@@ -12,11 +12,11 @@ import {CutOverlays, Grain, Letterbox, Shot, Shots} from './EditFx';
  * One EDIT from data (GUIDE section 2c). An episode gives its edit.json, its shot list and its hits; this draws the pictures, the lettering from
  * edit.json `cards` (each line slams in on its `at` beat), the credits, the lead-in bars, the cut overlays, the sound effects and the end card.
  *   N(b)            seconds of beat b (fractions allowed: N(8.5) is the half beat after 8)
- *   layout[i]       where card i's words sit: y (centre), accent colour of the last line, tilt, size cap
+ *   layout[i]       where card i's words sit: y (centre), tilt, size cap (accent colours only on edits made before Dec 1, 2026: all edit text is now one colour, white)
  *   extra(t)        anything else on top of the pictures (a chart, a counter), drawn inside the <Words> SVG layer
  */
 export type Card = {beats: number[]; media?: string | string[] | null; text: string[]; at?: number[]; tag?: string; end?: boolean};
-export type EditData = {beats: number[]; bpm: number; drop_beat: number; cards: Card[]; media: {file: string; author?: string; licence?: string; owner_supplied?: boolean}[]};
+export type EditData = {beats: number[]; bpm: number; drop_beat: number; cards: Card[]; before_text_rule?: boolean; media: {file: string; author?: string; licence?: string; owner_supplied?: boolean}[]};
 export type Layout = {y?: number; accent?: string; rot?: number; max?: number; tagY?: number};
 
 export const beatsOf = (E: EditData) => {
@@ -24,7 +24,7 @@ export const beatsOf = (E: EditData) => {
   return (n: number) => { const i = Math.floor(n), f = n - i; const at = (k: number) => (k < b.length ? b[k] : b[b.length - 1] + (k - b.length + 1) * step); return at(i) + f * (at(i + 1) - at(i)); };
 };
 
-const Lines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout}> = ({t, c, N, L}) => {
+const Lines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout; oneColor: boolean}> = ({t, c, N, L, oneColor}) => {
   const n = c.text.length, cy = L.y ?? 960, out = N(c.beats[1]);
   const rows = c.text.map((line) => { const quote = /^[“"‘]/.test(line); const size = Math.min(L.max ?? (quote ? 120 : n === 1 ? 240 : 140), Math.floor(980 / (line.length * (quote ? 0.56 : 0.7)))); return {line, quote, size, h: size * (quote ? 1.25 : 1.08)}; });
   const total = rows.reduce((h, r) => h + r.h, 0); let top = cy - total / 2;
@@ -32,7 +32,7 @@ const Lines: React.FC<{t: number; c: Card; N: (n: number) => number; L: Layout}>
     <>
       {rows.map((r, k) => {
         const y = top + r.h * 0.5 + r.size * 0.35; top += r.h;
-        return <Cap key={k} t={t} at={N(c.at?.[k] ?? c.beats[0] + k * 0.5) + 0.02} out={out} y={y} size={r.size} rot={L.rot ?? 0} weight={r.quote ? 700 : 800} fill={k === n - 1 && (n > 1 || L.accent) && !r.quote ? L.accent ?? EC.yel : EC.white}>{r.line}</Cap>;
+        return <Cap key={k} t={t} at={N(c.at?.[k] ?? c.beats[0] + k * 0.5) + 0.02} out={out} y={y} size={r.size} rot={L.rot ?? 0} weight={r.quote ? 700 : 800} fill={oneColor ? EC.white : k === n - 1 && (n > 1 || L.accent) && !r.quote ? L.accent ?? EC.yel : EC.white}>{r.line}</Cap>;
       })}
     </>
   );
@@ -58,8 +58,8 @@ export const EditRun: React.FC<{
           {letterbox && <Letterbox t={t} until={DROP} />}
           <Words>
             {extra?.(t)}
-            {E.cards.map((c, i) => (c.tag ? <Tag key={i} t={t} at={N(c.at?.[0] ?? c.beats[0])} out={N(c.beats[1])} y={layout[i]?.tagY ?? (letterbox && N(c.beats[0]) < DROP ? 340 : 250)}>{c.tag}</Tag> : null))}
-            {E.cards.map((c, i) => (c.end ? null : <Lines key={i} t={t} c={c} N={N} L={layout[i] ?? {}} />))}
+            {E.cards.map((c, i) => (c.tag ? <Tag key={i} t={t} at={N(c.at?.[0] ?? c.beats[0])} out={N(c.beats[1])} y={layout[i]?.tagY ?? (letterbox && N(c.beats[0]) < DROP ? 340 : 250)} plain={!E.before_text_rule}>{c.tag}</Tag> : null))}
+            {E.cards.map((c, i) => (c.end ? null : <Lines key={i} t={t} c={c} N={N} L={layout[i] ?? {}} oneColor={!E.before_text_rule} />))}
             {shots.map((s, i) => { const f = s.src?.split('/').pop(); const cr = f && credit(f); return cr ? <Credit key={i} t={t} a={s.a} b={s.b}>{cr}</Credit> : null; })}
           </Words>
           <CutOverlays t={t} shots={shots} flashes={flashes} />

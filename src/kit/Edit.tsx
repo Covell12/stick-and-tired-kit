@@ -81,9 +81,11 @@ export const Cap: React.FC<{t: number; at: number; out?: number; x?: number; y: 
   );
 };
 /** A date or label in a solid box (yellow by default), top left unless placed elsewhere. */
-export const Tag: React.FC<{t: number; at: number; out?: number; x?: number; y?: number; size?: number; fill?: string; color?: string; children: string}> = ({t, at, out = 1e9, x = 70, y = 250, size = 64, fill = EC.yel, color = EC.ink, children}) => {
+export const Tag: React.FC<{t: number; at: number; out?: number; x?: number; y?: number; size?: number; fill?: string; color?: string; plain?: boolean; children: string}> = ({t, at, out = 1e9, x = 70, y = 250, size = 64, fill = EC.yel, color = EC.ink, plain = false, children}) => {
   if (t < at || t >= out) return null;
   const w = children.length * size * 0.66 + size * 0.7, u = seg(t, at, at + 0.14);
+  // plain: the same white lettering as the rest of the edit, no coloured box (owner, Dec 1, 2026: all edit text one colour)
+  if (plain) return <g transform={`translate(${x - (1 - u) * 80} ${y})`} opacity={u}><text x={0} y={0} fontFamily={FONT} fontWeight={800} fontSize={size * 0.9} fill={EC.white} stroke="#000" strokeOpacity={0.55} strokeWidth={size * 0.14} paintOrder="stroke">{children}</text></g>;
   return <g transform={`translate(${x - (1 - u) * 80} ${y})`} opacity={u}><rect x={0} y={-size * 0.95} width={w} height={size * 1.3} fill={fill} /><text x={size * 0.35} y={0} fontFamily={FONT} fontWeight={800} fontSize={size} fill={color}>{children}</text></g>;
 };
 /** The picture credit, small, bottom left: who made it and the licence. Required on every shot that is not public domain or CC0; show it on those too. */
