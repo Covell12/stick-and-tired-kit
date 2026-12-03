@@ -97,6 +97,18 @@ for i, s in enumerate(sentences):   # a sentence ends where the voice actually s
     a_, b_ = int(s['words'][-1]['t0'] * 100), max(int(s['words'][-1]['t0'] * 100) + 1, int((nxt - 0.03) * 100))
     loud = np.where(env10[a_:b_] > 0.02)[0]
     s['end'] = round(min((a_ + loud[-1] + 1) / 100 if len(loud) else nxt - 0.03, nxt - 0.03), 3); s['words'][-1]['t1'] = s['end']
+# a long `gap` in the script (a quiz countdown, a beat for a reveal) is a planned silence: the recording reads straight through, so cut it open there
+shift = 0.0; pieces = []; cut0 = 0
+for i, s in enumerate(sentences):
+    for w in s['words']: w['t0'] = round(w['t0'] + shift, 3); w['t1'] = round(w['t1'] + shift, 3)
+    s['start'] = s['words'][0]['t0']; s['end'] = round(s['end'] + shift, 3)
+    want = float(script[i].get('gap', 0))
+    if want >= 0.5 and i + 1 < len(sentences):
+        have = sentences[i + 1]['start'] - (s['end'] - shift)
+        if want > have:
+            cut = int(((s['end'] - shift) + 0.03) * sr)
+            pieces += [buf[cut0:cut], np.zeros(int((want - have) * sr), dtype=np.float32)]; cut0 = cut; shift += want - have
+pieces.append(buf[cut0:]); buf = np.concatenate(pieces); total += shift
 os.makedirs(f'{root}/public/{ep}', exist_ok=True)
 sf.write(f'{root}/public/{ep}/vo.wav', buf, sr)
 hop = sr // FPS
@@ -113,6 +125,6 @@ for si, p in problems:
     out.append(f"!! WARNING [{script[si]['id']}]: script vs heard: {p}"); warnings += 1
 gaps = [(sentences[i + 1]['start'] - sentences[i]['end'], sentences[i]['id']) for i in range(len(sentences) - 1)]
 for g, sid in gaps:
-    if g > 1.2: out.append(f'!! WARNING [{sid}]: {g:.1f}s of silence after this sentence'); warnings += 1
+    if g > 1.2 and g > float(next(x for x in script if x['id'] == sid).get('gap', 0)) + 0.3: out.append(f'!! WARNING [{sid}]: {g:.1f}s of silence after this sentence'); warnings += 1
 out.append(f'WARNINGS: {warnings}')
 open(f'{root}/src/episodes/{ep}/voice_report.txt', 'w').write('\n'.join(out) + '\n'); print('\n'.join(out))
