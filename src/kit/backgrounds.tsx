@@ -429,6 +429,60 @@ export const Cleanroom: React.FC<{t: number; children?: React.ReactNode}> = ({t,
   </g>
 );
 
+/** Game-show stage (added by myth-quiz, Dec 3, 2026). Big screen with a chasing bulb frame: content area x 70-1010, y 170-650
+ *  (children are drawn on it; keep text above y 630, the hat reaches y 640). Red side curtains, two spotlights that sweep,
+ *  a light strip that runs under the screen, a glossy stage floor. Podium at `podiumX` (top at y 1060; a countdown ring fits
+ *  above it at y 930) with three round lights; `round` lights 1 to 3 of them. `accent` tints the screen frame and the podium. */
+export const QuizStage: React.FC<{t: number; podiumX?: number; round?: number; accent?: string; children?: React.ReactNode}> = ({t, podiumX = 790, round = 1, accent = '#ff4fa3', children}) => {
+  const bulbs: [number, number][] = [];
+  for (let x = 62; x <= 1018; x += 48) { bulbs.push([x, 160]); }
+  for (let y = 208; y <= 616; y += 48) { bulbs.push([1026, y]); }
+  for (let x = 1018; x >= 62; x -= 48) { bulbs.push([x, 664]); }
+  for (let y = 616; y >= 208; y -= 48) { bulbs.push([54, y]); }
+  const chase = Math.floor(t * 9);
+  const beam = (x0: number, dir: number, ph: number) => { const a = dir * (16 + 16 * Math.sin(t * 1.3 + ph)) * Math.PI / 180, L = 1500;
+    const tx = x0 + Math.sin(a) * L, ty = Math.cos(a) * L, w = 260;
+    return <polygon points={`${x0 - 18},40 ${x0 + 18},40 ${tx + w},${ty} ${tx - w},${ty}`} fill="#fff6c8" opacity={0.14} />; };
+  return (
+    <g>
+      <rect width={1080} height={1920} fill="#2c1f70" />
+      {/* game-show rays turning slowly behind the screen (the big moving part: keeps the frame alive during the silent countdowns) */}
+      <g transform={`translate(540 420) rotate(${t * 9})`}>{Array.from({length: 16}).map((_, i) => <polygon key={i} points="0,0 -130,-1700 130,-1700" fill="#4a36a6" transform={`rotate(${i * 22.5})`} />)}</g>
+      {/* screen with bulb frame */}
+      <rect x={34} y={140} width={1012} height={544} rx={34} fill={accent} stroke={INK} strokeWidth={10} />
+      <rect x={70} y={176} width={940} height={472} rx={16} fill="#17123f" stroke={INK} strokeWidth={7} />
+      {Array.from({length: 9}).map((_, i) => <line key={i} x1={70} y1={200 + i * 52} x2={1010} y2={200 + i * 52} stroke="#1f1950" strokeWidth={4} />)}
+      {bulbs.map(([x, y], i) => { const on = (i + chase) % 3 === 0; return <circle key={i} cx={x} cy={y} r={on ? 10 : 8} fill={on ? '#fff3a8' : '#a8762a'} stroke={INK} strokeWidth={3.5} />; })}
+      {children}
+      {/* wall under the screen: running light strip */}
+      <rect x={-10} y={1020} width={1100} height={34} fill="#140f38" stroke={INK} strokeWidth={6} />
+      {Array.from({length: 24}).map((_, i) => { const x = mod(i * 60 - t * 160, 1440) - 120; return <rect key={i} x={x} y={1028} width={34} height={18} rx={6} fill={['#ff4fa3', '#ffc93c', '#4fd1ff'][i % 3]} opacity={0.9} />; })}
+      {/* curtains */}
+      {[0, 1].map((side) => <path key={side} transform={side ? 'translate(1080 0) scale(-1 1)' : ''} d="M-10 -10 H58 Q40 300 52 700 Q36 1000 48 1400 H-10Z" fill="#c8323c" stroke={INK} strokeWidth={8} />)}
+      {[0, 1].map((side) => <path key={'f' + side} transform={side ? 'translate(1080 0) scale(-1 1)' : ''} d="M22 0 Q12 500 24 1400" stroke="#9e2430" strokeWidth={6} fill="none" />)}
+      <path d={`M-10 -10 H1090 V40 ${Array.from({length: 9}).map((_, i) => `Q${1080 - i * 120 - 60} 96 ${1080 - (i + 1) * 120} 40`).join(' ')} Z`} fill="#c8323c" stroke={INK} strokeWidth={8} />
+      {/* stage floor */}
+      <rect y={1300} width={1080} height={100} fill="#3d2d8c" stroke={INK} strokeWidth={7} />
+      <rect y={GROUND} width={1080} height={520} fill="#33267a" />
+      {Array.from({length: 6}).map((_, i) => <line key={i} x1={0} y1={GROUND + 40 + i * i * 14} x2={1080} y2={GROUND + 40 + i * i * 14} stroke="#2a1f66" strokeWidth={6} />)}
+      {[-3, -2, -1, 0, 1, 2, 3].map((i) => <line key={'r' + i} x1={540 + i * 170} y1={GROUND} x2={540 + i * 420} y2={1920} stroke="#2a1f66" strokeWidth={6} />)}
+      {[0, 1].map((i) => <ellipse key={'pool' + i} cx={540 + 330 * Math.sin(t * 1.3 + i * 1.7)} cy={GROUND + 70 + i * 110} rx={210} ry={36} fill="#fff6c8" opacity={0.16} />)}
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={INK} strokeWidth={9} />
+      {beam(150, 1, 0)}{beam(930, -1, 1.7)}
+      {/* podium */}
+      <g transform={`translate(${podiumX} ${GROUND})`} stroke={INK} strokeLinejoin="round">
+        <rect x={-10} y={-370} width={20} height={40} fill="#5a5f74" strokeWidth={6} />
+        <path d="M-125 0 L-100 -330 L100 -330 L125 0Z" fill="#f4f1ff" strokeWidth={9} />
+        <path d="M-112 -150 L-104 -250 L104 -250 L112 -150Z" fill={accent} strokeWidth={7} />
+        <Txt y={-168} size={84} fill="#fff" stroke={INK} sw={10}>?</Txt>
+        <path d="M-136 -330 L136 -330 L124 -372 L-124 -372Z" fill="#ffc93c" strokeWidth={9} />
+        {[0, 1, 2].map((i) => <circle key={i} cx={-60 + i * 60} cy={-80} r={20} fill={i < round ? '#fff3a8' : '#4b437a'} strokeWidth={6} />)}
+        {[0, 1, 2].map((i) => i < round ? <circle key={'g' + i} cx={-60 + i * 60} cy={-80} r={30 + 4 * Math.sin(t * 6 + i)} fill="#fff3a8" opacity={0.25} stroke="none" /> : null)}
+      </g>
+    </g>
+  );
+};
+
 /** Colour treatment for a whole set: wrap the set in <Mono> to draw it in black and white (amount 1) or washed out (0.5).
  *  Put the coloured things (screen content, props, the host) OUTSIDE the wrapper, drawn after it, so they keep their colour.
  *  tint lays a flat colour over the grey set (e.g. tint="#2b4bd8" tintOpacity={0.18} for a cold look). */

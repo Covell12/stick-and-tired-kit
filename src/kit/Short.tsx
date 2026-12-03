@@ -16,11 +16,12 @@ export type SfxCue = [name: string, at: number, vol?: number];
  *   cuts     times where the set changes; a wipe hides each cut
  *   sfx      [name, time, volume] from public/sfx
  *   drift    slow push-in / pull-out between cuts so the frame is never frozen (0.035 = 3.5% over a scene; 0 turns it off)
+ *   loop     the last frame cuts back to a copy of the first (quiz format): no fade to black, the music only dips in the last 0.3 s
  */
 export const Short: React.FC<{
   tm: Timing; voice: string; music?: string; musicVol?: number; cam?: Tracks; impacts?: [number, number][]; cuts?: number[]; sfx?: SfxCue[];
-  captions?: boolean; drift?: number; children: (t: number) => React.ReactNode;
-}> = ({tm, voice, music = 'music/bounce.wav', musicVol = 0.2, cam, impacts = [], cuts = [], sfx = [], captions = true, drift = 0.035, children}) => {
+  captions?: boolean; drift?: number; loop?: boolean; children: (t: number) => React.ReactNode;
+}> = ({tm, voice, music = 'music/bounce.wav', musicVol = 0.2, cam, impacts = [], cuts = [], sfx = [], captions = true, drift = 0.035, loop = false, children}) => {
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const c = cam ? cam.pose(t) : {z: 1, cx: 540, cy: 960};
@@ -39,10 +40,10 @@ export const Short: React.FC<{
           {cuts.map((k, i) => <Wipe key={k} t={t} at={k} color={wipeColors[i % wipeColors.length]} />)}
         </g>
         {captions && <Captions t={t} chunks={chunks} />}
-        <rect width={1080} height={1920} fill="#000" opacity={seg(t, tm.duration - 0.35, tm.duration - 0.05)} />
+        {!loop && <rect width={1080} height={1920} fill="#000" opacity={seg(t, tm.duration - 0.35, tm.duration - 0.05)} />}
       </svg>
       <Audio src={staticFile(voice)} />
-      {music && <Audio src={staticFile(music)} volume={(f) => musicVol * clamp((tm.duration - 0.2 - f / fps) / 1.0)} />}
+      {music && <Audio src={staticFile(music)} volume={(f) => musicVol * (loop ? clamp((tm.duration - f / fps) / 0.3) : clamp((tm.duration - 0.2 - f / fps) / 1.0))} />}
       {cuts.map((k) => <Sfx key={'cut' + k} name="whoosh" at={k - 0.17} vol={0.4} />)}
       {sfx.map(([name, at, vol], i) => <Sfx key={i} name={name} at={at} vol={vol ?? 0.4} />)}
     </AbsoluteFill>

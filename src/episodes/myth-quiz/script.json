@@ -1,0 +1,135 @@
+[
+ {
+  "id": "s1",
+  "format": "quiz",
+  "text": "One of these is fake.",
+  "gap": 0.15,
+  "aside": true,
+  "screen": [
+   "header: one of these is fake"
+  ],
+  "tail": 0.9
+ },
+ {
+  "id": "s2",
+  "text": "Sharks are older than trees, or snakes are older than dinosaurs.",
+  "gap": 3.25,
+  "countdown": true,
+  "facts": [
+   "claim: sharks are older than trees",
+   "claim: snakes are older than dinosaurs"
+  ],
+  "screen": [
+   "card: sharks are older than trees",
+   "card: snakes are older than dinosaurs"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "The snake one is fake.",
+  "gap": 0.15,
+  "facts": [
+   "snakes are not older than dinosaurs"
+  ],
+  "screen": [
+   "note: first snakes 167M years ago"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Dinosaurs got there first.",
+  "gap": 0.2,
+  "facts": [
+   "dinosaurs came before snakes"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s5",
+  "text": "Sharks really are older.",
+  "gap": 0.3,
+  "facts": [
+   "sharks are older than trees"
+  ],
+  "screen": [
+   "proof: sharks 400M+ years, trees 385M"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Jellyfish have hearts in their tentacles or starfish have eyes on their arms.",
+  "gap": 3.25,
+  "countdown": true,
+  "facts": [
+   "claim: jellyfish have hearts in their tentacles",
+   "claim: starfish have eyes on their arms"
+  ],
+  "screen": [
+   "card: jellyfish have hearts in their tentacles",
+   "card: starfish have eyes on their arms"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Jellyfish don't even have a heart.",
+  "gap": 0.2,
+  "facts": [
+   "jellyfish have no heart"
+  ],
+  "screen": [
+   "note: no heart, no brain"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Each arm has a tiny eye.",
+  "gap": 0.3,
+  "facts": [
+   "starfish have an eye at the tip of each arm",
+   "the eye is tiny"
+  ],
+  "screen": [
+   "proof: one eye at every arm tip"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Some turtles breathe through their butts, or lizards breathe through their tails.",
+  "gap": 3.25,
+  "countdown": true,
+  "facts": [
+   "claim: some turtles breathe through their butts",
+   "claim: lizards breathe through their tails"
+  ],
+  "screen": [
+   "card: some turtles breathe through their butts",
+   "card: lizards breathe through their tails"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Lizards only have lungs.",
+  "gap": 0.15,
+  "facts": [
+   "lizards breathe with lungs"
+  ],
+  "screen": []
+ },
+ {
+  "id": "s11",
+  "text": "The butt turtle is real.",
+  "gap": 0.3,
+  "facts": [
+   "some turtles breathe through their rear end"
+  ],
+  "screen": [
+   "proof: Fitzroy River turtle, Australia"
+  ]
+ },
+ {
+  "id": "s12",
+  "text": "Leave your score in the comments. I got one.",
+  "aside": true,
+  "gap": 0
+ }
+]

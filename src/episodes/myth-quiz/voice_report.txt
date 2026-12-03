@@ -1,0 +1,67 @@
+voice am_puck  speed 1.1  duration 34.43s  words 84  (152 words/min)
+
+s1     0.35   1.34  One of these is fake.
+s2     1.49   4.62  Sharks are older than trees, or snakes are older than dinosaurs.
+s3     7.87   8.91  The snake one is fake.
+s4     9.06  10.37  Dinosaurs got there first.
+s5    10.57  11.66  Sharks really are older.
+s6    11.96  15.85  Jellyfish have hearts in their tentacles or starfish have eyes on their arms.
+s7    19.10  20.66  Jellyfish don't even have a heart.
+s8    20.86  22.09  Each arm has a tiny eye.
+s9    22.39  25.63  Some turtles breathe through their butts, or lizards breathe through their tails.
+s10   28.88  30.03  Lizards only have lungs.
+s11   30.18  31.30  The butt turtle is real.
+s12   31.60  33.53  Leave your score in the comments. I got one.
+
+[s1] One of these is fake.
+    phonemes  : wˈʌn ʌv ðiːz ɪz fˈeɪk.
+    heard back: One of these is fake.
+
+[s2] Sharks are older than trees, or snakes are older than dinosaurs.
+    phonemes  : ʃˈɑːɹks ɑːɹ ˈoʊldɚ ðɐn tɹˈiːz,
+    phonemes  : ɔːɹ snˈeɪks ɑːɹ ˈoʊldɚ ðɐn dˈaɪnəsˌɔːɹz.
+    heard back: Sharks are older than trees, or snakes are older than dinosaurs.
+
+[s3] The snake one is fake.
+    phonemes  : ðə snˈeɪk wˈʌn ɪz fˈeɪk.
+    heard back: The snake one is fake.
+
+[s4] Dinosaurs got there first.
+    phonemes  : dˈaɪnəsˌɔːɹz ɡɑːt ðɛɹ fˈɜːst.
+    heard back: Dinosaurs got there first.
+
+[s5] Sharks really are older.
+    phonemes  : ʃˈɑːɹks ɹˈiəli ɑːɹ ˈoʊldɚ.
+    heard back: Sharks really are older.
+
+[s6] Jellyfish have hearts in their tentacles or starfish have eyes on their arms.
+    phonemes  : dʒˈɛlɪfɪʃ hæv hˈɑːɹts ɪn ðɛɹ tˈɛntəkəlz ɔːɹ stˈɑːɹfɪʃ hæv ˈaɪz ˌɔn ðɛɹ ˈɑːɹmz.
+    heard back: Jellyfish have hearts in their tentacles or starfish have eyes on their arms.
+
+[s7] Jellyfish don't even have a heart.
+    phonemes  : dʒˈɛlɪfɪʃ dˈoʊnt ˈiːvən hæv ɐ hˈɑːɹt.
+    heard back: Jellyfish don't even have a heart.
+
+[s8] Each arm has a tiny eye.
+    phonemes  : ˈiːtʃ ˈɑːɹm hɐz ɐ tˈaɪni ˈaɪ.
+    heard back: Each arm has a tiny eye.
+
+[s9] Some turtles breathe through their butts, or lizards breathe through their tails.
+    phonemes  : sˌʌm tˈɜːɾəlz bɹˈiːð θɹuː ðɛɹ bˈʌts,
+    phonemes  : ɔːɹ lˈɪzɚdz bɹˈiːð θɹuː ðɛɹ tˈeɪlz.
+    heard back: Some turtles breathe through their butts, or lizards breathe through their tails.
+
+[s10] Lizards only have lungs.
+    phonemes  : lˈɪzɚdz ˈoʊnli hæv lˈʌŋz.
+    heard back: Lizards only have lungs.
+
+[s11] The butt turtle is real.
+    phonemes  : ðə bˈʌt tˈɜːɾəl ɪz ɹˈiːəl.
+    heard back: The butt turtle is real.
+
+[s12] Leave your score in the comments. I got one.
+    phonemes  : lˈiːv jʊɹ skˈɔːɹ ɪnðə kˈɑːmɛnts. aɪ ɡˈɑːt wˌʌn.
+    heard back: Leave your score in the comments, I got one. //
+    !! WARNING: the listener heard a pause (comma) that is not in the script
+
+WARNINGS: 1

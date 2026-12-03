@@ -25,6 +25,7 @@ CLAUSE_GAP = 0.11; PAUSE_WARN = 0.16
 ep = sys.argv[1]; voice = sys.argv[2] if len(sys.argv) > 2 else 'am_puck'; speed = float(sys.argv[3]) if len(sys.argv) > 3 else 1.1
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 script = json.load(open(f'{root}/src/episodes/{ep}/script.json'))
+TAIL = float(script[0].get('tail', TAIL))   # a quiz that loops ends soon after its last word ("tail" on the first item)
 lexicon = json.load(open(f'{root}/tools/lexicon.json'))
 SAME = {b: a_ for a_, b in lexicon.pop('_same_sound', [])}   # spellings the listener uses for a name that is pronounced correctly
 k = Kokoro(f'{MODEL_DIR}/kokoro-v1.0.onnx', f'{MODEL_DIR}/voices-v1.0.bin')

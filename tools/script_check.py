@@ -30,6 +30,11 @@ FORMAT = script[0].get('format', 'news')
 if FORMAT == 'explainer': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 12, 6, 2
 if FORMAT == 'story': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 16, 6, 2
 if FORMAT == 'list': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
+# quiz ("one of these is fake", added Dec 3, 2026 by myth-quiz): rounds of two claims, a silent countdown after each pair
+# (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
+QUIZ = FORMAT == 'quiz'
+if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
+MACHINE = [(r'[\u2014\u2013]|\s-\s|--', 'a dash'), (r'\.\.\.|\u2026', 'an ellipsis'), (r';', 'a semicolon'), (r':', 'a colon set-up')]
 fails, warns, rows = [], [], []
 words = letters = spoken = screen = asides = 0
 gaps = 0.0
@@ -50,17 +55,26 @@ for s in script:
     if len(sc) > 2: warns.append(f"{s['id']}: {len(sc)} screen facts on one sentence. Nobody can read that many; 2 at most.")
     for b in BANNED:
         if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
+    if QUIZ:   # text that reads machine-written (GUIDE 2c rules, applied to the quiz script and its screen text)
+        for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
+            for pat, what in MACHINE:
+                if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
+        if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
 
 est = letters / CPS + PAUSE * len(script) + TAIL   # within about 2 s on nvidia, iran and rename-ai
+if QUIZ: est = letters / CPS + gaps + 0.35 + TAIL      # the countdowns are real silent time
 last = script[-1]['text'].lower()
-if 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
+if QUIZ:
+    if 'comment' not in last: fails.append('last line of a quiz should invite a comment with the score.')
+    if sum(1 for x in script if x.get('countdown')) < 3: fails.append('a quiz needs three rounds (three sentences with "countdown": true).')
+elif 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
 if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} or more.')
 if screen < SCREEN_MIN: fails.append(f'{screen} screen-only facts; need {SCREEN_MIN} or more.')
 if asides > ASIDES_MAX: fails.append(f'{asides} aside lines; {ASIDES_MAX} at most, sign-off included.')
 if not WORDS[0] <= words <= WORDS[1]: warns.append(f'{words} words; target {WORDS[0]} to {WORDS[1]}.')
 if est > LEN_MAX[1]: fails.append(f'estimated {est:.1f} s; over {LEN_MAX[1]} s. Cut words or merge two sentences; do not speed the voice past 1.15.')
-elif est < LEN_MAX[0] - 3: warns.append(f'estimated {est:.1f} s; there is room for more facts.')
+elif est < LEN_MAX[0] - (0 if QUIZ else 3): warns.append(f'estimated {est:.1f} s; there is room for more facts.')
 
 print('\n'.join(rows))
 print(f"\n{ep} ({FORMAT}): {len(script)} sentences, {words} words, {letters} letters, {spoken} spoken facts, {screen} screen-only facts, "

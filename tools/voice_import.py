@@ -17,6 +17,7 @@ FPS = 30; LEAD = 0.35; TAIL = 2.7
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ep = sys.argv[1]
 script = json.load(open(f'{root}/src/episodes/{ep}/script.json'))
+TAIL = float(script[0].get('tail', TAIL))   # a quiz that loops ends soon after its last word
 lex = json.load(open(f'{root}/tools/lexicon.json')); SAME = {b: a for a, b in lex.pop('_same_sound', [])}
 if sys.argv[2] == '--text':
     print(' '.join(s.get('say', s['text']) for s in script)); sys.exit()
