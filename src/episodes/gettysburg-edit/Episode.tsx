@@ -121,9 +121,15 @@ const Manuscript = () => (
   </div>
 );
 
+/** Ground mist rolling across the field in the lead-in (drawn shapes over the photo). */
+const Mist = (t: number) => (<g>
+  <defs><filter id="mistBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={40} /></filter></defs>
+  {[[-300, 1180, 480, 0.45], [200, 1320, 560, 0.4], [-700, 1450, 640, 0.42], [500, 1060, 420, 0.32], [-1100, 1250, 520, 0.4]].map(([x, y, w, o], i) => <ellipse key={i} cx={x + t * (130 + i * 25)} cy={y} rx={w} ry={w * 0.22} fill="#dcd8cf" opacity={o} filter="url(#mistBlur)" />)}
+</g>);
+
 const SHOTS: SceneShot[] = [
   // lead-in: letterbox, cold, slow
-  {a: N(0), b: N(4), src: M('dusk_fence.jpg'), look: 'grayscale(0.5) sepia(0.25) contrast(1.12) brightness(0.86)', from: [1.04, -3, 1], to: [1.34, 5, -2], ease: 'lin', fit: '38% 50%'},
+  {a: N(0), b: N(4), src: M('dusk_fence.jpg'), over: Mist, look: 'grayscale(0.5) sepia(0.25) contrast(1.12) brightness(0.86)', from: [1.04, -3, 1], to: [1.34, 5, -2], ease: 'lin', fit: '38% 50%'},
   {a: N(4), b: N(8), src: M('map_1863.jpg'), inT: 'fade', look: SEPIA, from: [1.02, 0, 0], to: [2.3, 0, 0], ease: 'in', focus: [60, 40], rgb: [N(7), N(7.5)]},
   // the drop: a day every two beats
   {a: N(8), b: N(10), src: M('map_day1.jpg'), look: MAPLOOK, over: Day1, inT: 'zoom', from: [1.4, 0, 0], to: [1.12, 0, 0], ease: 'out', focus: [48, 32], punches: [[N(9.5), 1.26]]},
