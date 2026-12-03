@@ -1,0 +1,340 @@
+{
+ "format": "edit",
+ "title": "4k edit battle of gettysburg",
+ "cards": [
+  {
+   "beats": [
+    0,
+    4
+   ],
+   "media": "dusk_fence.jpg",
+   "text": [
+    "Gettysburg",
+    "Pennsylvania"
+   ],
+   "at": [
+    0.5,
+    1.5
+   ],
+   "tag": "July 1, 1863",
+   "source": "https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm"
+  },
+  {
+   "beats": [
+    4,
+    8
+   ],
+   "media": "map_1863.jpg",
+   "text": [
+    "Three days",
+    "About 165,000 soldiers"
+   ],
+   "at": [
+    4.5,
+    6
+   ],
+   "source": "https://www.battlefields.org/learn/civil-war/battles/gettysburg (forces engaged 165,620); https://www.britannica.com/event/Battle-of-Gettysburg"
+  },
+  {
+   "beats": [
+    8,
+    10
+   ],
+   "media": "map_day1.jpg",
+   "text": [
+    "The Union falls back"
+   ],
+   "at": [
+    8.25
+   ],
+   "tag": "July 1",
+   "source": "https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm (driven back to Cemetery Hill); https://www.battlefields.org/learn/civil-war/battles/gettysburg"
+  },
+  {
+   "beats": [
+    10,
+    12
+   ],
+   "media": "map_day2.jpg",
+   "text": [
+    "Little Round Top"
+   ],
+   "at": [
+    10.25
+   ],
+   "tag": "July 2",
+   "source": "https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm; https://www.britannica.com/event/Battle-of-Gettysburg"
+  },
+  {
+   "beats": [
+    12,
+    14
+   ],
+   "media": null,
+   "text": [
+    "The line holds"
+   ],
+   "at": [
+    12.25
+   ],
+   "source": "https://www.battlefields.org/learn/civil-war/battles/gettysburg (Union defenders held strong positions at nightfall); https://www.britannica.com/event/Battle-of-Gettysburg (Warren put reserves on Little Round Top)"
+  },
+  {
+   "beats": [
+    14,
+    16
+   ],
+   "media": null,
+   "text": [
+    "Two-hour bombardment"
+   ],
+   "at": [
+    14
+   ],
+   "tag": "July 3",
+   "source": "https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm (two-hour bombardment); https://www.britannica.com/event/Battle-of-Gettysburg (began shortly after 1 pm)"
+  },
+  {
+   "beats": [
+    16,
+    18
+   ],
+   "media": null,
+   "text": [
+    "Pickett's Charge"
+   ],
+   "at": [
+    16
+   ],
+   "source": "https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm; https://www.battlefields.org/learn/civil-war/battles/gettysburg"
+  },
+  {
+   "beats": [
+    18,
+    20
+   ],
+   "media": "map_day3.jpg",
+   "text": [
+    "About 12,500 men"
+   ],
+   "at": [
+    18.25
+   ],
+   "tag": "Across open fields",
+   "source": "https://www.battlefields.org/learn/civil-war/battles/gettysburg (about 12,500; NPS says some 12,000, Britannica about 15,000)"
+  },
+  {
+   "beats": [
+    20,
+    22
+   ],
+   "media": null,
+   "text": [
+    "Nearly 60% casualties"
+   ],
+   "at": [
+    20
+   ],
+   "source": "https://www.battlefields.org/learn/civil-war/battles/gettysburg (casualties approached 60 percent)"
+  },
+  {
+   "beats": [
+    22,
+    24
+   ],
+   "media": "cannon_wall.jpg",
+   "text": [
+    "About 51,000"
+   ],
+   "at": [
+    22.25
+   ],
+   "tag": "Casualties in 3 days",
+   "source": "https://www.battlefields.org/learn/civil-war/battles/gettysburg (51,112 est.); https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm (over 51,000); https://www.britannica.com/event/Battle-of-Gettysburg"
+  },
+  {
+   "beats": [
+    24,
+    26
+   ],
+   "media": "lrt_view.jpg",
+   "text": [
+    "The turning point"
+   ],
+   "at": [
+    24.25
+   ],
+   "tag": "July 4 · Lee retreats",
+   "source": "https://www.battlefields.org/learn/civil-war/battles/gettysburg (the turning point of the Civil War); https://www.britannica.com/event/Battle-of-Gettysburg; https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm (Lee began his retreat on July 4)"
+  },
+  {
+   "beats": [
+    26,
+    28
+   ],
+   "media": null,
+   "text": [
+    "Gettysburg Address"
+   ],
+   "at": [
+    26.25
+   ],
+   "tag": "Nov 19, 1863 · Lincoln",
+   "source": "https://www.loc.gov/item/prn-13-188/nicolay-copy-of-gettysburg-address/2013-10-24/; https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm"
+  },
+  {
+   "beats": [
+    28,
+    31
+   ],
+   "media": [
+    "address_p2.jpg",
+    "address_p3.jpg"
+   ],
+   "text": [
+    "“a new birth of freedom”"
+   ],
+   "at": [
+    28
+   ],
+   "tag": "Abraham Lincoln",
+   "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html; https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm"
+  },
+  {
+   "beats": [
+    31,
+    34
+   ],
+   "media": null,
+   "text": [],
+   "source": "",
+   "end": true
+  }
+ ],
+ "media": [
+  {
+   "file": "dusk_fence.jpg",
+   "title": "Battlefield sunset.jpg",
+   "author": "Emilyk",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/?curid=29388808",
+   "people": false,
+   "note": "rail fence on the Gettysburg battlefield at dusk"
+  },
+  {
+   "file": "map_1863.jpg",
+   "title": "Map of the battle field of Gettysburg, July 1st, 2nd, 3rd 1863 LOC lva0000068.jpg",
+   "author": "John B. Bachelder, 1876 (Library of Congress)",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=69253212",
+   "people": false,
+   "note": "War Department survey map, first day sheet, published 1876"
+  },
+  {
+   "file": "map_day1.jpg",
+   "title": "Gettysburg Battle Map Day1.jpg",
+   "author": "Hal Jespersen",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=428342",
+   "people": false,
+   "note": "released into the public domain by the author; arrows drawn over it in the episode"
+  },
+  {
+   "file": "map_day2.jpg",
+   "title": "Gettysburg Battle Map Day2.jpg",
+   "author": "Hal Jespersen",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=428360",
+   "people": false
+  },
+  {
+   "file": "map_day3.jpg",
+   "title": "Gettysburg Battle Map Day3.jpg",
+   "author": "Hal Jespersen",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=428363",
+   "people": false
+  },
+  {
+   "file": "cannon_wall.jpg",
+   "title": "Field of Pickett's Charge 101215.jpg",
+   "author": "Wilson44691",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/?curid=44206881",
+   "people": false,
+   "note": "a gun at the stone wall on Cemetery Ridge, looking across the field of Pickett's Charge"
+  },
+  {
+   "file": "lrt_view.jpg",
+   "title": "View From Little Round Top 2025.jpg",
+   "author": "Jdm.rit",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/?curid=162795134",
+   "people": false
+  },
+  {
+   "file": "address_p2.jpg",
+   "title": "Blisscopy-2.jpg",
+   "author": "Abraham Lincoln (Bliss copy, written 1864)",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=960282",
+   "people": false,
+   "note": "page 2 of the Bliss copy of the Gettysburg Address in Lincoln's hand; shows \"a new birth of freedom\""
+  },
+  {
+   "file": "address_p3.jpg",
+   "title": "Blisscopy-3.jpg",
+   "author": "Abraham Lincoln (Bliss copy, written 1864)",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/?curid=960299",
+   "people": false,
+   "note": "page 3 of the Bliss copy, shown under page 2"
+  }
+ ],
+ "beats": [
+  0.049,
+  0.68,
+  1.312,
+  1.943,
+  2.575,
+  3.206,
+  3.838,
+  4.469,
+  5.1,
+  5.732,
+  6.363,
+  6.995,
+  7.626,
+  8.258,
+  8.889,
+  9.521,
+  10.152,
+  10.783,
+  11.415,
+  12.046,
+  12.678,
+  13.309,
+  13.941,
+  14.572,
+  15.204,
+  15.835,
+  16.466,
+  17.098,
+  17.729,
+  18.361,
+  18.992,
+  19.624,
+  20.255,
+  20.886,
+  21.518
+ ],
+ "bpm": 95.0,
+ "drop_beat": 8,
+ "music": {
+  "title": "Undaunted",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64735397",
+  "note": "103.6 s to 125.3 s of the track, faded out over the last 1.4 s; lift on beat 8 (5.1 s)"
+ }
+}
