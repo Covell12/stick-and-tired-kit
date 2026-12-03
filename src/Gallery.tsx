@@ -11,6 +11,7 @@ import {AltitudeSky, AltRuler, CashStack, Ground, Landmark, makeView, SpaceLine}
 const SV = makeView(110000);
 import {Rooftop} from './kit/rooftop';
 import {Ridge} from './kit/battlefield';
+import {BackroomsPreview} from './kit/backrooms';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -26,6 +27,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   const sets: [string, React.ReactNode][] = [['Street', <Street t={1} scroll={300} />], ['Newsroom', <Newsroom t={1} />], ['Boardroom', <Boardroom t={1} />], ['Capitol', <Capitol t={1} />], ['PressRoom', <PressRoom t={1} />], ['TradingFloor', <TradingFloor t={1} />], ['ServerRoom', <ServerRoom t={1} />], ['LaunchPad', <LaunchPad t={1} />], ['Mono + Newsroom', <Mono><Newsroom t={1} /></Mono>], ['Painted Meadow', <Painted><Meadow t={1} /></Painted>], ['Painted NightHill', <Painted><NightHill t={1} /></Painted>], ['Chalkboard', <Chalkboard t={1} />], ['Airport', <Airport t={1} />], ['Cleanroom', <Cleanroom t={1} />], ['AltitudeSky', <g><AltitudeSky t={1} v={SV} /><Landmark v={SV} x={700} h={8849} kind="peak" t={1} /><Ground v={SV} /><AltRuler v={SV} /><SpaceLine v={SV} t={1} /><CashStack v={SV} x={300} h={17483} label="Facebook" sub="2012" /><CashStack v={SV} x={700} h={88840} label="Anthropic" sub="2026" /></g>], ['Parliament', <Parliament t={1} seats={[[53, '#3b82f6'], [19, '#9aa3ad'], [48, '#f59e0b']]} />], ['OldFilm + WheatField', <OldFilm t={1}><Painted><WheatField t={1} /></Painted></OldFilm>], ['Rays', <Rays t={1} color="#ffd75e" color2="#ffe487" />]];
   sets.splice(sets.length - 1, 0, ['Rooftop', <Rooftop t={1} />]);   // added by fight-edit (src/kit/rooftop.tsx)
   sets.splice(sets.length - 1, 0, ['Ridge', <Ridge t={1} />]);   // added by gettysburg-edit (src/kit/battlefield.tsx)
+  sets.splice(sets.length - 1, 0, ['Backrooms', <BackroomsPreview t={1} />]);   // added by backrooms-loop (src/kit/backrooms.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
