@@ -173,6 +173,25 @@ Engine for stickman edits: `src/kit/EditStick.tsx` (reference `gettysburg-edit`)
 
 **Real people are played in costume (owner, Dec 2, 2026).** Whenever a stickman plays a real person, in any format, dress him as that person dresses: `<Stickman outfit={OUTFITS.huang} />` (leather jacket for Jensen Huang, grey henley for Sam Altman, navy suit and long red tie for Trump). Presets live in `src/kit/outfits.tsx`; add one for every new person with the clothes they are known for (top, colours, tie, trousers, shoes, plain cap, glasses) and check `docs/outfits.jpg` (`python3 tools/gallery.py`). Clothes and accessories only: the face stays the stickman's face, with no drawn likeness, hair, beards or exaggerated features, no slogans on caps, and the person is named on screen. In costume the host's blue hat and bow tie come off.
 
+**What the numbers say (Studio, read Dec 3, 2026, all 21 Shorts; "stayed" = viewed vs swiped away):**
+
+| Short | Format | Views | Stayed | Likes | Subs |
+|---|---|---|---|---|---|
+| 3 animals that sleep less than you | narrated, evergreen list | 1.1K | 61.3% | 23 | +2 |
+| Both sides say they won the Iran war | narrated news | 598 | 57.4% | 15 | 0 |
+| How your phone chip was made from sand | narrated explainer | 1.0K | 53.5% | 23 | +3 |
+| How an AI can answer a question it can't read | narrated explainer | 684 | 52.8% | 2 | 0 |
+| One router install grounded 18,000 US flights | narrated news | 665 | 50.2% | 13 | 0 |
+| biggest ipos ever (scale edit) | drawn edit | 1.5K | 49.3% | 9 | 0 |
+| 4k edit Jensen Huang | photo edit | 1.1K | 46.6% | 8 | +1 |
+| 4k iran war trump edit | photo edit | 987 | 41.0% | 6 | 0 |
+| Trump's Superintelligence 4k Edit | photo edit | 1.1K | 35.3% | 6 | +1 |
+| 4k anthropic ipo edit | photo edit | 947 | 25.4% | 2 | +2 |
+| the battle of gettysburg as an edit | stickman edit | 698 | 21.5% | 4 | 0 |
+| sam altman vs dario amodei (fight) | stickman edit | 630 | 12.3% | 2 | 0 |
+
+Lessons: almost every Short gets its first push from the Shorts feed (97% of the IPO edit's views), so the first second decides everything. Edits win raw reach (about 1K each) but lose people; narrated, evergreen "how/why/list" Shorts keep people longest and earn the likes and subscribers. The two stickman edits had the worst hold: an abstract or slow opening (letterbox, eyes, a map) loses a viewer who doesn't yet know what he is watching. Open on the payoff or the question. Audience: mostly male, 13 to 17, 99% new viewers.
+
 **Owner's standing rules for edits (Dec 1, 2026):** use popular Shorts-library songs (he adds them in the app; Claude cuts to the song's BPM and sends the file plus a beat guide from `tools/beat_guide.py <ep>`); before starting, ask him for photos or clips of the people in the story; on-screen text must not sound machine-written (short, plain, the way a person would caption it); each new edit should move faster and hit harder than the last, with a signature move of its own (the camera-click punch-ins on a face were his favourite). Published BPMs for phonk tracks disagree, so ask for a short screen recording of the song section and measure it (`tools/edit_beats.py --scan`) when possible. Engine for data-only episodes: `src/kit/EditRun.tsx` (reference `super-edit`, `ipo-edit`, `iran-edit`). A drawn edit with its own scenes (`ipo-scale`) uses `EditShort` directly and the exported `Serif` and `SerifTag` from `EditRun`, so its lettering matches.
 
 **Music:** two ways. (a) A song from the YouTube Shorts library (owner's choice, as with "Rather Be" on `nvidia-edit2`): it cannot be put in the file. Cut the edit to the song's BPM on a fixed grid (`beats` = n × 60/BPM), drop on a 4-bar line (beat 16), set `music.added_in` to `youtube_app`, render with `LUFS=-20 bash tools/render.sh <ep>` so the sound effects sit under the song, mix a beat-guide copy with the tick recording on every beat, and send both files to the owner. He uploads from his phone (+ → Create a Short → upload → Add sound), so Claude does not upload these. Library music is for non-commercial use. (b) A CC BY track in the file: Kevin MacLeod's tracks on Wikimedia Commons are CC BY 3.0 (credit "Kevin MacLeod (incompetech.com)"). Pick 120 to 130 BPM with a clear drop. YouTube may still claim a well-known track; that only routes ads, it does not block the video.
