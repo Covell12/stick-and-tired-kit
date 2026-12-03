@@ -1,0 +1,134 @@
+[
+ {
+  "id": "s1",
+  "format": "list",
+  "text": "I'm falling to the deepest spot humans ever reached, and it's not the ocean.",
+  "gap": 0.2,
+  "facts": [
+   "deepest point people ever reached",
+   "the deepest point is not in the ocean"
+  ],
+  "screen": [
+   "label: how deep humans have actually gone"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "The deepest pool, in Dubai, is sixty metres.",
+  "gap": 0.15,
+  "facts": [
+   "deepest swimming pool",
+   "Dubai",
+   "60 m"
+  ],
+  "screen": [
+   "marker: Deep Dive Dubai, opened 2021"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "The deepest scuba dive hit three hundred thirty two metres.",
+  "gap": 0.15,
+  "facts": [
+   "deepest scuba dive",
+   "332 m"
+  ],
+  "screen": [
+   "marker: Red Sea, 2014",
+   "chip: 15 hours back up"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "A sperm whale was recorded past two kilometres on one breath.",
+  "gap": 0.15,
+  "facts": [
+   "sperm whale",
+   "deeper than 2 km",
+   "on a single breath"
+  ],
+  "screen": [
+   "marker: 2,250 m"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "The Titanic lies at about three point eight kilometres.",
+  "gap": 0.15,
+  "facts": [
+   "Titanic wreck",
+   "about 3.8 km"
+  ],
+  "screen": [
+   "marker: 3,800 m, found 1985"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "The deepest mine, in South Africa, goes four kilometres down.",
+  "gap": 0.15,
+  "facts": [
+   "deepest mine",
+   "South Africa",
+   "4 km"
+  ],
+  "screen": [
+   "marker: Mponeng gold mine",
+   "chip: rock at 66 °C"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "The bottom of the ocean, the Challenger Deep, is almost eleven kilometres.",
+  "gap": 0.3,
+  "facts": [
+   "Challenger Deep is the deepest point of the ocean",
+   "almost 11 km"
+  ],
+  "screen": [
+   "marker: 10,935 m, Mariana Trench"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "The Soviets drilled deeper, over twelve kilometres into rock.",
+  "gap": 0.15,
+  "facts": [
+   "Soviet drilling project",
+   "deeper than the ocean floor",
+   "over 12 km"
+  ],
+  "screen": [
+   "marker: Kola Superdeep Borehole",
+   "marker: Soviet Union, 1989"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "The rock down there hit a hundred and eighty degrees.",
+  "gap": 0.15,
+  "facts": [
+   "rock temperature 180 °C"
+  ],
+  "screen": [
+   "chip: 1970 to 1989",
+   "chip: 180 °C"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "And the hole is twenty three centimetres wide.",
+  "gap": 0.2,
+  "facts": [
+   "23 cm wide"
+  ],
+  "screen": [
+   "chip: 9 inches"
+  ]
+ },
+ {
+  "id": "s12",
+  "text": "I'm going to go lie down before I fall in again.",
+  "aside": true
+ }
+]

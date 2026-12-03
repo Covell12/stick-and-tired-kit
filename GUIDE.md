@@ -293,6 +293,7 @@ Set log (add a row per episode):
 | ipo-scale (scale edit) | dusk street to black space, notes the only green, grain | AltitudeSky + Ground (whole edit) | `AltitudeSky` in `scale.tsx` (sky darkens with altitude, stars above 25 km, clouds, horizon glow), plus `CashStack`, `Landmark`, `Lamppost` |
 | fight-edit (stickman edit) | night ink, cold grey lead-in, washed-out blue slow motion | Rooftop | `Rooftop`, plus the fight kit (`fight.tsx`) |
 | gettysburg-edit (stickman edit) | old film over painted sets; maps and photos in sepia | Ridge (`hill`, `field`, `wall`), plus photos and maps | `Ridge` (painted battlefield: stone wall and copse, rocky hill, open field), with `Smoke`, `Cannon`, `Musket`, `MapArrow` |
+| deep-countdown (list) | full colour ink cross-section: sea darkening with depth, rock cliff, true-scale ground at the end | DepthWorld (whole dive), HoleClose, Rays outro | `DepthWorld` in `depth.tsx` (falling camera from 6 m to 12 km, strata, specks that streak with speed, sea floor, borehole with heat), plus `HoleClose`, `DepthCounter`, `DepthMark`, `DepthRuler` and icons |
 
 **Motion** (owner, Nov 30, 2026: "more dynamics")
 
@@ -396,12 +397,17 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `Mono` | wrapper, not a set | `<Mono amount contrast tint tintOpacity>` draws the set inside it in black and white; coloured content goes after it |
 | `Rays` | whole frame | plain backdrop for end cards |
 | `AltitudeSky` + `Ground` (scale.tsx) | sky above the ground line y 1240 | dusk sky by altitude for scale edits; takes a `View` from `makeView(H)` instead of a fixed layout (added by ipo-scale) |
+| `DepthWorld` (depth.tsx) | screen space; labels x 120-930, host x 200-460 | cross-section below sea level for depth countdowns: sea on the left, rock cliff from x 840, sea floor at `floor`; takes a `DView` from `viewAt(t, keys)` (depth and px-per-metre in log space); `hole` draws a borehole with heat glow (added by deep-countdown) |
 
 **Scale** — `src/kit/scale.tsx` (added Dec 2, 2026 by ipo-scale; header comment lists everything)
 - `makeView(H)`: H metres fit between the ground line (y 1240) and y 200; `v.y(metres)` gives the screen y, `v.k` px per metre. `zoomAt(t, [[time, H, ease], ...])` interpolates H in log space, so a zoom from 3 m to 100 km feels steady.
 - `stackHeight(usd)` / `stackValue(m)`: one stack of $100 notes (0.0043 in each). `CashStack v x h hot value label sub`: the stack, bands that re-space themselves at every zoom, a glow when `hot`, a value on top and a name under it.
 - `AltitudeSky`, `Ground`, `Lamppost` (4.5 m), `Landmark kind='tower'|'peak'` (true height, label while readable), `AltRuler` (altitude ticks), `SpaceLine` (100 km).
 - `RollSerif`, `fmtLike(text, x)`: a number that rolls and lands exactly on the text from edit.json. `Whip`: slides or zooms a scene with motion blur on a cut. `FlashAt`. The host goes in at true size: `scale = 1.8 * v.k / 416`.
+
+**Depth** — `src/kit/depth.tsx` (added Dec 3, 2026 by deep-countdown; header comment lists everything)
+- `viewAt(t, [[time, depth, pxPerMetre, ease], ...])` is the falling camera; ease `stop` speeds up and brakes hard into a marker. Key a slow creep between the arrival and the next leg so the stops are not still (the counter keeps telling the truth: it is the depth at the reference line).
+- `DepthMark` (line, label cluster, small `tag` for pull-backs), `DepthCounter` (metres with feet under it), `DepthRuler`, icons `PoolIcon`, `ScubaIcon`, `SpermWhale`, `WreckIcon`, `MineCart`, `DrillBit`, `Torch` (for `handB`), and `HoleClose` (ground at true scale, k px per metre; the host at true size is `scale = 1.8 * k / 416`).
 
 **Props** — `src/kit/props.tsx`
 - Text: `Txt`, `BigWord` (sticker headline), `Pill` (label), `Stamp` + `slam()` (stamp hitting paper), `SpeechBubble`
@@ -548,6 +554,7 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 - **gettysburg-edit, the first stickman edit (Dec 2).** What worked: real maps with our own arrows drawn over them, then stickmen in our own painted set, gave both the facts and the motion; a dark blurred pad (`extra`) behind white serif text made it readable on bright maps and on a cream manuscript. What went wrong first: (1) the drawn scenes inside `OldFilm` came out low-contrast (sky, ground and smoke all the same sepia brown); give the set a light sky and a dark ground before the sepia, and keep `haze` at 0.35 or less; (2) big smoke puffs at the muzzle hid the guns: put smoke ahead of the muzzle and keep it near 100 px; (3) an RGB hit on a smoky scene smeared it into mush, so no RGB hits on smoke; (4) the stickman's default smile looked wrong in a battle: pass `smile: 0` and `brow: -1` for soldiers; (5) map text placed over the place being named (Little Round Top) covered it; put the words on the side of the frame away from the arrow's target; (6) a landscape manuscript scan cropped by `cover` either cut the line or left black under it; stacking the pages by hand (`html`) put the line mid-frame. Respect on a story with deaths: the casualty number sits over an empty field with no pulses, shake or comic sounds, and the attackers fade into the smoke rather than being shown hit.
 - **`motion_check.py` and slow lead-ins.** On gettysburg-edit the 2.5 s letterboxed lead-in (a dark, soft photo with a 1.04 to 1.34 push, a pan and drawn mist) still measured as 'still' from 1.1 to 2.5 s, because the check counts pixels that change by more than 24 levels in 0.1 s, and a slow push on a dim, low-contrast photo stays under that. The rest of the edit averaged 17% (target 9%). For an edit, either accept that lead-in as the intended slow start or open on a brighter, sharper picture.
+- **deep-countdown (Dec 3), the first depth countdown.** (1) A log zoom that keeps the surface on screen at every stop reads as "not falling": choose each stop's px-per-metre so the previous marker has just left the top of the frame. (2) Camera punch-ins cut off a counter that sits at the top of the frame; on a screen-space counter, use shake, a counter swell and a pop instead. (3) Full stops at each marker measured 1 to 2% motion; a slow creep past the marker, a camera float, a swept torch beam and a whale swimming across took the whole episode from 6.5% to 9.2%. (4) A `recoil` moves `px` for good: put him back with the next key, or he drifts to the edge by the end.
 - **Commons thumbnails come in fixed widths.** Asking `iiurlwidth=1600` returned 1920-wide files. A pack of 68 candidates was 74 MB (some maps are huge PNGs); fine for staging, but pick the files before building the pack next time if the connection is slow.
 
 ## 11. Roadmap (open items)
