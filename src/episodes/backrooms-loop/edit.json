@@ -1,0 +1,244 @@
+{
+ "format": "loop",
+ "kind": "stickman-loop",
+ "title": "stuck in the backrooms (loop)",
+ "note": "Seamless loop with no voice and no end card: the last frame (674) is drawn from the same inputs as frame 0. 'beats' here are scene times in seconds, listed so tools/sheet.py takes contact-sheet frames from every scene; they are not a music grid.",
+ "frames": 675,
+ "music": {
+  "file": "music.wav",
+  "title": "Impact Prelude",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64742333",
+  "section": "30.0 s to 52.5 s of the track; last 0.6 s crossfaded into the 0.6 s before 30.0 s so the audio loops",
+  "credit": "\"Impact Prelude\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0, https://creativecommons.org/licenses/by/3.0/"
+ },
+ "sfx": "kit recordings only: step, step2, heartbeat (first beat pair), click, whoosh, slide_down, thud (BigSoundBank, CC0) and lib/rpg/door_open_1.ogg (Kenney RPG Audio, CC0)",
+ "bpm": 160,
+ "drop_beat": null,
+ "beats": [
+  0,
+  1.5,
+  3.0,
+  4.5,
+  5.6,
+  6.03,
+  7.4,
+  8.6,
+  9.6,
+  10.8,
+  12.03,
+  13.0,
+  14.0,
+  14.9,
+  15.7,
+  16.3,
+  17.1,
+  18.04,
+  19.0,
+  19.9,
+  20.3,
+  20.9,
+  21.5,
+  22.0,
+  22.5
+ ],
+ "cards": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "text": [
+    "You clipped",
+    "through the floor"
+   ],
+   "scene": "room A: walk in, text up"
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "text": [],
+   "scene": "room A: passes the stain"
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "text": [],
+   "scene": "room A"
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "text": [],
+   "scene": "room A: turns right, whip"
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "text": [],
+   "scene": "whip"
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "text": [],
+   "scene": "room B: same stain again"
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "text": [],
+   "scene": "room B: stops, double take, light dies"
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "text": [],
+   "scene": "room B"
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "text": [],
+   "scene": "room B: turns left"
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "text": [],
+   "scene": "room B: whip"
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "text": [],
+   "scene": "room C: door on the ceiling, lights die"
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "text": [],
+   "scene": "room C"
+  },
+  {
+   "beats": [
+    12,
+    13
+   ],
+   "text": [],
+   "scene": "room C: darkness ahead"
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "text": [],
+   "scene": "room C: turns right, whip"
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "text": [],
+   "scene": "room D: spots EXIT"
+  },
+  {
+   "beats": [
+    15,
+    16
+   ],
+   "text": [],
+   "scene": "room D: runs, corridor stretches"
+  },
+  {
+   "beats": [
+    16,
+    17
+   ],
+   "text": [],
+   "scene": "room D: too long"
+  },
+  {
+   "beats": [
+    17,
+    18
+   ],
+   "text": [],
+   "scene": "room D: snaps back"
+  },
+  {
+   "beats": [
+    18,
+    19
+   ],
+   "text": [],
+   "scene": "room D: runs at the door"
+  },
+  {
+   "beats": [
+    19,
+    20
+   ],
+   "text": [],
+   "scene": "room D: reaches the door"
+  },
+  {
+   "beats": [
+    20,
+    21
+   ],
+   "text": [],
+   "scene": "door bursts open"
+  },
+  {
+   "beats": [
+    21,
+    22
+   ],
+   "text": [],
+   "scene": "steps through"
+  },
+  {
+   "beats": [
+    22,
+    23
+   ],
+   "text": [],
+   "scene": "back in room A"
+  },
+  {
+   "beats": [
+    23,
+    24
+   ],
+   "text": [],
+   "scene": "text returns, last frame = frame 0"
+  }
+ ],
+ "media": []
+}

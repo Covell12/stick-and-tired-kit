@@ -98,8 +98,10 @@ export const BowTie: React.FC = () => (
   </g>
 );
 
-/** The channel character. x = where the feet are, ground = floor y, scale = size. handA / handB are things held in the back / front hand. */
-export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: number; mouth?: number; handA?: React.ReactNode; handB?: React.ReactNode; handBUp?: React.ReactNode; shadow?: boolean; hat?: boolean; boil?: number; outfit?: Outfit}> = ({p, t, ground, scale = 1.55, mouth = 0, handA, handB, handBUp, shadow = true, hat = true, boil = 0, outfit}) => {
+/** The channel character. x = where the feet are, ground = floor y, scale = size. handA / handB are things held in the back / front hand.
+ *  back: seen from behind (added by backrooms-loop): no face and no bow tie; when he turns his head (`face` towards -1 or 1) the edge of his face
+ *  comes round the side of his head, clipped to it, so a head turn reads from behind. */
+export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: number; mouth?: number; handA?: React.ReactNode; handB?: React.ReactNode; handBUp?: React.ReactNode; shadow?: boolean; hat?: boolean; boil?: number; outfit?: Outfit; back?: boolean}> = ({p, t, ground, scale = 1.55, mouth = 0, handA, handB, handBUp, shadow = true, hat = true, boil = 0, outfit, back = false}) => {
   // in costume (playing a real person, see outfits.tsx) the host's own hat and bow tie come off
   if (outfit) hat = false;
   const R = rig(p, t, boil);
@@ -126,11 +128,16 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
       {outfit && <Torso o={outfit} hip={R.hip} neck={R.neck} />}
       <g transform={`translate(${R.head[0]} ${R.head[1]}) rotate(${deg(R.ang)}) scale(${1 / sq} ${sq})`}>
         <circle r={HR} fill="#fff" stroke={INK} strokeWidth={12} />
-        <Face p={p} mouth={mouth} />
+        {back ? (
+          <g clipPath="url(#stkBackHead)">
+            <clipPath id="stkBackHead"><circle r={HR - 5} /></clipPath>
+            <Face p={{...p, lx: 0, face: ((p.face >= 0 ? 1 : -1) * (110 - 60 * clamp((Math.abs(p.face) - 0.3) / 0.6))) / 19}} mouth={mouth} />
+          </g>
+        ) : <Face p={p} mouth={mouth} />}
         {hat && <Hat lift={Math.max(0, p.eo - 1.45) * 70} />}
         {outfit && <HeadWear o={outfit} face={p.face} mouth={mouth} />}
       </g>
-      {!outfit && <g transform={`translate(${R.neck[0]} ${R.neck[1] + 4}) rotate(${deg(p.rot + p.lean)})`}><BowTie /></g>}
+      {!outfit && !back && <g transform={`translate(${R.neck[0]} ${R.neck[1] + 4}) rotate(${deg(p.rot + p.lean)})`}><BowTie /></g>}
       {handB && <g transform={`translate(${R.bh[0]} ${R.bh[1]}) rotate(${fore(R.be, R.bh)})`}>{handB}</g>}
       {handBUp && <g transform={`translate(${R.bh[0]} ${R.bh[1]})`}>{handBUp}</g>}
       <path d={noodle(R.sh, R.be, R.bh)} {...st} />
