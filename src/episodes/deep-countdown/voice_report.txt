@@ -1,0 +1,72 @@
+voice am_puck  speed 1.1  duration 36.61s  words 112  (200 words/min)
+
+s1     0.35   3.96  I'm falling to the deepest spot humans ever reached, and it's not the ocean.
+s2     4.16   6.85  The deepest pool, in Dubai, is sixty metres.
+s3     7.00   9.86  The deepest scuba dive hit three hundred thirty two metres.
+s5    10.01  13.06  A sperm whale was recorded past two kilometres on one breath.
+s6    13.21  15.94  The Titanic lies at about three point eight kilometres.
+s7    16.09  19.40  The deepest mine, in South Africa, goes four kilometres down.
+s8    19.55  23.26  The bottom of the ocean, the Challenger Deep, is almost eleven kilometres.
+s9    23.56  26.42  The Soviets drilled deeper, over twelve kilometres into rock.
+s10   26.57  28.92  The rock down there hit a hundred and eighty degrees.
+s11   29.07  31.14  And the hole is twenty three centimetres wide.
+s12   31.34  33.69  I'm going to go lie down before I fall in again.
+
+[s1] I'm falling to the deepest spot humans ever reached, and it's not the ocean.
+    phonemes  : aɪm fˈɔːlɪŋ tə ðə dˈiːpɪst spˈɑːt hjˈuːmənz ˈɛvɚ ɹˈiːtʃt,
+    phonemes  : ænd ɪts nˌɑːt ðɪ ˈoʊʃən.
+    heard back: I'm falling to the deepest spot humans ever reached, and it's not the ocean.
+
+[s2] The deepest pool, in Dubai, is sixty metres.
+    phonemes  : ðə dˈiːpɪst pˈuːl,
+    phonemes  : ɪn dˈuːbaɪ,
+    phonemes  : ɪz sˈɪksti mˈiːɾɚz.
+    heard back: The deepest pool in Dubai is 60 meters.
+    !! WARNING: heard differently: sixty -> 60   (names often differ in spelling only; judge by the phonemes above)
+
+[s3] The deepest scuba dive hit three hundred thirty two metres.
+    phonemes  : ðə dˈiːpɪst skˈuːbə dˈaɪv hˈɪt θɹˈiː hˈʌndɹɪd θˈɜːɾi tˈuː mˈiːɾɚz.
+    heard back: The deepest scuba dive hit 332 meters.
+    !! WARNING: heard differently: three/hundred/thirty/two -> 332   (names often differ in spelling only; judge by the phonemes above)
+
+[s5] A sperm whale was recorded past two kilometres on one breath.
+    phonemes  : ɐ spˈɜːm wˈeɪl wʌz ɹᵻkˈɔːɹdᵻd pˈæst tˈuː kˈɪləmˌiːɾɚz ˌɔn wˈʌn bɹˈɛθ.
+    heard back: A sperm whale was recorded past 2 km on one breath.
+
+[s6] The Titanic lies at about three point eight kilometres.
+    phonemes  : ðə taɪtˈænɪk lˈaɪz æɾ ɐbˌaʊt θɹˈiː pˈɔɪnt ˈeɪt kˈɪləmˌiːɾɚz.
+    heard back: The Titanic lies at about 3.8 km.
+    !! WARNING: heard differently: point -> -   (names often differ in spelling only; judge by the phonemes above)
+
+[s7] The deepest mine, in South Africa, goes four kilometres down.
+    phonemes  : ðə dˈiːpɪst mˈaɪn,
+    phonemes  : ɪn sˈaʊθ ˈæfɹɪkə,
+    phonemes  : ɡoʊz fˈɔːɹ kˈɪləmˌiːɾɚz dˈaʊn.
+    heard back: The deepest mine in South Africa goes 4km down.
+    !! WARNING: heard differently: four/kilometres -> 4km   (names often differ in spelling only; judge by the phonemes above)
+
+[s8] The bottom of the ocean, the Challenger Deep, is almost eleven kilometres.
+    phonemes  : ðə bˈɑːɾəm ʌvðɪ ˈoʊʃən,
+    phonemes  : ðə tʃˈælɪndʒɚ dˈiːp,
+    phonemes  : ɪz ˈɔːlmoʊst ᵻlˈɛvən kˈɪləmˌiːɾɚz.
+    heard back: The bottom of the ocean, the Challenger Deep, is almost 11 km.
+
+[s9] The Soviets drilled deeper, over twelve kilometres into rock.
+    phonemes  : ðə sˈoʊviəts dɹˈɪld dˈiːpɚ,
+    phonemes  : ˌoʊvɚ twˈɛlv kˈɪləmˌiːɾɚz ˌɪntʊ ɹˈɑːk.
+    heard back: The Soviets drilled deeper, over 12 km into rock.
+
+[s10] The rock down there hit a hundred and eighty degrees.
+    phonemes  : ðə ɹˈɑːk dˌaʊn ðɛɹ hˈɪt ɐ hˈʌndɹɪd ænd ˈeɪɾi dᵻɡɹˈiːz.
+    heard back: The rock down there hit 180 degrees.
+    !! WARNING: heard differently: a/hundred/and/eighty -> 180   (names often differ in spelling only; judge by the phonemes above)
+
+[s11] And the hole is twenty three centimetres wide.
+    phonemes  : ænd ðə hˈoʊl ɪz twˈɛnti θɹˈiː sˈɛntɪmˌiːɾɚz wˈaɪd.
+    heard back: and the hole is 23 centimeters wide.
+
+[s12] I'm going to go lie down before I fall in again.
+    phonemes  : aɪm ɡˌoʊɪŋ tə ɡˌoʊ lˈaɪ dˌaʊn bᵻfˌɔːɹ aɪ fˈɔːl ɪn ɐɡˈɛn.
+    heard back: I'm going to go lie down before I fall in again.
+
+WARNINGS: 5

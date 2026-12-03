@@ -21,6 +21,7 @@ import {duration as ipo_scaleDuration, IpoScaleEpisode} from './ipo-scale/Episod
 import {duration as fight_editDuration, FightEditEpisode} from './fight-edit/Episode';
 import {duration as gettysburg_editDuration, GettysburgEditEpisode} from './gettysburg-edit/Episode';
 import {duration as myth_quizDuration, MythQuizEpisode} from './myth-quiz/Episode';
+import {duration as deep_countdownDuration, DeepCountdownEpisode} from './deep-countdown/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -46,5 +47,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'fight-edit', component: FightEditEpisode, duration: fight_editDuration},
   {id: 'gettysburg-edit', component: GettysburgEditEpisode, duration: gettysburg_editDuration},
   {id: 'myth-quiz', component: MythQuizEpisode, duration: myth_quizDuration},
+  {id: 'deep-countdown', component: DeepCountdownEpisode, duration: deep_countdownDuration},
   // NEW_EPISODES_ABOVE
 ];

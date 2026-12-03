@@ -8,6 +8,7 @@ import {Arrow, BigWord, C, Calendar, Chip, Ingot, LightBeam, LineChart, Magnifie
 import {INK, Stickman} from './kit/Stickman';
 import {OUTFITS} from './kit/outfits';
 import {AltitudeSky, AltRuler, CashStack, Ground, Landmark, makeView, SpaceLine} from './kit/scale';
+import {DepthMark, DepthRuler, DepthWorld, depthView} from './kit/depth';
 const SV = makeView(110000);
 import {Rooftop} from './kit/rooftop';
 import {Ridge} from './kit/battlefield';
@@ -27,6 +28,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['Rooftop', <Rooftop t={1} />]);   // added by fight-edit (src/kit/rooftop.tsx)
   sets.splice(sets.length - 1, 0, ['Ridge', <Ridge t={1} />]);   // added by gettysburg-edit (src/kit/battlefield.tsx)
   sets.splice(sets.length - 1, 0, ['QuizStage', <QuizStage t={1} />]);   // added by myth-quiz
+  sets.splice(sets.length - 1, 0, ['DepthWorld', <g><DepthWorld t={1} v={depthView(3000, 0.32)} /><DepthRuler v={depthView(3000, 0.32)} /><DepthMark t={1} v={depthView(3000, 0.32)} d={3800} at={0} label="Titanic" /></g>]);   // added by deep-countdown (src/kit/depth.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
