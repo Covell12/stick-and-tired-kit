@@ -298,6 +298,7 @@ Set log (add a row per episode):
 | gettysburg-edit (stickman edit) | old film over painted sets; maps and photos in sepia | Ridge (`hill`, `field`, `wall`), plus photos and maps | `Ridge` (painted battlefield: stone wall and copse, rocky hill, open field), with `Smoke`, `Cannon`, `Musket`, `MapArrow` |
 | deep-countdown (list) | full colour ink cross-section: sea darkening with depth, rock cliff, true-scale ground at the end | DepthWorld (whole dive), HoleClose, Rays outro | `DepthWorld` in `depth.tsx` (falling camera from 6 m to 12 km, strata, specks that streak with speed, sea floor, borehole with heat), plus `HoleClose`, `DepthCounter`, `DepthMark`, `DepthRuler` and icons |
 | backrooms-loop (seamless loop, no voice) | sickly yellow ink corridors going dark and red, grain, scanlines, tape tears on the hits | Backrooms rooms A, B, C, D (whole video) | `Room` and decals in `backrooms.tsx` (fake-3D corridors), plus `<Stickman back>` |
+| earth-dig (list) | full colour ink cross-section that heats up with depth (brown crust, dark red mantle, orange liquid core, white-hot inner core), the cut Earth in space, bright open sea | EarthColumn (the dig), EarthSlice (pull-back), FarSea, Rays outro | `EarthColumn`, `EarthSlice`, `FarSea` in `earth.tsx` (layers at true depth from a km `DView`, temperature counter `tempAt`), plus `DigCounter`, `Shovel`, `Compass`, `SunBall` |
 
 **Motion** (owner, Nov 30, 2026: "more dynamics")
 
@@ -405,6 +406,7 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 | `Rays` | whole frame | plain backdrop for end cards |
 | `AltitudeSky` + `Ground` (scale.tsx) | sky above the ground line y 1240 | dusk sky by altitude for scale edits; takes a `View` from `makeView(H)` instead of a fixed layout (added by ipo-scale) |
 | `DepthWorld` (depth.tsx) | screen space; labels x 120-930, host x 200-460 | cross-section below sea level for depth countdowns: sea on the left, rock cliff from x 840, sea floor at `floor`; takes a `DView` from `viewAt(t, keys)` (depth and px-per-metre in log space); `hole` draws a borehole with heat glow (added by deep-countdown) |
+| `EarthColumn`, `EarthSlice`, `FarSea` (earth.tsx) | EarthColumn: screen space, labels x 480-960 (host and shaft x 200-460); EarthSlice: centre (540, 1000) r 420, text above y 560; FarSea: sky above y 900 | the inside of the Earth in km: `EarthColumn` takes a `DView` in km (`viewAt` from depth.tsx works in any unit): sky, tree and grass at the surface, crust strata, Moho, mantle with drifting flow bands and glowing cracks, liquid outer core with running waves and bubbles, crystal inner core with a sweeping shine, a dug `shaft` to `dug` km (none in the liquid), an optional thin `bore`, speed streaks, heat haze; `EarthSlice` the whole Earth cut in half at true scale in space, turning convection arrows, core swirls, `hole` through the middle; `FarSea` open sea with waves and gulls, `SeaFront` after the host puts his legs under water (added by earth-dig) |
 
 **Scale** — `src/kit/scale.tsx` (added Dec 2, 2026 by ipo-scale; header comment lists everything)
 - `makeView(H)`: H metres fit between the ground line (y 1240) and y 200; `v.y(metres)` gives the screen y, `v.k` px per metre. `zoomAt(t, [[time, H, ease], ...])` interpolates H in log space, so a zoom from 3 m to 100 km feels steady.
@@ -415,6 +417,10 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 **Depth** — `src/kit/depth.tsx` (added Dec 3, 2026 by deep-countdown; header comment lists everything)
 - `viewAt(t, [[time, depth, pxPerMetre, ease], ...])` is the falling camera; ease `stop` speeds up and brakes hard into a marker. Key a slow creep between the arrival and the next leg so the stops are not still (the counter keeps telling the truth: it is the depth at the reference line).
 - `DepthMark` (line, label cluster, small `tag` for pull-backs), `DepthCounter` (metres with feet under it), `DepthRuler`, icons `PoolIcon`, `ScubaIcon`, `SpermWhale`, `WreckIcon`, `MineCart`, `DrillBit`, `Torch` (for `handB`), and `HoleClose` (ground at true scale, k px per metre; the host at true size is `scale = 1.8 * k / 416`).
+
+**Earth** — `src/kit/earth.tsx` (added Dec 4, 2026 by earth-dig; header comment lists everything)
+- Depths in km: `R_EARTH`, `MOHO`, `CMB`, `ICB`, `layerAt(d)`, `tempAt(d)` (sourced anchors, linear between; past 6,371 km it mirrors to the far side), `fmtKm`, `fmtC`, `DigCounter` (km with a °C pill).
+- `Shovel` (handB, along the forearm; `glow` heats the blade), `Compass` (needle `spin`), `SunBall`. In `earth-dig/Episode.tsx`: a procedural dig cycle (`digPose`, blended in by a time window) with dirt thrown from the blade tip (`bladeAt` uses `rig`), a swim cycle, and a weightless float.
 
 **Props** — `src/kit/props.tsx`
 - Text: `Txt`, `BigWord` (sticker headline), `Pill` (label), `Stamp` + `slam()` (stamp hitting paper), `SpeechBubble`
