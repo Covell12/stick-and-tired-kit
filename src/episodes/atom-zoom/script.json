@@ -1,0 +1,130 @@
+[
+ {
+  "id": "s1",
+  "format": "list",
+  "text": "I'm shrinking into my own hand until I hit one atom, and it's mostly empty.",
+  "gap": 0.2,
+  "facts": [
+   "a hand is made of atoms",
+   "an atom is mostly empty space"
+  ],
+  "screen": [
+   "chip: adult palm 8.9 cm wide"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "My fingerprint ridges are half a millimetre apart.",
+  "gap": 0.15,
+  "facts": [
+   "fingerprint ridges",
+   "about 0.5 mm apart"
+  ],
+  "screen": [
+   "chip: 0.46 mm on average"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Dead skin cells cover them, about forty micrometres wide.",
+  "gap": 0.15,
+  "facts": [
+   "the outer skin is dead cells",
+   "30 to 50 µm wide"
+  ],
+  "screen": [
+   "chip: 1 µm thick",
+   "label: stacked 10 to 30 deep"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Staph bacteria live on those, each a micrometre wide.",
+  "gap": 0.15,
+  "facts": [
+   "staph lives on skin",
+   "up to 1 µm across"
+  ],
+  "screen": [
+   "label: Staphylococcus aureus",
+   "chip: on about 30% of people"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "This virus hunts staph, and it's under three hundred nanometres long.",
+  "gap": 0.15,
+  "facts": [
+   "phage K infects staph",
+   "about 280 nm long"
+  ],
+  "screen": [
+   "label: phage K",
+   "chip: 60 new phages per cell"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Its head is packed with DNA, a strand two nanometres wide.",
+  "gap": 0.15,
+  "facts": [
+   "phage K carries DNA",
+   "DNA is 2 nm wide"
+  ],
+  "screen": [
+   "chip: 10 rungs every 3.4 nm"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "A carbon atom in that DNA is a third of a nanometre.",
+  "gap": 0.2,
+  "facts": [
+   "DNA contains carbon atoms",
+   "carbon atom about 0.34 nm across"
+  ],
+  "screen": [
+   "chip: 6 electrons"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "The nucleus in its middle is seventy thousand times smaller.",
+  "gap": 0.3,
+  "facts": [
+   "the nucleus sits in the middle",
+   "about 70,000 times smaller"
+  ],
+  "screen": [
+   "chip: 5 fm wide"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "If the atom were a stadium, the nucleus would be a grain of rice.",
+  "gap": 0.2,
+  "facts": [
+   "atom as a stadium, nucleus as a grain of rice"
+  ],
+  "screen": [
+   "label: the rest is empty space"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "That tiny grain holds nearly all of the atom's mass.",
+  "gap": 0.2,
+  "facts": [
+   "over 99.9% of the mass is in the nucleus"
+  ],
+  "screen": [
+   "chip: over 99.9% of the mass",
+   "chip: 6 protons, 6 neutrons"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to go lie down before I shrink again.",
+  "aside": true
+ }
+]
