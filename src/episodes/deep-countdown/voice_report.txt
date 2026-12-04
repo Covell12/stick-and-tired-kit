@@ -1,72 +1,26 @@
-voice am_puck  speed 1.1  duration 36.61s  words 112  (200 words/min)
+imported elevenlabs.mp3   duration 39.89s   words 112  (182 words/min)
 
-s1     0.35   3.96  I'm falling to the deepest spot humans ever reached, and it's not the ocean.
-s2     4.16   6.85  The deepest pool, in Dubai, is sixty metres.
-s3     7.00   9.86  The deepest scuba dive hit three hundred thirty two metres.
-s5    10.01  13.06  A sperm whale was recorded past two kilometres on one breath.
-s6    13.21  15.94  The Titanic lies at about three point eight kilometres.
-s7    16.09  19.40  The deepest mine, in South Africa, goes four kilometres down.
-s8    19.55  23.26  The bottom of the ocean, the Challenger Deep, is almost eleven kilometres.
-s9    23.56  26.42  The Soviets drilled deeper, over twelve kilometres into rock.
-s10   26.57  28.92  The rock down there hit a hundred and eighty degrees.
-s11   29.07  31.14  And the hole is twenty three centimetres wide.
-s12   31.34  33.69  I'm going to go lie down before I fall in again.
+s1     0.35   4.46  I'm falling to the deepest spot humans ever reached, and it's not the ocean.
+s2     4.83   7.53  The deepest pool, in Dubai, is sixty metres.
+s3     7.79  10.98  The deepest scuba dive hit three hundred thirty two metres.
+s5    11.23  14.76  A sperm whale was recorded past two kilometres on one breath.
+s6    15.07  18.08  The Titanic lies at about three point eight kilometres.
+s7    18.11  21.40  The deepest mine, in South Africa, goes four kilometres down.
+s8    21.71  25.46  The bottom of the ocean, the Challenger Deep, is almost eleven kilometres.
+s9    25.71  29.01  The Soviets drilled deeper, over twelve kilometres into rock.
+s10   29.39  31.94  The rock down there hit a hundred and eighty degrees.
+s11   32.19  34.44  And the hole is twenty three centimetres wide.
+s12   34.83  36.95  I'm going to go lie down before I fall in again.
 
-[s1] I'm falling to the deepest spot humans ever reached, and it's not the ocean.
-    phonemes  : aɪm fˈɔːlɪŋ tə ðə dˈiːpɪst spˈɑːt hjˈuːmənz ˈɛvɚ ɹˈiːtʃt,
-    phonemes  : ænd ɪts nˌɑːt ðɪ ˈoʊʃən.
-    heard back: I'm falling to the deepest spot humans ever reached, and it's not the ocean.
+heard back (whole recording):
+  I'm falling to the deepest spot humans ever reached, and it's not the ocean. The deepest pool in Dubai is 60 meters. The deepest scuba dive hit 332 meters. A sperm whale was recorded past 2 kilometers on one breath. The Titanic lies at about 3.8 kilometers. The deepest mine in South Africa goes 4 kilometers down. The bottom of the ocean, the Challenger Deep, is almost 11 kilometers. The Soviets drilled deeper, over 12 kilometers into rock. The rock down there hit 180 degrees, and the hole is 23 centimeters wide. I'm going to go lie down before I fall in again.
 
-[s2] The deepest pool, in Dubai, is sixty metres.
-    phonemes  : ðə dˈiːpɪst pˈuːl,
-    phonemes  : ɪn dˈuːbaɪ,
-    phonemes  : ɪz sˈɪksti mˈiːɾɚz.
-    heard back: The deepest pool in Dubai is 60 meters.
-    !! WARNING: heard differently: sixty -> 60   (names often differ in spelling only; judge by the phonemes above)
-
-[s3] The deepest scuba dive hit three hundred thirty two metres.
-    phonemes  : ðə dˈiːpɪst skˈuːbə dˈaɪv hˈɪt θɹˈiː hˈʌndɹɪd θˈɜːɾi tˈuː mˈiːɾɚz.
-    heard back: The deepest scuba dive hit 332 meters.
-    !! WARNING: heard differently: three/hundred/thirty/two -> 332   (names often differ in spelling only; judge by the phonemes above)
-
-[s5] A sperm whale was recorded past two kilometres on one breath.
-    phonemes  : ɐ spˈɜːm wˈeɪl wʌz ɹᵻkˈɔːɹdᵻd pˈæst tˈuː kˈɪləmˌiːɾɚz ˌɔn wˈʌn bɹˈɛθ.
-    heard back: A sperm whale was recorded past 2 km on one breath.
-
-[s6] The Titanic lies at about three point eight kilometres.
-    phonemes  : ðə taɪtˈænɪk lˈaɪz æɾ ɐbˌaʊt θɹˈiː pˈɔɪnt ˈeɪt kˈɪləmˌiːɾɚz.
-    heard back: The Titanic lies at about 3.8 km.
-    !! WARNING: heard differently: point -> -   (names often differ in spelling only; judge by the phonemes above)
-
-[s7] The deepest mine, in South Africa, goes four kilometres down.
-    phonemes  : ðə dˈiːpɪst mˈaɪn,
-    phonemes  : ɪn sˈaʊθ ˈæfɹɪkə,
-    phonemes  : ɡoʊz fˈɔːɹ kˈɪləmˌiːɾɚz dˈaʊn.
-    heard back: The deepest mine in South Africa goes 4km down.
-    !! WARNING: heard differently: four/kilometres -> 4km   (names often differ in spelling only; judge by the phonemes above)
-
-[s8] The bottom of the ocean, the Challenger Deep, is almost eleven kilometres.
-    phonemes  : ðə bˈɑːɾəm ʌvðɪ ˈoʊʃən,
-    phonemes  : ðə tʃˈælɪndʒɚ dˈiːp,
-    phonemes  : ɪz ˈɔːlmoʊst ᵻlˈɛvən kˈɪləmˌiːɾɚz.
-    heard back: The bottom of the ocean, the Challenger Deep, is almost 11 km.
-
-[s9] The Soviets drilled deeper, over twelve kilometres into rock.
-    phonemes  : ðə sˈoʊviəts dɹˈɪld dˈiːpɚ,
-    phonemes  : ˌoʊvɚ twˈɛlv kˈɪləmˌiːɾɚz ˌɪntʊ ɹˈɑːk.
-    heard back: The Soviets drilled deeper, over 12 km into rock.
-
-[s10] The rock down there hit a hundred and eighty degrees.
-    phonemes  : ðə ɹˈɑːk dˌaʊn ðɛɹ hˈɪt ɐ hˈʌndɹɪd ænd ˈeɪɾi dᵻɡɹˈiːz.
-    heard back: The rock down there hit 180 degrees.
-    !! WARNING: heard differently: a/hundred/and/eighty -> 180   (names often differ in spelling only; judge by the phonemes above)
-
-[s11] And the hole is twenty three centimetres wide.
-    phonemes  : ænd ðə hˈoʊl ɪz twˈɛnti θɹˈiː sˈɛntɪmˌiːɾɚz wˈaɪd.
-    heard back: and the hole is 23 centimeters wide.
-
-[s12] I'm going to go lie down before I fall in again.
-    phonemes  : aɪm ɡˌoʊɪŋ tə ɡˌoʊ lˈaɪ dˌaʊn bᵻfˌɔːɹ aɪ fˈɔːl ɪn ɐɡˈɛn.
-    heard back: I'm going to go lie down before I fall in again.
-
-WARNINGS: 5
+!! WARNING [s2]: script vs heard: sixty -> 60
+!! WARNING [s3]: script vs heard: three hundred thirty two -> 332
+!! WARNING [s5]: script vs heard: kilometres -> kilometers
+!! WARNING [s6]: script vs heard: three point eight kilometres -> 38 kilometers
+!! WARNING [s7]: script vs heard: kilometres -> kilometers
+!! WARNING [s8]: script vs heard: kilometres -> kilometers
+!! WARNING [s9]: script vs heard: kilometres -> kilometers
+!! WARNING [s10]: script vs heard: a hundred and eighty -> 180
+WARNINGS: 8
