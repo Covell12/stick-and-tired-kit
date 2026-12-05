@@ -68,6 +68,11 @@ MT = FORMAT not in ('explainer', 'story', 'list')
 # Machine-text checks as for records and ranking, and the text the voice gets must stay within 560 characters.
 WHATIF = FORMAT == 'whatif'
 if WHATIF: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX = 12, 6, 2, (70, 100), (30.0, 42.0)
+# myth ("myth math experiment", added Dec 4, 2026 by paper-fold): a famous claim worked out live on screen (fold counter and thickness
+# counter from frame 1), real comparison stops as the number passes them, then the real-world twist and his failed attempt. Records
+# thresholds and the same machine-text checks; every derived number must come from code that sources.md names.
+MYTH = FORMAT == 'myth'
+if MYTH: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, RECORDS = 14, 6, 2, True
 QUIZ = FORMAT == 'quiz'
 if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
 # would you rather (added Dec 4, 2026 by would-you-rather): rounds of two options on a split screen, a vote bar the host fills by polling an

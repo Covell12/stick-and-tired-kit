@@ -1,0 +1,137 @@
+[
+ {
+  "id": "s1",
+  "format": "myth",
+  "text": "Forty two folds of paper reach the Moon, apparently.",
+  "gap": 0.2,
+  "facts": [
+   "the claim: 42 folds of paper reach the Moon"
+  ],
+  "screen": [
+   "counter: fold number and thickness",
+   "goal: Moon 384,400 km"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Paper's about a tenth of a millimetre, and each fold doubles it.",
+  "gap": 0.2,
+  "facts": [
+   "copy paper is about 0.1 mm thick",
+   "each fold doubles the thickness"
+  ],
+  "screen": [
+   "layers: 2, 4, 8, 16"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Fold fifteen is taller than me.",
+  "gap": 0.2,
+  "facts": [
+   "fold 15 = 3.28 m, taller than a 1.8 m host"
+  ],
+  "screen": [
+   "3.28 m"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Sixteen matches a house.",
+  "gap": 0.2,
+  "facts": [
+   "fold 16 = 6.55 m, a two-storey house"
+  ],
+  "screen": [
+   "6.55 m"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Twenty seven passes Everest.",
+  "gap": 0.2,
+  "facts": [
+   "fold 27 = 13.4 km, past Everest"
+  ],
+  "screen": [
+   "Everest 8,849 m"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Thirty two is past the space station.",
+  "gap": 0.2,
+  "facts": [
+   "fold 32 = 429.5 km, past the ISS at about 400 km"
+  ],
+  "screen": [
+   "space station about 400 km",
+   "edge of space 100 km"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Forty two overshoots the Moon.",
+  "gap": 0.45,
+  "facts": [
+   "fold 42 = 439,805 km, past the Moon (384,400 km)"
+  ],
+  "screen": [
+   "439,805 km",
+   "4.4 trillion layers"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "The real record is twelve folds, by Britney Gallivan in two thousand two.",
+  "gap": 0.2,
+  "facts": [
+   "record: 12 folds",
+   "Britney Gallivan",
+   "January 2002"
+  ],
+  "screen": [
+   "Guinness World Records"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "She needed tissue paper over a kilometre long.",
+  "gap": 0.2,
+  "facts": [
+   "tissue paper",
+   "1,219 m long"
+  ],
+  "screen": [
+   "1,219 m of tissue"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "Forty two would need a sheet a hundred thousand light years long.",
+  "gap": 0.25,
+  "facts": [
+   "42 folds need a strip about 107,000 light years long (Gallivan's formula)"
+  ],
+  "screen": [
+   "107,000 light years"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "My sheet jammed at fold seven.",
+  "gap": 0.25,
+  "facts": [
+   "ordinary paper usually stops at about seven folds"
+  ],
+  "screen": [
+   "128 layers, 12.8 mm"
+  ]
+ },
+ {
+  "id": "s12",
+  "text": "I'm going to go lie down and start again at fold one.",
+  "say": "[sighs] I'm going to go lie down and start again at fold one.",
+  "aside": true
+ }
+]

@@ -26,6 +26,7 @@ import {BigStopwatch, ClockShop} from './kit/pause';
 import {CrowdIsland, Countdown} from './kit/crowd';
 import {BillHost, PressPlate, PrintWorks} from './kit/money';
 import {DayClock, Furca, HandMill, Mule, RomanWorld, Scutum} from './kit/roman';
+import {FoldCounter, FoldWorld, fView, PaperStack} from './kit/fold';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -57,6 +58,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['CrowdIsland', <CrowdIsland t={1}><Countdown n="3" u={0.3} /></CrowdIsland>], ['CrowdIsland wide, jumping', <CrowdIsland t={1} view="wide" air={0.8} />]);   // added by everyone-jumps (src/kit/crowd.tsx)
   sets.splice(sets.length - 1, 0, ['PrintWorks', <g><PrintWorks t={1} /><PressPlate x={540} y={870} /><BillHost p={{...DEF, px: 540, face: 0, eo: 1.3}} t={1} ground={1400} scale={1.5} id="gal" /></g>]);   // added by dollar-pov (src/kit/money.tsx)
   sets.splice(sets.length - 1, 0, ['RomanWorld road', <g><RomanWorld t={1} h={8} kind="road" scroll={300} /><Mule t={1} x={760} y={1400} walk={0.3} s={0.9} /><DayClock t={1} h={8} x={880} y={300} /></g>], ['RomanWorld camp', <g><RomanWorld t={1} h={18} kind="camp" ditch={0.7} rampart={0.8} stakes={0.6} fireX={300} fire={1} /><g transform="translate(420 1400)"><HandMill turn={0.2} /></g></g>], ['RomanWorld tent', <g><RomanWorld t={1} h={4.6} kind="tent" /><Stickman p={{...DEF, ...POSE.lookCam, px: 420} as Pose} t={1} ground={1400} outfit={OUTFITS.legionary} handA={<Scutum s={0.8} />} /><g transform="translate(560 1100)"><Furca t={1} /></g></g>]);   // added by roman-day (src/kit/roman.tsx)
+  sets.splice(sets.length - 1, 0, ['FoldWorld garden', <g><FoldWorld t={1} v={fView(10, 600)} /><PaperStack v={fView(10, 600)} h={6.55} /><FoldCounter t={1} fold="FOLD 16" value="6.55 m" sub="65,536 layers" /></g>], ['FoldWorld orbit', <g><FoldWorld t={1} v={fView(700e3, 600)} /><PaperStack v={fView(700e3, 600)} h={429.5e3} /></g>]);   // added by paper-fold (src/kit/fold.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>

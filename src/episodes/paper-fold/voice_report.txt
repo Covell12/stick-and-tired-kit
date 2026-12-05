@@ -1,0 +1,29 @@
+imported elevenlabs.mp3   duration 35.16s   words 98  (183 words/min)
+
+s1     0.51   2.91  Forty two folds of paper reach the Moon, apparently.
+s2     3.15   6.32  Paper's about a tenth of a millimetre, and each fold doubles it.
+s3     6.67   8.58  Fold fifteen is taller than me.
+s4     8.99  10.35  Sixteen matches a house.
+s5    10.59  12.31  Twenty seven passes Everest.
+s6    12.59  14.54  Thirty two is past the space station.
+s7    14.83  16.45  Forty two overshoots the Moon.
+s8    16.91  20.88  The real record is twelve folds, by Britney Gallivan in two thousand two.
+s9    20.91  23.35  She needed tissue paper over a kilometre long.
+s10   23.63  26.76  Forty two would need a sheet a hundred thousand light years long.
+s11   27.15  29.30  My sheet jammed at fold seven.
+s12   29.47  32.22  I'm going to go lie down and start again at fold one.
+
+heard back (whole recording):
+  42 folds of paper reach the moon, apparently. Paper is about a tenth of a millimeter, and each fold doubles it. Fold 15 is taller than me. 16 matches a house. 27 passes Everest. 32 is past the space station. 42 overshoots the moon. The real record is 12 folds by Brittany Gallivant in 2002. She needed tissue paper over a kilometer long. 42 would need a sheet 100,000 light years long. My sheet jammed at fold 7. I'm going to go lie down and start again at fold 1.
+
+!! WARNING [s1]: script vs heard: forty two -> 42
+!! WARNING [s2]: script vs heard: papers -> paper is
+!! WARNING [s2]: script vs heard: millimetre -> millimeter
+!! WARNING [s6]: script vs heard: thirty two -> 32
+!! WARNING [s7]: script vs heard: forty two -> 42
+!! WARNING [s8]: script vs heard: britney gallivan -> brittany gallivant
+!! WARNING [s8]: script vs heard: two thousand two -> 2002
+!! WARNING [s9]: script vs heard: kilometre -> kilometer
+!! WARNING [s10]: script vs heard: forty two -> 42
+!! WARNING [s10]: script vs heard: a hundred thousand -> 100000
+WARNINGS: 10
