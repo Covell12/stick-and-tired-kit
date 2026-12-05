@@ -1,0 +1,244 @@
+{
+ "format": "spot",
+ "kind": "stickman-loop",
+ "title": "spot the difference (3 rounds, loop)",
+ "note": "No voice. Spot-the-difference puzzle in three rounds (10, 8, 6 s) that loops back to round one. 'beats' are scene times in seconds, listed so tools/sheet.py takes contact-sheet frames from every stage; they are not a music grid. The on-screen lines are in script.json (checked by tools/script_check.py, format spot).",
+ "frames": 1115,
+ "music": {
+  "file": "music.wav",
+  "title": "Funk Game Loop",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64738093",
+  "section": "2.39 s to 39.56 s of the track (16 bars at about 103.4 BPM); last 0.6 s crossfaded into the 0.6 s before 2.39 s so the audio loops",
+  "credit": "\"Funk Game Loop\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0, https://creativecommons.org/licenses/by/3.0/"
+ },
+ "sfx": "kit recordings only (BigSoundBank, Joseph Sardin, CC0): tick, bell, pop, fanfare, rimshot, whoosh, boing, huh, sigh, pop_lo, applause, step, step2",
+ "bpm": 103.4,
+ "drop_beat": null,
+ "beats": [
+  0,
+  3.0,
+  6.0,
+  9.0,
+  10.6,
+  12.0,
+  13.0,
+  13.5,
+  16.0,
+  19.0,
+  21.6,
+  22.8,
+  24.4,
+  24.9,
+  27.0,
+  29.5,
+  31.2,
+  32.6,
+  33.6,
+  35.4,
+  36.8,
+  37.13
+ ],
+ "cards": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "media": null,
+   "text": [
+    "3 differences. 10 seconds."
+   ],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "media": null,
+   "text": [
+    "3 differences. 8 seconds."
+   ],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    12,
+    13
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "media": null,
+   "text": [
+    "3 differences. 6 seconds."
+   ],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    15,
+    16
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    16,
+    17
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    17,
+    18
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    18,
+    19
+   ],
+   "media": null,
+   "text": [
+    "Comment how many",
+    "you found"
+   ],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    19,
+    20
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  },
+  {
+   "beats": [
+    20,
+    21
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn puzzle, no facts"
+  }
+ ],
+ "media": []
+}

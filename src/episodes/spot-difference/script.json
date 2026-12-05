@@ -1,0 +1,7 @@
+[
+ {"id": "l1", "format": "spot", "text": "3 differences. 10 seconds.", "note": "top line, round 1 (bedroom), from frame 0"},
+ {"id": "l2", "text": "3 differences. 8 seconds.", "note": "top line, round 2 (classroom)"},
+ {"id": "l3", "text": "3 differences. 6 seconds.", "note": "top line, round 3 (kitchen)"},
+ {"id": "l4", "text": "Comment how many", "note": "end card, first line"},
+ {"id": "l5", "text": "you found", "note": "end card, second line; then round 1 slides back in (loop)"}
+]
