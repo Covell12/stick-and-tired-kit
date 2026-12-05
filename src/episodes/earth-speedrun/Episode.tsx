@@ -114,15 +114,15 @@ CAM.H(tAst - 0.02).K(tAst + 0.12, {z: 1.03, cx: 520}, 'out').K(T_RUN + 0.4, {z: 
 CAM.H(tZ1).K(tS10 - 0.1, {z: 1.04, cx: 540, cy: 920}, 'io').K(cutEnd - 0.05, {z: 1, cx: 540, cy: 960}, 'io');   // payoff: slow push towards the strips
 const IMPACTS: [number, number][] = [[tImpact, 30], [tImpact + 0.32, 10], [tFreeze, 12], [tThaw, 8], [tDino + 0.3, 8], [tAst, 28], [tAst + 0.4, 14], [T_RUN, 8], [tAsleep, 12]];
 const SFX: SfxCue[] = [
-  ['whoosh_down', 0, 0.5], ['boom', tImpact, 0.95], ['thud', tImpact + 0.02, 0.7], ['thunder', 0.9, 0.45], ['thunder', 2.5, 0.3],
+  ['whoosh_down', 0, 0.5], ['boom', tImpact, 0.55], ['thud', tImpact + 0.02, 0.45], ['thunder', 0.9, 0.45], ['thunder', 2.5, 0.3],
   ['pop', 1.2, 0.3], ['pop', tS2 + 0.2, 0.3], ['pop', tS2 + 1.0, 0.3], ['step', Math.max(3.4, tS2 - 0.9) + 0.2, 0.3], ['step2', Math.max(3.4, tS2 - 0.9) + 0.5, 0.3],
   ['pop_lo', tLife, 0.35], ['pop_lo', tLife + 0.15, 0.3], ['step', tS3 + 0.1, 0.3], ['step2', tS3 + 0.4, 0.3], ['huh', Math.max(tSlime, tS3 + 1.3) + 0.05, 0.25],
   ['pop', tS4 + 0.2, 0.3], ['fanfare', tGOE - 0.1, 0.35], ['sigh', tGOE + 0.15, 0.25],
   ['step', Math.max(tS5 - 0.2, tGOE + 2.1) + 0.15, 0.3], ['step2', Math.max(tS5 - 0.2, tGOE + 2.1) + 0.45, 0.3], ['click', Math.max(tBoring - 0.3, tS5 + 0.7), 0.3],
   ['type', tS5 + 1.4, 0.18], ['snore', tS5b + 1.7, 0.4], ['snore', tS5b + 3.3, 0.35],
-  ['glass', tFreeze, 0.6], ['crunch', tThaw, 0.5], ['pop_hi', tCamb, 0.35], ['pop', tTrees, 0.35], ['boing', tTrees + 0.02, 0.2],
+  ['glass', tFreeze, 0.42], ['crunch', tThaw, 0.38], ['pop_hi', tCamb, 0.35], ['pop', tTrees, 0.35], ['boing', tTrees + 0.02, 0.2],
   ['thud', tDino + 0.1, 0.45], ['thud', tDino + 0.45, 0.45], ['thud', tDino + 0.8, 0.45],
-  ['whoosh', tAst - 0.32, 0.5], ['boom', tAst, 0.95], ['fall', tAst + 0.4, 0.5],
+  ['whoosh', tAst - 0.32, 0.5], ['boom', tAst, 0.6], ['fall', tAst + 0.4, 0.5],
   ['fanfare', T_RUN, 0.4], ['whoosh', tZ1 - 0.05, 0.3], ['pop', tZ1 + 0.1, 0.35], ['whoosh', tZ2 - 0.05, 0.3], ['pop', tZ2 + 0.1, 0.35], ['whoosh', tZ3 - 0.05, 0.3], ['pop_hi', tZ3 + 0.1, 0.4],
   ['sigh', tS10 - 0.05, 0.3], ['slide_down', cutEnd + 0.3, 0.25], ['fall', tAsleep, 0.6], ['pop', cutEnd + 0.15], ['pop_hi', cutEnd + 0.33], ['bell', cutEnd + 0.6, 0.22],
 ];
@@ -150,7 +150,7 @@ const Host: React.FC<{t: number; p: Pose}> = ({t, p}) => {
 };
 
 export const EarthSpeedrunEpisode: React.FC = () => (
-  <Short tm={tm} voice="earth-speedrun/vo.wav" cam={CAM} impacts={IMPACTS} cuts={[cutEnd]} sfx={SFX} drift={0.035}>
+  <Short tm={tm} voice="earth-speedrun/vo.wav" music="earth-speedrun/music.mp3" musicVol={0.13} cam={CAM} impacts={IMPACTS} cuts={[cutEnd]} sfx={SFX} drift={0.035}>
     {(t) => {
       const p = alive(P, t, {idle: 0.4});
       const out = t >= cutEnd;
@@ -194,8 +194,8 @@ export const EarthSpeedrunEpisode: React.FC = () => (
             <Chip t={t} a={Math.max(tLife, tS3) + 0.7} b={tS4 - 0.15} y={668} text="Western Australia" fill="#ffe0b0" seed={5} />
             <Chip t={t} a={tS4 + 0.2} b={tS5 - 0.15} y={578} text="Great Oxidation Event" fill="#c9ecff" seed={6} />
             <Chip t={t} a={tGOE - 0.2} b={tS5 - 0.15} y={668} text="orange haze clears" fill="#ffd2a0" seed={7} />
-            <Chip t={t} a={tS5 + 0.3} b={tFreeze - 0.3} y={578} text="1.8 to 0.8 billion years ago" fill="#e2e2e2" seed={8} />
-            <Chip t={t} a={tFreeze - 0.4} b={tCamb - 0.05} y={578} text="ice at the equator" fill="#e9f6ff" seed={9} />
+            <Chip t={t} a={tS5 + 0.3} b={tFreeze - 0.5} y={578} text="1.8 to 0.8 billion years ago" fill="#e2e2e2" seed={8} />
+            <Chip t={t} a={tFreeze - 0.22} b={tCamb - 0.05} y={578} text="ice at the equator" fill="#e9f6ff" seed={9} />
             <Chip t={t} a={tCamb} b={tDino - 0.15} y={578} text="Cambrian explosion" fill="#ffd9a8" seed={10} />
             <Chip t={t} a={tAst - 0.05} b={tZ1 - 0.2} y={578} text="66 million years ago" fill="#ffb08a" seed={11} />
           </g>}
