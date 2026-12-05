@@ -1,71 +1,17 @@
-voice am_puck  speed 1.1  duration 32.62s  words 104  (211 words/min)
+imported elevenlabs.mp3   duration 35.02s   words 104  (195 words/min)
 
-s1     0.35   3.50  A million dollars now, or a penny doubling daily for thirty days.
-s2     3.85   6.98  The crowd takes the million, since day twenty is only five grand.
-s3     7.18   9.94  Ten doublings later, it's five point three seven million.
-s4    10.39  12.49  Spend a day on Mercury, or a Mercury year.
-s5    12.79  15.99  They pick the day, but a Mercury day lasts over two of its years.
-s6    16.44  18.50  A dollar per step, or a dollar per blink.
-s7    18.80  21.91  Steps win, but people average about five thousand a day.
-s8    22.11  25.62  You blink over fourteen thousand times a day, so blinks pay about triple.
-s9    26.07  27.57  Tell me in the comments which you'd pick.
-s10   27.82  29.70  I'll take the penny and go lie down.
+s1     0.51   4.07  A million dollars now, or a penny doubling daily for thirty days.
+s2     4.35   7.34  The crowd takes the million, since day twenty is only five grand.
+s3     7.55  10.57  Ten doublings later, it's five point three seven million.
+s4    11.07  13.61  Spend a day on Mercury, or a Mercury year.
+s5    13.95  17.29  They pick the day, but a Mercury day lasts over two of its years.
+s6    17.71  20.09  A dollar per step, or a dollar per blink.
+s7    20.51  23.42  Steps win, but people average about five thousand a day.
+s8    23.63  27.55  You blink over fourteen thousand times a day, so blinks pay about triple.
+s9    27.87  30.03  Tell me in the comments which you'd pick.
+s10   30.35  32.09  I'll take the penny and go lie down.
 
-[s1] A million dollars now, or a penny doubling daily for thirty days.
-    phonemes  : ɐ mˈɪliən dˈɑːlɚz nˈaʊ,
-    phonemes  : ɔːɹ ɐ pˈɛni dˈʌblɪŋ dˈeɪli fɔːɹ θˈɜːɾi dˈeɪz.
-    heard back: million dollars now or a penny doubling daily for 30 days.
-    !! WARNING: heard differently: a -> -   (names often differ in spelling only; judge by the phonemes above)
+heard back (whole recording):
+  A million dollars now or a penny doubling daily for 30 days. The crowd takes the million since day 20 is only five grand. Ten doublings later, it's five point three seven million. Spend a day on Mercury or a Mercury year. They pick the day, but a mercury day lasts over two of its years. A dollar per step or a dollar per blink. Steps win, but people average about five thousand a day. You blink over fourteen thousand times a day, so blinks pay about triple. Tell me in the comments which you'd pick. I'll take the penny and go lie down.
 
-[s2] The crowd takes the million, since day twenty is only five grand.
-    phonemes  : ðə kɹˈaʊd tˈeɪks ðə mˈɪliən,
-    phonemes  : sˈɪns dˈeɪ twˈɛnti ɪz ˈoʊnli fˈaɪv ɡɹˈænd.
-    heard back: The crowd takes the million, since day 20 is only 5 grand.
-
-[s3] Ten doublings later, it's five point three seven million.
-    phonemes  : tˈɛn dˈʌblɪŋz lˈeɪɾɚ,
-    phonemes  : ɪts fˈaɪv pˈɔɪnt θɹˈiː sˈɛvən mˈɪliən.
-    heard back: 10 dubblings later, it's 5.37 million.
-    !! WARNING: heard differently: doublings -> dubblings; point/three/seven -> 37   (names often differ in spelling only; judge by the phonemes above)
-
-[s4] Spend a day on Mercury, or a Mercury year.
-    phonemes  : spˈɛnd ɐ dˈeɪ ˌɔn mˈɜːkjʊɹi,
-    phonemes  : ɔːɹ ɐ mˈɜːkjʊɹi jˈɪɹ.
-    heard back: Spend a day on Mercury or a Mercury year.
-
-[s5] They pick the day, but a Mercury day lasts over two of its years.
-    phonemes  : ðeɪ pˈɪk ðə dˈeɪ,
-    phonemes  : bˌʌt ɐ mˈɜːkjʊɹi dˈeɪ lˈæsts ˌoʊvɚ tˈuː ʌv ɪts jˈɪɹz.
-    heard back: They pick the day, but a mercury day lasts over two of its years.
-
-[s6] A dollar per step, or a dollar per blink.
-    phonemes  : ɐ dˈɑːlɚ pɜː stˈɛp,
-    phonemes  : ɔːɹ ɐ dˈɑːlɚ pɜː blˈɪŋk.
-    heard back: dollar per step, or a dollar per blink.
-    !! WARNING: heard differently: a -> -   (names often differ in spelling only; judge by the phonemes above)
-
-[s7] Steps win, but people average about five thousand a day.
-    phonemes  : stˈɛps wˈɪn,
-    phonemes  : bˌʌt pˈiːpəl ˈævɹɪdʒ ɐbˌaʊt fˈaɪv θˈaʊzənd ɐ dˈeɪ.
-    heard back: Steps win, but people average about 5,000 a day.
-    !! WARNING: heard differently: thousand -> 000   (names often differ in spelling only; judge by the phonemes above)
-    !! WARNING: the listener heard a pause (comma) that is not in the script
-
-[s8] You blink over fourteen thousand times a day, so blinks pay about triple.
-    phonemes  : juː blˈɪŋk ˌoʊvɚ fˈɔːɹtiːn θˈaʊzənd tˈaɪmz ɐ dˈeɪ,
-    phonemes  : sˌoʊ blˈɪŋks pˈeɪ ɐbˌaʊt tɹˈɪpəl.
-    heard back: You blink over 14,000 times a day, so blinks pay about triple.
-    !! WARNING: heard differently: thousand -> 000   (names often differ in spelling only; judge by the phonemes above)
-    !! WARNING: the listener heard a pause (comma) that is not in the script
-
-[s9] Tell me in the comments which you'd pick.
-    phonemes  : tˈɛl mˌiː ɪnðə kˈɑːmɛnts wˌɪtʃ juːd pˈɪk.
-    heard back: Tell me in the comments which you'd pick
-
-[s10] I'll take the penny and go lie down.
-    voiced as : [sighs] I'll take the penny and go lie down.
-    phonemes  : sˈaɪz aɪl tˈeɪk ðə pˈɛni ænd ɡˌoʊ lˈaɪ dˈaʊn.
-    heard back: size I'll take the penny and go lie down.
-    !! WARNING: heard differently: sighs -> size   (names often differ in spelling only; judge by the phonemes above)
-
-WARNINGS: 8
+WARNINGS: 0

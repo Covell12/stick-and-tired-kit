@@ -146,7 +146,7 @@ const CardCounter: React.FC<{t: number; top: string; big: string; bigSize?: numb
 const INKC = '#1b1b1f';
 
 export const WouldYouRatherEpisode: React.FC = () => (
-  <Short tm={tm} voice="would-you-rather/vo.wav" cam={CAM} impacts={IMPACTS} cuts={[cutB, cutC, cutD, cutEnd]} sfx={SFX}>
+  <Short tm={tm} voice="would-you-rather/vo.wav" music="would-you-rather/music.mp3" musicVol={0.13} cam={CAM} impacts={IMPACTS} cuts={[cutB, cutC, cutD, cutEnd]} sfx={SFX}>
     {(t) => {
       const p = alive(P, t);
       const scene = t < cutB ? 'A' : t < cutC ? 'B' : t < cutD ? 'C' : t < cutEnd ? 'D' : 'END';
