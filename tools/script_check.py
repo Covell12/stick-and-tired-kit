@@ -30,6 +30,10 @@ FORMAT = script[0].get('format', 'news')
 if FORMAT == 'explainer': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 12, 6, 2
 if FORMAT == 'story': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 16, 6, 2
 if FORMAT == 'list': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
+# ranking (tier list, added Dec 4, 2026 by planet-ranking): a list with more items and a live counter per item; the closing lines ask
+# for the viewer's ranking in the comments, then the lie-down sign-off. Same thresholds as a list, and the machine-text check of the quiz.
+RANKING = FORMAT == 'ranking'
+if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # quiz ("one of these is fake", added Dec 3, 2026 by myth-quiz): rounds of two claims, a silent countdown after each pair
 # (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
 QUIZ = FORMAT == 'quiz'
@@ -55,10 +59,11 @@ for s in script:
     if len(sc) > 2: warns.append(f"{s['id']}: {len(sc)} screen facts on one sentence. Nobody can read that many; 2 at most.")
     for b in BANNED:
         if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
-    if QUIZ:   # text that reads machine-written (GUIDE 2c rules, applied to the quiz script and its screen text)
+    if QUIZ or RANKING:   # text that reads machine-written (GUIDE 2c rules, applied to the quiz script and its screen text)
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
             for pat, what in MACHINE:
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
+        if RANKING and '?' in s['text']: fails.append(f"{s['id']}: a question in \"{s['text']}\"; say it flat.")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
 
@@ -69,6 +74,7 @@ if QUIZ:
     if 'comment' not in last: fails.append('last line of a quiz should invite a comment with the score.')
     if sum(1 for x in script if x.get('countdown')) < 3: fails.append('a quiz needs three rounds (three sentences with "countdown": true).')
 elif 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
+if RANKING and not any('comment' in x['text'].lower() for x in script[-3:]): fails.append('a ranking should ask for the viewer\'s ranking in the comments near the end.')
 if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} or more.')
 if screen < SCREEN_MIN: fails.append(f'{screen} screen-only facts; need {SCREEN_MIN} or more.')
 if asides > ASIDES_MAX: fails.append(f'{asides} aside lines; {ASIDES_MAX} at most, sign-off included.')

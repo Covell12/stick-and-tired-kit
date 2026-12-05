@@ -1,0 +1,80 @@
+voice am_puck  speed 1.1  duration 36.84s  words 121  (215 words/min)
+
+s1     0.35   3.14  Every planet, ranked by how long I'd last without a suit.
+s2     3.29   6.15  Mars air is a hundred times thinner, so I get about two minutes.
+s3     6.30   8.70  Mercury has no real air, so two minutes again.
+s4     8.85  11.15  Earth gets me about eighty years, which feels long.
+s5    11.35  14.15  Jupiter has no surface, and I'm crushed in under a second.
+s6    14.30  17.55  Saturn too, with wind near eighteen hundred kilometres an hour.
+s7    17.70  19.17  Uranus is the coldest planet.
+s8    19.32  22.63  Neptune has the fastest wind, over two thousand kilometres an hour.
+s9    22.83  25.83  Venus gets called Earth's twin, and it cooks me in under a second.
+s10   26.13  28.35  My second place only matches empty space.
+s11   28.60  30.47  Tell me in the comments which one I got wrong.
+s12   30.67  33.92  I'll lie down on Earth before they drop me on Mars again.
+
+[s1] Every planet, ranked by how long I'd last without a suit.
+    phonemes  : ˈɛvɹi plˈænɪt,
+    phonemes  : ɹˈæŋkt baɪ hˌaʊ lˈɔŋ aɪd lˈæst wɪðˌaʊt ɐ sˈuːt.
+    heard back: Every planet, ranked by how long I'd last without a suit.
+
+[s2] Mars air is a hundred times thinner, so I get about two minutes.
+    phonemes  : mˈɑːɹz ˈɛɹ ɪz ɐ hˈʌndɹɪd tˈaɪmz θˈɪnɚ,
+    phonemes  : sˌoʊ aɪ ɡɛt ɐbˌaʊt tˈuː mˈɪnɪts.
+    heard back: Mars Air is 100 times thinner, so I get about 2 minutes.
+    !! WARNING: heard differently: a/hundred -> 100   (names often differ in spelling only; judge by the phonemes above)
+
+[s3] Mercury has no real air, so two minutes again.
+    phonemes  : mˈɜːkjʊɹi hɐz nˈoʊ ɹˈiːəl ˈɛɹ,
+    phonemes  : sˌoʊ tˈuː mˈɪnɪts ɐɡˈɛn.
+    heard back: Mercury has no real air, so two minutes again.
+
+[s4] Earth gets me about eighty years, which feels long.
+    phonemes  : ˈɜːθ ɡˈɛts mˌiː ɐbˌaʊt ˈeɪɾi jˈɪɹz,
+    phonemes  : wˌɪtʃ fˈiːlz lˈɔŋ.
+    heard back: Earth gets me about 80 years, which feels long.
+    !! WARNING: heard differently: eighty -> 80   (names often differ in spelling only; judge by the phonemes above)
+
+[s5] Jupiter has no surface, and I'm crushed in under a second.
+    phonemes  : dʒˈuːpɪɾɚ hɐz nˈoʊ sˈɜːfɪs,
+    phonemes  : ænd aɪm kɹˈʌʃt ɪn ˌʌndɚɹ ɐ sˈɛkənd.
+    heard back: Jupiter has no surface, and I'm crushed in under a second.
+
+[s6] Saturn too, with wind near eighteen hundred kilometres an hour.
+    phonemes  : sˈæɾɜːn tˈuː,
+    phonemes  : wɪð wˈɪnd nˌɪɹ ˈeɪtiːn hˈʌndɹɪd kˈɪləmˌiːɾɚz ɐn ˈaʊɚ.
+    heard back: Saturn II, with wind near 1,800 km/h.
+    !! WARNING: heard differently: too -> ii; eighteen/hundred -> one/800; an/hour -> h   (names often differ in spelling only; judge by the phonemes above)
+    !! WARNING: the listener heard a pause (comma) that is not in the script
+
+[s7] Uranus is the coldest planet.
+    phonemes  : jˈʊɹɹænəs ɪz ðə kˈoʊldɪst plˈænɪt.
+    heard back: Uranus is the coldest planet.
+
+[s8] Neptune has the fastest wind, over two thousand kilometres an hour.
+    phonemes  : nˈɛptuːn hɐz ðə fˈæstɪst wˈɪnd,
+    phonemes  : ˌoʊvɚ tˈuː θˈaʊzənd kˈɪləmˌiːɾɚz ɐn ˈaʊɚ.
+    heard back: Neptune has the fastest wind, over 2,000 km/h.
+    !! WARNING: heard differently: thousand -> 000; an/hour -> h   (names often differ in spelling only; judge by the phonemes above)
+    !! WARNING: the listener heard a pause (comma) that is not in the script
+
+[s9] Venus gets called Earth's twin, and it cooks me in under a second.
+    phonemes  : vˈiːnəs ɡˈɛts kˈɔːld ˈɜːθz twˈɪn,
+    phonemes  : ænd ɪt kˈʊks mˌiː ɪn ˌʌndɚɹ ɐ sˈɛkənd.
+    heard back: Venus gets called Earth's twin, and it cooks me in under a second.
+
+[s10] My second place only matches empty space.
+    phonemes  : maɪ sˈɛkənd plˈeɪs ˈoʊnli mˈætʃᵻz ˈɛmpti spˈeɪs.
+    heard back: My second place only matches empty space.
+
+[s11] Tell me in the comments which one I got wrong.
+    phonemes  : tˈɛl mˌiː ɪnðə kˈɑːmɛnts wˌɪtʃ wˈʌn aɪ ɡɑːt ɹˈɔŋ.
+    heard back: Tell me in the comments which one I got wrong.
+
+[s12] I'll lie down on Earth before they drop me on Mars again.
+    voiced as : [sighs] I'll lie down on Earth before they drop me on Mars again.
+    phonemes  : sˈaɪz aɪl lˈaɪ dˌaʊn ˌɔn ˈɜːθ bᵻfˌɔːɹ ðeɪ dɹˈɑːp mˌiː ˌɔn mˈɑːɹz ɐɡˈɛn.
+    heard back: Size I'll lie down on Earth before they drop me on Mars again.
+    !! WARNING: heard differently: sighs -> size   (names often differ in spelling only; judge by the phonemes above)
+
+WARNINGS: 7
