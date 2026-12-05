@@ -1,0 +1,20 @@
+imported elevenlabs.mp3   duration 32.85s   words 103  (207 words/min)
+
+s1     0.35   4.21  If all eight billion of us jumped at once, the jump would be the easy part.
+s2     4.43   7.60  We'd all squeeze into Rhode Island, three people per square metre.
+s3     7.95  10.82  Together we weigh about four hundred billion kilos.
+s4    11.07  12.71  We'd hang in the air for half a second.
+s5    13.07  15.83  Earth moves away from us by a five thousandth of an atom.
+s6    16.19  18.70  The landing thud keeps rolling in for two minutes.
+s7    19.07  21.11  Then all of us have to get home.
+s8    21.15  23.87  Rhode Island's airport flies about four million people a year.
+s9    24.19  28.43  At that rate, the last of us gets home in about two thousand years.
+s10   28.75  29.96  I'm going to go lie down.
+
+heard back (whole recording):
+  If all 8 billion of us jumped at once, the jump would be the easy part. We'd all squeeze into Rhode Island, three people per square meter. Together, we weigh about 400 billion kilos. We'd hang in the air for half a second. Earth moves away from us by a five-thousandth of an atom. The landing thud keeps rolling in for two minutes. Then, all of us have to get home. Island's airport flies about four million people a year. At that rate, the last of us gets home in about two thousand years. I'm going to go lie down.
+
+!! WARNING [s2]: script vs heard: metre -> meter
+!! WARNING [s3]: script vs heard: four hundred -> 400
+!! WARNING [s8]: script vs heard: rhode -> (nothing)
+WARNINGS: 3
