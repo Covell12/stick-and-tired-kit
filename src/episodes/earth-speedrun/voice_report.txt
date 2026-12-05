@@ -1,0 +1,19 @@
+imported elevenlabs.mp3   duration 38.01s   words 97  (182 words/min)
+
+s1     0.51   4.53  Earth's whole history in thirty seconds, and humans only make the last frame.
+s2     4.83   8.63  That flash was a planet the size of Mars, and the mess made the Moon.
+s3     9.07  12.11  Seven seconds in, we get fossils, and they're just slime.
+s4    12.35  15.73  Bacteria start making oxygen, and by halfway the air has some.
+s5    16.93  19.39  Then comes what scientists call the boring billion.
+s5b   20.99  21.73  Still slime.
+s6    22.93  25.54  With about five seconds left, the planet freezes.
+s7    25.73  27.34  Animals take off a second later.
+s8    27.57  30.08  Dinosaurs get about a second, then the asteroid.
+s9    30.37  33.74  All written history gets the last thirty-four millionths of a second.
+s10   34.13  35.12  I'm going to lie down.
+
+heard back (whole recording):
+  Earth's whole history in 30 seconds, and humans only make the last frame. That flash was a planet the size of Mars, and the mess made the moon. Seven seconds in, we get fossils, and they're just slime. Bacteria start making oxygen, and by halfway, the air has some. Then comes what scientists call the boring billion. Still slime. With about five seconds left, the planet freezes. Animals take off a second later. Dinosaurs get about a second, then the asteroid. All written history gets the last 34 millionths of a second. I'm going to lie down.
+
+!! WARNING [s9]: script vs heard: thirty four -> 34
+WARNINGS: 1

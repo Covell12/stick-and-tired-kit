@@ -30,6 +30,7 @@ import {Thumbnail as record_scaleThumb} from './record-scale/thumb';
 import {Thumbnail as planet_rankingThumb} from './planet-ranking/thumb';
 import {Thumbnail as spot_differenceThumb} from './spot-difference/thumb';
 import {Thumbnail as would_you_ratherThumb} from './would-you-rather/thumb';
+import {Thumbnail as earth_speedrunThumb} from './earth-speedrun/thumb';
 // NEW_THUMB_IMPORTS_ABOVE
 
 /** One custom thumbnail per Short (src/episodes/<name>/thumb.tsx, GUIDE.md section 7b). Root.tsx turns each into the still "thumb-<name>";
@@ -67,5 +68,6 @@ export const THUMBS: Record<string, React.FC> = {
   'planet-ranking': planet_rankingThumb,
   'spot-difference': spot_differenceThumb,
   'would-you-rather': would_you_ratherThumb,
+  'earth-speedrun': earth_speedrunThumb,
   // NEW_THUMBS_ABOVE
 };

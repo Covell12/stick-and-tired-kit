@@ -40,6 +40,11 @@ RANKING = FORMAT == 'ranking'
 if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # quiz ("one of these is fake", added Dec 3, 2026 by myth-quiz): rounds of two claims, a silent countdown after each pair
 # (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
+# speedrun ("speedrun of history", added Dec 4, 2026 by earth-speedrun): a long span squeezed into a fixed clock that runs from frame 1
+# (a year counter and a progress bar), events said as they pass, then the payoff (how small the last part is on that clock) and the
+# lie-down. List thresholds with more screen facts (the counter and the chips carry the exact dates), plus the machine-text checks.
+SPEEDRUN = FORMAT == 'speedrun'
+if SPEEDRUN: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 8, 2
 QUIZ = FORMAT == 'quiz'
 if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
 # would you rather (added Dec 4, 2026 by would-you-rather): rounds of two options on a split screen, a vote bar the host fills by polling an
@@ -92,6 +97,9 @@ for s in script:
     if QUIZ or RECORDS or RANKING or WYR:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
             for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING or WYR) else []):
+    if QUIZ or RECORDS or RANKING or SPEEDRUN:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
+        for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
+            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING or SPEEDRUN) else []):
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
