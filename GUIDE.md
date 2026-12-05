@@ -31,7 +31,8 @@ Things only the owner can provide: the story choice if they have one, sign-in to
 | 6 | Look at it | `python3 tools/sheet.py <name>` then open every `out/sheets/<name>_N.jpg` | Section 5 checklist. Fix and repeat. |
 | 7 | Render | `bash tools/render.sh <name>` → `out/<name>.mp4` | Duration, 1080x1920, loudness near -14 LUFS (the script prints them) |
 | 7b | Check the motion | `python3 tools/motion_check.py <name>` | Prints OK (section 4, "Motion"). |
-| 8 | Upload as Private | `bash tools/upload_copy.sh <name>`, then section 7 | No need to ask first. Saved as Private; owner told the title and settings |
+| 7c | Make the thumbnail, look at it at feed size | `src/episodes/<name>/thumb.tsx`, `bash tools/thumb.sh <name>` → `out/thumbs/<name>.jpg`, then `python3 tools/thumb_sheet.py` → `out/thumbs/_sheet.jpg` | Section 7b. Open the JPEG full size AND the sheet. Words and his face read at feed size, nothing outside the safe zone, every word true of the video. |
+| 8 | Upload as Private | `bash tools/upload_copy.sh <name>`, then section 7 (thumbnail included) | No need to ask first. Saved as Private with its custom thumbnail; owner told the title and settings |
 | 9 | Publish | Section 7 step 9 | Only on the owner's yes for that video |
 
 ---
@@ -460,6 +461,8 @@ Pictures of everything: `docs/poses.jpg`, `docs/sets.jpg`, `docs/props.jpg` (reb
 - To swap or add a sound: search bigsoundbank.com in Chrome, download the OGG (address `https://bigsoundbank.com/UPLOAD/ogg/<number>.ogg`; the cloud shell cannot reach the site), put it in `public/sfx/lib/bigsoundbank/`, add it to `TITLES` and `CUTS`, run the tool. If BigSoundBank has nothing suitable, use another CC0 source (Freesound with the CC0 filter, OpenGameArt CC0) and record it the same way. The repo is public, so only CC0 files may be committed: Mixkit and Pixabay files may not be redistributed. Nobody has listened to the cuts yet; they were chosen by title and by the take times.
 - Pick the sound for the thing on screen (a gavel for a ruling, coins for money, a tire squeal for a skid), not a general blip. The older Kenney interface sounds in `public/sfx/lib/` are game-menu sounds; do not use them as defaults.
 
+**Thumbnails** — `src/kit/Thumb.tsx`, section 7b.
+
 **Brand graphics** — `src/Brand.tsx`, `node tools/brand.mjs "STICK AND TIRED"` → `out/brand/`.
 
 ---
@@ -481,6 +484,7 @@ Tested end to end on Nov 29, 2026 with the Nvidia episode. Channel: **Stick and 
 4. The dialog switches to **Details** and shows "Saved as private". Fill in:
    - **Title**: select all in the title box and type. The story in plain words, under 60 characters. Example: `Nvidia's CEO quit and came back in 11 days`. No ElevenLabs credit in the title.
    - **Description**: one plain sentence, a blank line, `Sources:` with one line per link from `sources.md`, a blank line, then `Voice: elevenlabs.io. Sound effects: Joseph Sardin, BigSoundBank.com (CC0). Script, animation and voice made with AI tools.` and `#Shorts #news #<topic>`. Typing a hashtag opens a suggestion list; type a space to close it (do not press Escape, it can close the dialog).
+   - **Thumbnail**: under the description, "Thumbnail" → "Upload file". Do not click it (it opens a file picker): `find` "thumbnail upload file input" and give it `out/thumbs/<name>.jpg` with `file_upload` (1080x1920 JPEG under 2 MB, made in step 7c). The picture appears in the thumbnail slot. If Studio says "Daily custom thumbnail limit reached", save without it, tell the owner, and add it after 24 h: Content → the video → Details → Thumbnail → Upload file → Save.
    - Scroll down in the dialog. **Audience**: used so far: "No, it's not made for kids" (news for a general audience).
    - Click "Show more". **Paid promotion**: No. **AI use**: the question lists four cases (a real person made to say or do something, altered real footage, a realistic scene that did not happen, AI music as the main focus). A cartoon with no real people matches none, so the answer used so far is No; the description still says AI tools were used. If an episode ever matches one of the four, the answer is Yes.
 5. Click **Next** three times: Video elements (nothing to add), Checks (wait for "No issues found" under Copyright), Visibility.
@@ -490,7 +494,7 @@ Tested end to end on Nov 29, 2026 with the Nvidia episode. Channel: **Stick and 
 9. After the owner's yes to publish: Content → the video → Visibility → Public → Save. (Not tested yet.)
 10. Close the tab.
 
-**Fast path: the whole upload in 7 tool calls**
+**Fast path: the whole upload in 8 tool calls**
 
 Load the tools once: `tabs_context_mcp, navigate, computer, find, file_upload, browser_batch, tabs_close_mcp`. Write the title and description to a scratch note before starting so nothing is composed mid-flow. Use element refs from `find`, not screen coordinates (the window size changes between sessions).
 
@@ -500,6 +504,7 @@ Load the tools once: `tabs_context_mcp, navigate, computer, find, file_upload, b
 | 2 | `browser_batch` | `find` "Upload videos button" → click it (or click the upload arrow at the top right) → wait 2 s → `find` "input type=file for video upload" |
 | 3 | `file_upload` (must be alone) | ref of the file input, path `out/<name>_upload.mp4`, origin `https://studio.youtube.com` |
 | 4 | `browser_batch` | wait 5 s → the title box is already focused: `key cmd+a`, `type` the title → `find` "Description textbox" is not needed: click the description box, `type` the description followed by one space → scroll down 10 in the dialog → `find` "made for kids radio buttons, Show advanced settings button" |
+| 4b | `find` + `file_upload` | `find` "thumbnail upload file input" → `file_upload` with `out/thumbs/<name>.jpg`, origin `https://studio.youtube.com` (must be alone, like call 3; not tested yet: if the input isn't found, click "Upload file" is NOT the fallback, ask the owner to drag the JPEG in) |
 | 5 | `browser_batch` | click the "No, it's not made for kids" ref → click the "Show advanced settings" ref → wait 1 s → `find` "paid promotion radio buttons, AI use radio buttons, Next button" |
 | 6 | `browser_batch` | click "No, my video doesn't include paid promotion" ref → click "No, AI wasn't used" ref → click Next ref → wait 2 s → click Next → wait 2 s (Checks: needs "No issues found") → click Next → wait 2 s → screenshot (must show Visibility with **Private** selected) |
 | 7 | `browser_batch` | click Save (same position as Next) → wait 3 s → screenshot (must show "This video is only visible to you.") → `tabs_close_mcp` in a following call if the batch cannot include it |
@@ -521,7 +526,22 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 **Titles.** Write the title most likely to be clicked that is still true of the video. There is no fixed length; under 60 characters so it is not cut off. Lead with the name people know and the surprising fact or number, as in `Nvidia's CEO quit and came back in 11 days` and `OpenAI fixed a bug. ChatGPT now runs out 40% sooner.` The owner sometimes renames a video when publishing ("Trump renamed AI...", "ChatGPT just got downgraded"); that is the owner's call and not a rule for the kit (owner, Nov 30, 2026).
 
-**Thumbnails.** The kit does not make thumbnails (owner, Nov 30, 2026). The channel cannot use custom ones: they need "Intermediate features", which are not enabled on the account. Each Short keeps the frame YouTube picks, or the owner chooses one with "Select from video" in Studio. Do not build a thumbnail maker again unless the owner asks.
+**Thumbnails (owner, Dec 4, 2026: thumbnails are back).** Custom thumbnail upload now works for Shorts on the channel (checked in Studio, Dec 4). Every Short gets one, made by the kit: `src/episodes/<name>/thumb.tsx` (scaffolded by `new_episode.py`), registered in `src/episodes/thumbs.ts` as the still `thumb-<name>`. This replaces the Nov 30 rule that the kit makes none.
+
+What makes one work (research, Dec 4: vidIQ's July 2026 study of 500 breakout thumbnails and the usual Shorts advice):
+- **One clear idea per video, its own.** Not one template with the words swapped. Decide the picture from the story: a revolving door for a CEO who came back, a head stuck in a 23 cm hole, a cannon firing.
+- **The host BIG, with a strong face.** Faces drive clicks (in that study the share with a human face rose from 69% overall to 80% in the top 50); ours is the stickman. Head 384 px or more (a fifth of the frame), an exaggerated expression (shock `eo` 1.8 + `mo` 1, panic with sweat, awe), his eyes or pointing arm leading to the key object or number. Real people are played in costume (section 2c rule); for news and politics stay neutral, no mocking.
+- **Short bold words.** Three words or fewer is the rule of thumb (the breakouts with text had a median of about five). Prefer the hard number from the title (`23 cm`, `0.22%`, `12,742 km`, `$920M`). No dashes, colons, rhetorical questions or stock phrases: plain words or a number. Promise the payoff without giving it away, and never promise what the video does not deliver. Real company logos are not drawn (plain shapes and colours).
+- **Colour and contrast that pop** on YouTube's white and dark backgrounds: bright saturated colours, the background blurred or darkened (`blur`, `dim`) so the subject stands out, thick outlines and a hard drop shadow on the words.
+- **Action.** Something mid-motion: falling, digging, running, a blast, speed lines, debris, sparks (`Streaks`, `Focus`, `Debris`, `StarBurst`, `BigArrow`).
+- **Recognisable.** Same host, same lettering family, the same thick ink frame on narrated episodes.
+- **Lettering by kind:** narrated episodes use the channel's bold sticker lettering (`style="bold"`, the default); music-only edits and loops use Instrument Serif in white, sentence case, four words at most, soft shadow, no frame (`style="serif"`, section 2c rules). Photo edits may use the owner's photos from `public/<ep>/owner/` or frames of the edit; never fetch new photos of real people. Put the words where the face isn't (`scrimLow` + `textY` around 1100 to 1200 when the face is at the top). The four photo-edit thumbnails (`iran-edit`, `super-edit`, `ipo-edit`, `nvidia-edit2`) render only where those git-ignored owner photos exist; elsewhere render the others by name.
+
+**Safe zone.** The image is 1080x1920. YouTube can show a centre 4:5 crop of a vertical thumbnail, so the subject and the words stay inside the centre 1080x1350 (y 285 to 1635). Words also stay out of the bottom 300 px and the right 140 px (Shorts buttons): text column x 60 to 940, headline top at `textY` 290 or lower down. `guides` on `<Thumb>` draws these lines.
+
+**Kit** (`src/kit/Thumb.tsx`, header comment lists everything): `<Thumb bg|photo blur dim tint vignette scrim scrimLow back host hosts front top lines style textY textX textW frame guides>`; `Host` (the stickman placed by his head: `x`, `y`, `head` px, `pose`, `outfit`, props in hand, `rot`, `flip`, `shock` marks, `sweat` drops, `glow`); `Headline` (fits each line to the column), `ThumbWord`, `Rays`, `StarBurst`, `Focus`, `Streaks`, `Debris` (`rock`, `chunk`, `bill`, `spark`), `BigArrow`, `Ring`, `Tag`, `Photo`, `Emanata`, `Drop`. Any set from the kit can be the background; a frame of the rendered video goes in `public/<ep>/thumb_frame.jpg` (`ffmpeg -ss <s> -i out/<ep>.mp4 -frames:v 1 -q:v 2 ...`).
+
+**Render and check.** `bash tools/thumb.sh <name>` (or several names, or `all`) → `out/thumbs/<name>.jpg`, 1080x1920 JPEG at the best quality under 2 MB (YouTube's limit); it bundles once and uses its own temp folder, removed at the end. `python3 tools/thumb_sheet.py` → `out/thumbs/_sheet.jpg`: every thumbnail at feed size on white (full 9:16) and on dark (the 4:5 crop). Open the JPEG full size and the sheet. If the words or his face don't read on the sheet, make the words fewer and bigger and the host bigger. Upload: section 7 step 4.
 
 ## 8. Research rules (step 1)
 
@@ -537,7 +557,7 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 - Final images are in `brand/`: three icon options, two banners (with and without the name), watermark, thumbnail examples, subscribe end card. `brand/_overview.jpg` shows them all.
 - Re-render after a design or name change: `node tools/brand.mjs "STICK AND TIRED"` → `out/brand/`, then copy into `brand/`.
-- Thumbnail for a video: `npx remotion still src/index.ts brand-thumb-1 out/thumb.png --props='{"headline":"CEO OUT?!","mood":"shock"}'` (moods: shock, smile, wink, hmm).
+- Thumbnails for videos: section 7b (`tools/thumb.sh`). `BrandThumb` (`brand-thumb-1`, 1280x720) is the old landscape example only; Shorts thumbnails are vertical.
 - YouTube sizes: icon 800x800 or larger (shown as a circle), banner 2560x1440 with everything important in the centre 1546x423, watermark 150x150.
 
 ## 10. Lessons already learned (do not repeat these)
@@ -598,12 +618,17 @@ YouTube rules to respect: every episode needs its own jokes and angle (templated
 
 - **record-scale (Dec 4), the first records episode.** (1) Records move: the farthest paper plane was 88.31 m until 28 Dec 2025 and is now 98.43 m, and the pole vault was raised to 6.31 m in March 2026. Read the Guinness or World Athletics page on the day, never a remembered figure. (2) A record holder is drawn as a ghost: any `Pose` through the `ghostF` filter (`Ghost` in stadium.tsx) gives a plain white silhouette with no face, hat or bow tie, so runs, flops and vaults need no new drawing. (3) A counter tied to a moving thing overshoots when the thing slides on after landing (the long-jump board read 9.20 m): clamp the shown number to the record. (4) The paper-plane pull-back to 100 m makes per-metre details (55 lying hosts, 16 px each) too small to read; the label carries it, so keep such rows as texture and say the number on a pill. (5) A dog arcing over a bar near the top of a close shot (k 380) rose into the board and chip; frame tall jumps at k 300 or lower.
 
+- **Thumbnails for all 27 Shorts (Dec 4).** What the feed-size sheet caught that full size did not: (1) a long second line ("18,000 FLIGHTS", "CAN'T READ IT" on one line) shrinks to unreadable; split into two short lines and let the number be the biggest word; (2) a prop held in the host's hand scales with him (a chip at head 400 px was 600 px wide and covered the headline): scale props in hand down to 0.4 to 0.6; (3) an arm raised straight up (`b2` above 3) crosses his face; raise it out to the side (`b1` 2.1 to 2.3); (4) on owner photos the words first sat on the face; put them in the lower third over the clothes with `scrimLow`; (5) the host already in a video frame showed through as a second, smaller host: crop him out with `photoZoom` and `photoFocus`, or pick a frame without him; (6) things in an episode set drawn for a moving camera (emus, fighters) need their own scale and position; their heads hid behind the headline at first. Two Shorts (GPS without Einstein, Congress's stock trading ban) were made outside this repo; their thumbnails (`gps-einstein`, `stock-ban`) are drawn from the title alone, so check them against the videos.
+
+- **Unverified channels get 10 custom thumbnails a day (Dec 4).** The 11th upload opened a "One-time verification needed" dialog instead of saving (and the Save click showed no "Changes saved" toast). Only the owner can do that verification (Channel settings). Until then, upload at most 10 thumbnails a day, newest videos first, and check each Save for the "Changes saved" toast.
+
 ## 11. Roadmap (open items)
 
 - Character motion: the leg-snapping the owner reported is fixed. Ask after each episode whether any other movement looks rough, and fix it in the shared `act` moves so every episode benefits.
 - Cartoon sounds (boing, slide whistle) and a real music track: not in the CC0 packs; get from Pixabay, Mixkit or the YouTube Audio Library through the owner's Chrome.
 - Listen-test of the cuts in `tools/sfx_real.py` (chosen by title and take times, not by ear).
-- YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), playlists, and uploading a full-quality file.
+- YouTube upload: works as far as saving a Private video (section 7). Still untested: publishing (Private → Public), playlists, uploading a full-quality file, and the custom thumbnail upload through Chrome (section 7 step 4, fast-path call 4b).
+- Thumbnails: the 25 made in this repo match their videos; `gps-einstein` and `stock-ban` were drawn from the titles only (those videos were made outside the repo). After a few days, compare views and "stayed" before and after the new thumbnails in Studio and note what worked here.
 - ElevenLabs plan: free for now (non-commercial; its terms ask for a title credit, which the owner has chosen to put in the description). Move to Starter before monetizing.
 - More sets and props as stories need them (courtroom, office desk, airport, podium close-up). Add them to `backgrounds.tsx` / `props.tsx` and to `src/Gallery.tsx`, then `python3 tools/gallery.py`.
 
