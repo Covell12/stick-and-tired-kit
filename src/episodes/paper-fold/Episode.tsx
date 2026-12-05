@@ -53,7 +53,7 @@ for (let t = 0, prev = Fraw(0); t < cutC; t += 0.01) { const f = Fraw(t); for (l
 
 // ---------- the camera in metres: H = how many metres fit between the ground and the top line ----------
 const HMIN = 3.6;
-const camH = (t: number) => Math.max(HMIN, 1.55 * thick(Fraw(t) + 0.15));
+const camH = (t: number) => Math.max(HMIN, 1.55 * thick(Fraw(t) + 0.15)) * (1 + 0.045 * Math.sin((2 * Math.PI * t) / 2.6));   // a slow breathing zoom keeps the holds alive
 const X0 = 600;   // the stack's screen column
 const vAt = (t: number): FView => fView(t < cutC ? camH(t) : HMIN, X0);
 const trueScale = (v: FView) => (1.8 * v.k) / 416;
@@ -145,10 +145,10 @@ const punch = (t: number, z = 1.08, cy = 960, hold = 0.3) => { CAM.H(t - 0.02).K
 // no punch-ins: the counter sits at the top of the frame and a zoom would cut it off (GUIDE 10, deep-countdown); shakes and counter swells instead
 void punch;
 // slow camera pans and pushes inside each scene (motion_check: the garden and street scenes were too still); small enough to keep the counter whole
-CAM.K(0, {z: 1.0, cx: 540}, 'lin').K(tDrop, {z: 1.05, cx: 575}, 'lin').K(tLand + 0.2, {z: 1, cx: 540}, 'io');
-CAM.H(cutC - 0.02).K(cutC, {z: 1.0, cx: 560}, 'lin').K(cutD - 0.02, {z: 1.05, cx: 505}, 'lin');
-CAM.K(cutD, {z: 1.05, cx: 515}, 'lin').K(cutE - 0.02, {z: 1.0, cx: 565}, 'lin');
-CAM.K(cutE, {z: 1.0, cx: 565}, 'lin').K(cutEnd - 0.02, {z: 1.05, cx: 515}, 'lin').K(cutEnd, {z: 1, cx: 540}, 'lin');
+CAM.K(0, {z: 1.0, cx: 540}, 'lin').K(tDrop, {z: 1.05, cx: 590}, 'lin').K(tLand + 0.2, {z: 1, cx: 540}, 'io');
+CAM.H(cutC - 0.02).K(cutC, {z: 1.0, cx: 590}, 'lin').K(cutD - 0.02, {z: 1.05, cx: 490}, 'lin');
+CAM.K(cutD, {z: 1.05, cx: 490}, 'lin').K(cutE - 0.02, {z: 1.0, cx: 590}, 'lin');
+CAM.K(cutE, {z: 1.0, cx: 590}, 'lin').K(cutEnd - 0.02, {z: 1.05, cx: 490}, 'lin').K(cutEnd, {z: 1, cx: 540}, 'lin');
 const IMPACTS: [number, number][] = [[tLand, 8], [t15, 12], [tHang, 8], [t27, 8], [t32, 10], [t42, 22], [cutC + 0.05, 14], [tJammed, 10], [tStomp + 0.27, 14], [tAsleep, 12]];
 const stepsIn = (a: number, b: number, rate: number) => Array.from({length: Math.max(0, Math.floor((b - a) * rate))}).map((_, i): SfxCue => [i % 2 ? 'step2' : 'step', a + i / rate, 0.35]);
 const SFX: SfxCue[] = [
@@ -279,7 +279,7 @@ export const PaperFoldEpisode: React.FC = () => (
       // ---------------------------------------------------------------- D: the sheet 42 folds would need
       if (scene === 'D') {
         const ly = Math.round(107000 * (1 - (1 - seg(t, cutD + 0.2, q.w('s10', 'years') + 0.2)) ** 2));
-        const hx = 330 + 20 * Math.sin(t * 1.1), hg = 1230 + 25 * Math.sin(t * 1.6), rot = 0.12 * Math.sin(t * 0.9);
+        const hx = 330 + 55 * Math.sin(t * 1.3), hg = 1230 + 45 * Math.sin(t * 1.7), rot = 0.22 * Math.sin(t * 1.1);
         const pd = {...p, rot};
         const R = rig(pd, t), bx = hx + 1.3 * R.bh[0], by = hg + 1.3 * R.bh[1];
         const VX = 860, VY = 470, off = (t * 0.9) % 1;
