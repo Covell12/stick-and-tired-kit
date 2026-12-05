@@ -1,0 +1,68 @@
+voice am_puck  speed 0.95  duration 38.13s  words 97  (166 words/min)
+
+s1     0.35   4.18  Earth's whole history in thirty seconds, and humans only make the last frame.
+s2     4.38   7.67  That flash was a planet the size of Mars, and the mess made the Moon.
+s3     7.87  11.23  Seven seconds in, we get fossils, and they're just slime.
+s4    11.43  14.88  Bacteria start making oxygen, and by halfway the air has some.
+s5    16.08  18.46  Then comes what scientists call the boring billion.
+s5b   20.06  20.90  Still slime.
+s6    22.50  25.20  With about five seconds left, the planet freezes.
+s7    25.40  27.10  Animals take off a second later.
+s8    27.30  29.89  Dinosaurs get about a second, then the asteroid.
+s9    30.19  33.82  All written history gets the last thirty-four millionths of a second.
+s10   34.07  35.21  I'm going to lie down.
+
+[s1] Earth's whole history in thirty seconds, and humans only make the last frame.
+    phonemes  : ˈɜːθz hˈoʊl hˈɪstɚɹi ɪn θˈɜːɾi sˈɛkəndz,
+    phonemes  : ænd hjˈuːmənz ˈoʊnli mˌeɪk ðə lˈæst fɹˈeɪm.
+    heard back: Earth's whole history in 30 seconds, and humans only make the last frame.
+
+[s2] That flash was a planet the size of Mars, and the mess made the Moon.
+    phonemes  : ðæt flˈæʃ wʌzɐ plˈænɪt ðə sˈaɪz ʌv mˈɑːɹz,
+    phonemes  : ænd ðə mˈɛs mˌeɪd ðə mˈuːn.
+    heard back: That flash was a plan at the size of Mars, and the mess made the moon.
+    !! WARNING: heard differently: planet -> plan/at   (names often differ in spelling only; judge by the phonemes above)
+
+[s3] Seven seconds in, we get fossils, and they're just slime.
+    phonemes  : sˈɛvən sˈɛkəndz ˈɪn,
+    phonemes  : wiː ɡɛt fˈɑːsəlz,
+    phonemes  : ænd ðeɪɚ dʒˈʌst slˈaɪm.
+    heard back: 7 seconds in, we get fossils and they're just slime.
+
+[s4] Bacteria start making oxygen, and by halfway the air has some.
+    phonemes  : bæktˈɪɹiə stˈɑːɹt mˌeɪkɪŋ ˈɑːksɪdʒən,
+    phonemes  : ænd baɪ hˈæfweɪ ðɪ ˈɛɹ hɐz sˌʌm.
+    heard back: Bacteria start making oxygen, and by halfway the air has some.
+
+[s5] Then comes what scientists call the boring billion.
+    phonemes  : ðˈɛn kˈʌmz wʌt sˈaɪəntɪsts kˈɔːl ðə bˈɔːɹɪŋ bˈɪliən.
+    heard back: Then comes what scientists call the boring billion.
+
+[s5b] Still slime.
+    phonemes  : stˈɪl slˈaɪm.
+    heard back: Still slime.
+
+[s6] With about five seconds left, the planet freezes.
+    phonemes  : wɪð ɐbˌaʊt fˈaɪv sˈɛkəndz lˈɛft,
+    phonemes  : ðə plˈænɪt fɹˈiːzᵻz.
+    heard back: With about 5 seconds left, the planet freezes.
+
+[s7] Animals take off a second later.
+    phonemes  : ˈænɪməlz tˈeɪk ˈɔf ɐ sˈɛkənd lˈeɪɾɚ.
+    heard back: Animals take off a second later.
+
+[s8] Dinosaurs get about a second, then the asteroid.
+    phonemes  : dˈaɪnəsˌɔːɹz ɡɛt ɐbˌaʊt ɐ sˈɛkənd,
+    phonemes  : ðˈɛn ðɪ ˈæstɚɹˌɔɪd.
+    heard back: Dinosaurs get about a second, then the asteroid.
+
+[s9] All written history gets the last thirty-four millionths of a second.
+    phonemes  : ˈɔːl ɹˈɪʔn hˈɪstɚɹi ɡˈɛts ðə lˈæst θˈɜːɾifˈɔːɹ mˈɪliənθs əvə sˈɛkənd.
+    heard back: All written history gets the last 34 millionths of a second.
+    !! WARNING: heard differently: thirty/four -> 34   (names often differ in spelling only; judge by the phonemes above)
+
+[s10] I'm going to lie down.
+    phonemes  : aɪm ɡˌoʊɪŋ tə lˈaɪ dˈaʊn.
+    heard back: I'm going to lie down.
+
+WARNINGS: 2

@@ -1,0 +1,126 @@
+[
+ {
+  "id": "s1",
+  "format": "speedrun",
+  "text": "Earth's whole history in thirty seconds, and humans only make the last frame.",
+  "gap": 0.2,
+  "facts": [
+   "Earth is about 4.54 billion years old",
+   "Homo sapiens about 300,000 years = 0.002 s on a 30 s clock, inside the last frame"
+  ],
+  "screen": [
+   "counter: 4,540,000,000 years ago",
+   "chip: 1 second = 151 million years"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "That flash was a planet the size of Mars, and the mess made the Moon.",
+  "gap": 0.2,
+  "facts": [
+   "a Mars-sized body (Theia) hit the young Earth",
+   "the debris formed the Moon"
+  ],
+  "screen": [
+   "chip: about 4.5 billion years ago",
+   "chip: oceans by 4.4 billion"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Seven seconds in, we get fossils, and they're just slime.",
+  "gap": 0.2,
+  "facts": [
+   "stromatolites about 3.48 billion years old = 7.0 s on the clock",
+   "they were built by mats of microbes"
+  ],
+  "screen": [
+   "chip: 3.48 billion years ago",
+   "chip: Western Australia"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Bacteria start making oxygen, and by halfway the air has some.",
+  "gap": 1.2,
+  "facts": [
+   "cyanobacteria made the oxygen",
+   "Great Oxidation Event about 2.4 billion years ago = 14.1 s, about halfway"
+  ],
+  "screen": [
+   "chip: Great Oxidation Event",
+   "chip: orange haze clears"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Then comes what scientists call the boring billion.",
+  "gap": 1.6,
+  "facts": [
+   "about 1.8 to 0.8 billion years ago",
+   "called the Boring Billion"
+  ],
+  "screen": [
+   "chip: 1.8 to 0.8 billion years ago"
+  ]
+ },
+ {
+  "id": "s5b",
+  "text": "Still slime.",
+  "gap": 1.6,
+  "aside": true
+ },
+ {
+  "id": "s6",
+  "text": "With about five seconds left, the planet freezes.",
+  "gap": 0.2,
+  "facts": [
+   "Sturtian snowball Earth about 717 million years ago = 4.7 s left",
+   "ice reached the equator"
+  ],
+  "screen": [
+   "chip: ice at the equator"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Animals take off a second later.",
+  "gap": 0.2,
+  "facts": [
+   "Cambrian explosion about 539 million years ago, 1.2 s after the freeze"
+  ],
+  "screen": [
+   "chip: Cambrian explosion"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Dinosaurs get about a second, then the asteroid.",
+  "gap": 0.3,
+  "facts": [
+   "dinosaurs about 231 to 66 million years ago = 1.1 s",
+   "asteroid about 66 million years ago"
+  ],
+  "screen": [
+   "chip: 66 million years ago"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "All written history gets the last thirty-four millionths of a second.",
+  "gap": 0.25,
+  "facts": [
+   "writing about 5,200 years ago (Uruk)",
+   "5,200 years = 0.000034 s on a 30 s clock"
+  ],
+  "screen": [
+   "strip: last frame 0.033 s",
+   "strip: humans 0.002 s"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "I'm going to lie down.",
+  "aside": true
+ }
+]
