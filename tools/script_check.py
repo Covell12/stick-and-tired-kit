@@ -63,12 +63,10 @@ for s in script:
     if len(sc) > 2: warns.append(f"{s['id']}: {len(sc)} screen facts on one sentence. Nobody can read that many; 2 at most.")
     for b in BANNED:
         if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
-    if QUIZ or RECORDS:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
-    if QUIZ or RANKING:   # text that reads machine-written (GUIDE 2c rules, applied to the quiz script and its screen text)
+    if QUIZ or RECORDS or RANKING:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
-            for pat, what in MACHINE + ([(r'\?', 'a question')] if RECORDS else []):
+            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING) else []):
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
-        if RANKING and '?' in s['text']: fails.append(f"{s['id']}: a question in \"{s['text']}\"; say it flat.")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
 
