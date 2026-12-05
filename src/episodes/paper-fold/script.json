@@ -130,8 +130,8 @@
  },
  {
   "id": "s12",
-  "text": "I'm going to go lie down, then start again at fold one.",
-  "say": "[sighs] I'm going to go lie down, then start again at fold one.",
+  "text": "I'm going to go lie down and start again at fold one.",
+  "say": "[sighs] I'm going to go lie down and start again at fold one.",
   "aside": true
  }
 ]

@@ -86,7 +86,8 @@ const P = new Tracks({...REST, ...STAND, px: 60, face: -0.6, eo: 1, lx: 0, ly: 0
 // A: folding in his hands; the back hand reaches over on each fold
 P.K(0, {...HOLD, ly: 0.3, lx: -0.6, brow: -1, eo: 1.1}, 'lin');
 const handFolds = foldTimes.filter((x) => x < tDrop - 0.1);
-handFolds.forEach((tf, i) => { P.K(Math.max(i ? handFolds[i - 1] + 0.12 : 0.05, tf - 0.28), {a1: -1.5, a2: -2.6, lean: -0.06}, 'io'); P.K(tf + 0.08, {a1: -0.9, a2: -1.6, lean: 0}, 'out'); });
+let lastHandKey = 0;
+handFolds.forEach((tf) => { const a = Math.max(lastHandKey + 0.04, tf - 0.28), e = Math.max(a + 0.06, tf + 0.08); P.K(a, {a1: -1.5, a2: -2.6, lean: -0.06}, 'io'); P.K(e, {a1: -0.9, a2: -1.6, lean: 0}, 'out'); lastHandKey = e; });
 P.H(tMoon1 - 0.05, 'face', 'lx', 'ly', 'eo', 'mo', 'smile'); P.K(tMoon1 + 0.2, {face: -0.1, lx: 0, ly: -0.2, eo: 1.3, smile: 0.4});
 P.K(q.s('s2') + 0.3, {face: -0.55, lx: -0.6, ly: 0.3, eo: 1.1, smile: 1});
 // drops it, it lands and starts growing by itself; he steps back and looks up
@@ -188,7 +189,7 @@ const GardenHost: React.FC<{p: Pose; t: number; v: FView; stackTop: number; stac
 };
 
 export const PaperFoldEpisode: React.FC = () => (
-  <Short tm={tm} voice="paper-fold/vo.wav" cam={CAM} impacts={IMPACTS} cuts={[cutC, cutD, cutE, cutEnd]} sfx={SFX} drift={0.02}>
+  <Short tm={tm} voice="paper-fold/vo.wav" music="paper-fold/music.mp3" musicVol={0.1} cam={CAM} impacts={IMPACTS} cuts={[cutC, cutD, cutE, cutEnd]} sfx={SFX} drift={0.02}>
     {(t) => {
       const p = alive(P, t);
       const scene = t < cutC ? 'AB' : t < cutD ? 'C' : t < cutE ? 'D' : t < cutEnd ? 'E' : 'END';
