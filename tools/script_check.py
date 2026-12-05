@@ -43,6 +43,24 @@ if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 QUIZ = FORMAT == 'quiz'
 if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
 MACHINE = [(r'[\u2014\u2013]|\s-\s|--', 'a dash'), (r'\.\.\.|\u2026', 'an ellipsis'), (r';', 'a semicolon'), (r':', 'a colon set-up')]
+# spot the difference (no voice, added Dec 4, 2026 by spot-difference): script.json holds only the ON-SCREEN lines, one item each
+# ({"id", "text"}); nothing is spoken, so there are no facts, no length estimate and no lie-down. Each line gets the machine-text checks
+# (dashes, ellipses, semicolons, colons, questions, banned phrases), sentence case, 6 words at most; the end card (last two lines) asks for a comment.
+if FORMAT == 'spot':
+    bad = []
+    for x in script:
+        line = x['text']; print(f"  {x['id']:<4} {len(line.split()):>2}w  {line}")
+        for pat, what in MACHINE + [(r'\?', 'a question')]:
+            if re.search(pat, line): bad.append(f"{x['id']}: {what} in \"{line}\".")
+        for b in BANNED:
+            if re.search(r'\b' + re.escape(b), line.lower()): bad.append(f"{x['id']}: banned phrase \"{b}\".")
+        letters_only = re.sub(r'[^A-Za-z]', '', line)
+        if len(letters_only) > 5 and letters_only.isupper(): bad.append(f"{x['id']}: \"{line}\" is in capitals; use sentence case.")
+        if len(line.split()) > 6: bad.append(f"{x['id']}: {len(line.split())} words; 6 at most on screen.")
+    if 'comment' not in ' '.join(x['text'] for x in script[-2:]).lower(): bad.append('the end card (last two lines) should ask for a comment.')
+    print(f"\n{ep} (spot): {len(script)} on-screen lines, no narration")
+    for b in bad: print('FAIL', b)
+    print('OK' if not bad else f'{len(bad)} to fix'); sys.exit(1 if bad else 0)
 fails, warns, rows = [], [], []
 words = letters = spoken = screen = asides = 0
 gaps = 0.0
