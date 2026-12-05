@@ -94,7 +94,7 @@ P.H(Math.max(tFeels - 0.15, earth.land + 1.2)); P.K(Math.max(tFeels + 0.15, eart
 dropKeys(jup, false);
 P.K(jup.stop + 0.05, {a1: -1.57, a2: -1.57, b1: 1.57, b2: 1.57, eo: 1.9, mo: 0.2, ly: 0, lfx: -60, rfx: 60, lfy: 120, rfy: 120}, 'in');
 // Saturn: falls and spins in the wind
-dropKeys(sat, false);
+dropKeys(sat, false, {px: 830});
 P.K(sat.stop, {...POSE.ohNo, hy: 142}); P.H(c5 - 0.05);
 // Uranus: freezes solid in mid-fall
 dropKeys(ura, false);
@@ -107,7 +107,7 @@ P.K(Math.max(nep.stop + 0.9, c7 - 0.3), {px: 1500, rot: 1.2, lean: -0.5}, 'in');
 dropKeys(ven, true, {rot: 0, lean: 0});
 act.bounce(P, ven.land + 0.3, 2, 40);
 P.H(ven.stop - 0.05); P.K(ven.stop + 0.05, {xe: 1, eo: 1, mo: 0.4, brow: 0, a1: -0.5, a2: -0.3, b1: 0.5, b2: 0.3}, 'lin');
-act.faint(P, ven.stop + 0.35, 1040);
+act.faint(P, ven.stop + 0.35, 1080);
 // space: floating, arms out; shrugs at "matches"
 P.H(space.a); P.K(space.a + 0.01, {...STAND, ...REST, px: HX, rot: 0, xe: 0, a1: -1.3, a2: -1.6, b1: 1.3, b2: 1.6, lfx: -40, lfy: 130, rfx: 40, rfy: 138, eo: 1.2, mo: 0, brow: 0, face: 0.2, lean: 0, tilt: 0}, 'lin');
 P.K(Math.max(tMatches, space.a + 0.5), {...POSE.shrug});
@@ -128,10 +128,11 @@ const dyAt = (i: number, t: number) => {
   if (!isGas(s.kind)) return drop;
   const k = Math.max(0, t - s.land), after = Math.max(0, t - s.stop - 0.2);
   const acc = {jupiter: 1100, saturn: 0, uranus: 400, neptune: 0}[s.kind as 'jupiter'] ?? 0;
+  if (s.kind === 'saturn') return drop - 40 * smooth(seg(t, s.land, s.land + 1.2)) + 20 * Math.sin(t * 2);   // tumbles in place, held up by the wind
   return drop + 80 * k + acc * after * after;
 };
 const flat = (t: number) => (t < jup.stop || t > nextA(3) ? 0 : Math.min(1.1, eback(seg(t, jup.stop, jup.stop + 0.18))));
-const spin = (t: number) => (t < sat.land || t > nextA(4) ? 0 : 1.6 * (t - sat.land) + 5 * Math.max(0, t - sat.stop) ** 2);
+const spin = (t: number) => (t < sat.land || t > nextA(4) ? 0 : 110 * (t - sat.land) + 160 * Math.max(0, t - sat.stop) ** 1.4);   // degrees, about his middle
 const ice = (t: number) => (t < ura.stop - 0.1 || t > nextA(5) ? 0 : seg(t, ura.stop - 0.1, ura.stop + 0.12));
 const soot = (t: number) => (t < ven.stop || t > nextA(7) ? 0 : seg(t, ven.stop, ven.stop + 0.15));
 const hatGone = (t: number) => (t >= nep.a + 0.45 && t < nextA(6) ? t - (nep.a + 0.45) : -1);
@@ -184,7 +185,7 @@ const Host: React.FC<{t: number; p: Pose; ground: number; shadow: boolean; i: nu
   const kind = SC[i].kind, inScene = i < SC.length;
   const f = kind === 'jupiter' ? flat(t) : 0, ic = kind === 'uranus' ? ice(t) : 0, so = kind === 'venus' ? soot(t) : 0, hg = kind === 'neptune' ? hatGone(t) : -1;
   const R = rig(p, t), hx = p.px + R.head[0] * S, hy = ground + R.head[1] * S, ang = (R.ang * 180) / Math.PI;
-  const cyB = ground - 150 * S, sx = 1 + 0.8 * f, sy = 1 - 0.7 * f;
+  const cyB = ground - (kind === 'saturn' ? 250 : 150) * S, sx = 1 + 0.8 * f, sy = 1 - 0.7 * f;
   const lift = Math.max(0, p.eo - 1.45) * 70;
   const hat = inScene && hg < 0 ? (
     <g transform={`translate(${hx} ${hy}) rotate(${ang}) scale(${S})`}><CrumpleHat t={t} lift={lift} crumple={so} smoke={so} /></g>
@@ -199,7 +200,7 @@ const Host: React.FC<{t: number; p: Pose; ground: number; shadow: boolean; i: nu
   );
   return (
     <g>
-      <g transform={`translate(${p.px} ${cyB}) scale(${sx} ${sy}) translate(${-p.px} ${-cyB})`}>
+      <g transform={`translate(${p.px} ${cyB}) rotate(${kind === 'saturn' ? spin(t) : 0}) scale(${sx} ${sy}) translate(${-p.px} ${-cyB})`}>
         {so > 0.01 ? <g><g opacity={1 - so}>{body}</g><g opacity={so} filter="url(#prSoot)">{body}</g></g> : body}
       </g>
       {ic > 0.01 && (
@@ -219,7 +220,6 @@ export const PlanetRankingEpisode: React.FC = () => (
       const i = sceneAt(t), s = SC[i], out = t >= cutEnd;
       // flailing while falling through gas
       if (!out && isGas(s.kind) && t > s.a && t < s.stop + 0.6 && s.kind !== 'uranus') { p.a2 += 0.4 * Math.sin(t * 16); p.b2 -= 0.4 * Math.sin(t * 16 + 1); p.lfx += 12 * Math.sin(t * 11); p.rfx -= 12 * Math.sin(t * 11 + 2); }
-      if (!out && s.kind === 'saturn') p.rot += spin(t);
       if (!out && s.kind === 'mercury' && t > s.stop) p.px += 3 * Math.sin(t * 50);   // shivering
       if (!out && s.kind === 'mars' && t > tS2 + 0.3 && t < tMarsStop) { p.px += 4 * Math.sin(t * 45); p.hy += 3 * Math.sin(t * 9); }   // straining to hold his breath
       if (!out && s.kind === 'space') { p.rot += 0.35 * Math.sin(t * 1.1); p.a2 += 0.15 * Math.sin(t * 2); p.b2 -= 0.15 * Math.sin(t * 2.3); }
