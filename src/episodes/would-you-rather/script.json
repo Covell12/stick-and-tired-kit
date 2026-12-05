@@ -1,0 +1,100 @@
+[
+ {
+  "id": "s1",
+  "format": "wyr",
+  "text": "A million dollars now, or a penny doubling daily for thirty days.",
+  "gap": 0.35,
+  "options": true,
+  "screen": [
+   "counter: day 1 is one cent"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "The crowd takes the million, since day twenty is only five grand.",
+  "gap": 0.2,
+  "facts": [
+   "day 20: the penny is worth $5,242.88"
+  ],
+  "screen": [
+   "counter: day 10 is $5.12"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Ten doublings later, it's five point three seven million.",
+  "gap": 0.45,
+  "facts": [
+   "ten doublings after day 20 is day 30",
+   "day 30: $5,368,709.12"
+  ],
+  "screen": [
+   "counter: day 27 is $671,088.64",
+   "chip: passes $1M on day 28"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Spend a day on Mercury, or a Mercury year.",
+  "gap": 0.3,
+  "options": true,
+  "screen": [
+   "card: 1 year = 88 Earth days",
+   "chip: fastest planet"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "They pick the day, but a Mercury day lasts over two of its years.",
+  "gap": 0.45,
+  "facts": [
+   "one Mercury solar day (sunrise to sunrise) lasts just over two Mercury years"
+  ],
+  "screen": [
+   "chip: 1 day = 176 Earth days",
+   "chip: 430°C by day, −180°C at night"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "A dollar per step, or a dollar per blink.",
+  "gap": 0.3,
+  "options": true
+ },
+ {
+  "id": "s7",
+  "text": "Steps win, but people average about five thousand a day.",
+  "gap": 0.2,
+  "facts": [
+   "average person walks about 5,000 steps a day (4,961)"
+  ],
+  "screen": [
+   "chip: 717,527 people, 111 countries",
+   "counter: 4,961 steps a day"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "You blink over fourteen thousand times a day, so blinks pay about triple.",
+  "gap": 0.45,
+  "facts": [
+   "people blink about 15 to 20 times a minute, over 14,000 times a day awake",
+   "blinks pay about three times more than steps (derived)"
+  ],
+  "screen": [
+   "counter: 14,400 to 19,200 blinks a day"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Tell me in the comments which you'd pick.",
+  "gap": 0.25,
+  "aside": true
+ },
+ {
+  "id": "s10",
+  "text": "I'll take the penny and go lie down.",
+  "say": "[sighs] I'll take the penny and go lie down.",
+  "aside": true
+ }
+]

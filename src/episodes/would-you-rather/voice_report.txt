@@ -1,0 +1,17 @@
+imported elevenlabs.mp3   duration 35.02s   words 104  (195 words/min)
+
+s1     0.51   4.07  A million dollars now, or a penny doubling daily for thirty days.
+s2     4.35   7.34  The crowd takes the million, since day twenty is only five grand.
+s3     7.55  10.57  Ten doublings later, it's five point three seven million.
+s4    11.07  13.61  Spend a day on Mercury, or a Mercury year.
+s5    13.95  17.29  They pick the day, but a Mercury day lasts over two of its years.
+s6    17.71  20.09  A dollar per step, or a dollar per blink.
+s7    20.51  23.42  Steps win, but people average about five thousand a day.
+s8    23.63  27.55  You blink over fourteen thousand times a day, so blinks pay about triple.
+s9    27.87  30.03  Tell me in the comments which you'd pick.
+s10   30.35  32.09  I'll take the penny and go lie down.
+
+heard back (whole recording):
+  A million dollars now or a penny doubling daily for 30 days. The crowd takes the million since day 20 is only five grand. Ten doublings later, it's five point three seven million. Spend a day on Mercury or a Mercury year. They pick the day, but a mercury day lasts over two of its years. A dollar per step or a dollar per blink. Steps win, but people average about five thousand a day. You blink over fourteen thousand times a day, so blinks pay about triple. Tell me in the comments which you'd pick. I'll take the penny and go lie down.
+
+WARNINGS: 0

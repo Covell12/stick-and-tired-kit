@@ -19,6 +19,7 @@ import {EarthColumn, EarthSlice} from './kit/earth';
 import {GhostDefs, Ghost, JumpBar, RecordBoard, Stadium, sView} from './kit/stadium';
 import {PlanetWorld} from './kit/planets';
 import {SpotBackdrop, SpotRoom} from './kit/spot';
+import {OptionCard, OrBadge, VoteBar, VoteStudio} from './kit/wyr';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -43,6 +44,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['Stadium', <g><GhostDefs /><Stadium t={1} v={sView(0.3, 300)} /><JumpBar v={sView(0.3, 300)} x={0} h={2.45} half={1.4} /><Ghost p={{...DEF, rot: -1.45, hy: 26, a1: -2.6, a2: -2.9, b1: 0.6, b2: 0.4, kn: 1, lfx: 70, lfy: 118, rfx: 92, rfy: 110}} t={1} v={sView(0.3, 300)} x={0.9} h={2.5} labelO={0} /><RecordBoard t={1} title="HIGH JUMP" value="2.45 m" tag="world record" gold={1} /></g>]);   // added by record-scale (src/kit/stadium.tsx)
   sets.splice(sets.length - 1, 0, ['PlanetWorld mars', <PlanetWorld t={1} kind="mars" />], ['PlanetWorld mercury', <PlanetWorld t={1} kind="mercury" split={770} />], ['PlanetWorld saturn', <PlanetWorld t={1} kind="saturn" sink={400} />], ['PlanetWorld venus', <PlanetWorld t={1} kind="venus" />]);   // added by planet-ranking (src/kit/planets.tsx)
   sets.splice(sets.length - 1, 0, ['SpotRoom', <g><SpotBackdrop t={1} spin={0} /><g transform="translate(60 110)"><SpotRoom kind="bedroom" t={1} id="galSA" /></g><g transform="translate(60 690)"><SpotRoom kind="classroom" t={1} id="galSB" /></g><g transform="translate(60 1270)"><SpotRoom kind="kitchen" t={1} alt id="galSC" /></g></g>]);   // added by spot-difference (src/kit/spot.tsx)
+  sets.splice(sets.length - 1, 0, ['VoteStudio', <g><VoteStudio t={1} votes={0.35} raise={1}><OptionCard t={1} side={-1} x={40} title="RED" /><OptionCard t={1} side={1} x={560} title="BLUE" /><OrBadge t={1} /></VoteStudio><VoteBar t={1} share={0.35} /></g>]);   // added by would-you-rather (src/kit/wyr.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
