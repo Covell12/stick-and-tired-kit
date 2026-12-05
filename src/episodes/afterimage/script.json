@@ -1,0 +1,11 @@
+[
+ {"id": "l1", "format": "illusion", "text": "Stare at the red dot", "note": "top line from frame 0 to 6.6 s, and again from 36.7 s for the loop"},
+ {"id": "l2", "text": "Don't move your eyes", "note": "top line, 6.6 to 13.4 s"},
+ {"id": "l3", "text": "Keep looking at the dot", "note": "top line, 13.4 to 20 s"},
+ {"id": "l4", "text": "Now look here", "note": "the white hold, 20 to 27 s, small dark line just above the mark where the dot was"},
+ {"id": "l5", "text": "The real colours", "note": "the real picture rises in, 27.6 to 30.45 s"},
+ {"id": "l6", "text": "On screen", "note": "slider label over the negative, left"},
+ {"id": "l7", "text": "In your eyes", "note": "slider label over the real colours, right"},
+ {"id": "l8", "text": "Your colour cells got tired", "note": "33.4 to 35.2 s, the host yawns; sourced in sources.md"},
+ {"id": "l9", "text": "Comment if it worked", "note": "35.25 to 36.4 s; then the negative slides back over everything (loop)"}
+]

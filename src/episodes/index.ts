@@ -31,6 +31,7 @@ import {duration as planet_rankingDuration, PlanetRankingEpisode} from './planet
 import {duration as spot_differenceDuration, SpotDifferenceEpisode} from './spot-difference/Episode';
 import {duration as would_you_ratherDuration, WouldYouRatherEpisode} from './would-you-rather/Episode';
 import {duration as earth_speedrunDuration, EarthSpeedrunEpisode} from './earth-speedrun/Episode';
+import {duration as afterimageDuration, AfterimageEpisode} from './afterimage/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -66,5 +67,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'spot-difference', component: SpotDifferenceEpisode, duration: spot_differenceDuration},
   {id: 'would-you-rather', component: WouldYouRatherEpisode, duration: would_you_ratherDuration},
   {id: 'earth-speedrun', component: EarthSpeedrunEpisode, duration: earth_speedrunDuration},
+  {id: 'afterimage', component: AfterimageEpisode, duration: afterimageDuration},
   // NEW_EPISODES_ABOVE
 ];

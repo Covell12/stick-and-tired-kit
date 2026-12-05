@@ -1,0 +1,206 @@
+{
+ "format": "illusion",
+ "kind": "stickman-loop",
+ "title": "stare at the dot for 20 seconds (negative afterimage, loop)",
+ "note": "No voice. 'beats' are scene times in seconds so tools/sheet.py takes contact-sheet frames from every stage; they are not a music grid. On-screen lines are in script.json (tools/script_check.py, format illusion). 'still_ok' lists the windows where the picture must not move for the illusion to work; tools/motion_check.py excuses them and says so.",
+ "frames": 1110,
+ "still_ok": [
+  [
+   0,
+   20.0,
+   "stare: the negative must stay perfectly still for the afterimage to form"
+  ],
+  [
+   20.0,
+   27.0,
+   "white hold: the viewer looks at the afterimage on a plain white screen"
+  ]
+ ],
+ "music": {
+  "file": "music.wav",
+  "title": "Chill Wave",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64731798",
+  "section": "126.58 s to 163.58 s of the track: the quiet breakdown under the stare and the white hold, the full groove coming back exactly at the reveal (153.58 s of the track = 27.0 s of the video); 0.4 s fade in, 0.6 s fade out",
+  "credit": "\"Chill Wave\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0, https://creativecommons.org/licenses/by/3.0/"
+ },
+ "sfx": "kit recordings only (BigSoundBank, Joseph Sardin, CC0): tick, bell, whoosh, pop, sigh",
+ "bpm": null,
+ "drop_beat": null,
+ "beats": [
+  0,
+  3.3,
+  6.6,
+  10,
+  13.4,
+  16.7,
+  20,
+  23.5,
+  27,
+  28.6,
+  30.45,
+  31.6,
+  33.4,
+  35.25,
+  36.4,
+  36.97
+ ],
+ "cards": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "media": null,
+   "text": [
+    "Stare at the red dot"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "media": null,
+   "text": [
+    "Don't move your eyes"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "media": null,
+   "text": [
+    "Keep looking at the dot"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "media": null,
+   "text": [
+    "Now look here"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "media": null,
+   "text": [
+    "The real colours"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "media": null,
+   "text": [
+    "On screen",
+    "In your eyes"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "media": null,
+   "text": [],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    12,
+    13
+   ],
+   "media": null,
+   "text": [
+    "Your colour cells got tired"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "media": null,
+   "text": [
+    "Comment if it worked"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "media": null,
+   "text": [
+    "Stare at the red dot"
+   ],
+   "source": "drawn illusion; how it works is in sources.md"
+  }
+ ],
+ "media": []
+}

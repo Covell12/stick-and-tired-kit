@@ -59,7 +59,9 @@ MACHINE = [(r'[\u2014\u2013]|\s-\s|--', 'a dash'), (r'\.\.\.|\u2026', 'an ellips
 # spot the difference (no voice, added Dec 4, 2026 by spot-difference): script.json holds only the ON-SCREEN lines, one item each
 # ({"id", "text"}); nothing is spoken, so there are no facts, no length estimate and no lie-down. Each line gets the machine-text checks
 # (dashes, ellipses, semicolons, colons, questions, banned phrases), sentence case, 6 words at most; the end card (last two lines) asks for a comment.
-if FORMAT == 'spot':
+# illusion (no voice, added Dec 4, 2026 by afterimage): an optical illusion the viewer does with their own eyes ("stare at the dot for
+# 20 seconds"). Same shape of script.json as spot (only the on-screen lines) and the same checks, comment line on the end card included.
+if FORMAT in ('spot', 'illusion'):
     bad = []
     for x in script:
         line = x['text']; print(f"  {x['id']:<4} {len(line.split()):>2}w  {line}")
@@ -71,7 +73,7 @@ if FORMAT == 'spot':
         if len(letters_only) > 5 and letters_only.isupper(): bad.append(f"{x['id']}: \"{line}\" is in capitals; use sentence case.")
         if len(line.split()) > 6: bad.append(f"{x['id']}: {len(line.split())} words; 6 at most on screen.")
     if 'comment' not in ' '.join(x['text'] for x in script[-2:]).lower(): bad.append('the end card (last two lines) should ask for a comment.')
-    print(f"\n{ep} (spot): {len(script)} on-screen lines, no narration")
+    print(f"\n{ep} ({FORMAT}): {len(script)} on-screen lines, no narration")
     for b in bad: print('FAIL', b)
     print('OK' if not bad else f'{len(bad)} to fix'); sys.exit(1 if bad else 0)
 fails, warns, rows = [], [], []
