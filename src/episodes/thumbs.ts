@@ -37,6 +37,7 @@ import {Thumbnail as everyone_jumpsThumb} from './everyone-jumps/thumb';
 import {Thumbnail as dollar_povThumb} from './dollar-pov/thumb';
 import {Thumbnail as roman_dayThumb} from './roman-day/thumb';
 import {Thumbnail as paper_foldThumb} from './paper-fold/thumb';
+import {Thumbnail as phone_evolutionThumb} from './phone-evolution/thumb';
 // NEW_THUMB_IMPORTS_ABOVE
 
 /** One custom thumbnail per Short (src/episodes/<name>/thumb.tsx, GUIDE.md section 7b). Root.tsx turns each into the still "thumb-<name>";
@@ -81,5 +82,6 @@ export const THUMBS: Record<string, React.FC> = {
   'dollar-pov': dollar_povThumb,
   'roman-day': roman_dayThumb,
   'paper-fold': paper_foldThumb,
+  'phone-evolution': phone_evolutionThumb,
   // NEW_THUMBS_ABOVE
 };

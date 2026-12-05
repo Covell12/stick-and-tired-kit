@@ -37,6 +37,7 @@ import {duration as everyone_jumpsDuration, EveryoneJumpsEpisode} from './everyo
 import {duration as dollar_povDuration, DollarPovEpisode} from './dollar-pov/Episode';
 import {duration as roman_dayDuration, RomanDayEpisode} from './roman-day/Episode';
 import {duration as paper_foldDuration, PaperFoldEpisode} from './paper-fold/Episode';
+import {duration as phone_evolutionDuration, PhoneEvolutionEpisode} from './phone-evolution/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -78,5 +79,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'dollar-pov', component: DollarPovEpisode, duration: dollar_povDuration},
   {id: 'roman-day', component: RomanDayEpisode, duration: roman_dayDuration},
   {id: 'paper-fold', component: PaperFoldEpisode, duration: paper_foldDuration},
+  {id: 'phone-evolution', component: PhoneEvolutionEpisode, duration: phone_evolutionDuration},
   // NEW_EPISODES_ABOVE
 ];

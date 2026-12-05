@@ -1,0 +1,155 @@
+{
+ "format": "timeline",
+ "kind": "stickman-loop",
+ "title": "phones, 1973 to 2026 (evolution timeline, loop)",
+ "note": "No voice. A year counter rolls from 1973 to 2026 while the phone in the host's hands morphs through nine stops, then a balance scale payoff and a rewind into frame 0. 'beats' are scene times in seconds (stops land on the 120 BPM beat grid of the music), listed so tools/sheet.py takes contact-sheet frames from every stop; on-screen lines are in script.json (checked by tools/script_check.py, format timeline).",
+ "frames": 1020,
+ "music": {
+  "file": "music.wav",
+  "title": "Digital Lemonade",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/?curid=64730770",
+  "section": "32.06 s to 66.06 s of the track (68 beats at 120 BPM, grid fitted with librosa: 0.5000 s a beat, first beat at 0.063 s); last 0.6 s crossfaded into the 0.6 s before 32.06 s so the audio loops",
+  "credit": "\"Digital Lemonade\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0, https://creativecommons.org/licenses/by/3.0/"
+ },
+ "sfx": "kit recordings only (BigSoundBank, Joseph Sardin, CC0)",
+ "bpm": 120,
+ "drop_beat": null,
+ "beats": [
+  0,
+  4,
+  7,
+  10,
+  13,
+  16,
+  19,
+  22,
+  25,
+  27.9,
+  29.15,
+  30.75,
+  33.0,
+  34.0
+ ],
+ "cards": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  },
+  {
+   "beats": [
+    12,
+    13
+   ],
+   "media": null,
+   "text": [],
+   "source": "see sources.md"
+  }
+ ],
+ "media": []
+}
