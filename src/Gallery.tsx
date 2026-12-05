@@ -23,6 +23,7 @@ import {OptionCard, OrBadge, VoteBar, VoteStudio} from './kit/wyr';
 import {DeepTime} from './kit/deeptime';
 import {Invert, StareDot, SunnyHill} from './kit/afterimage';
 import {BigStopwatch, ClockShop} from './kit/pause';
+import {CrowdIsland, Countdown} from './kit/crowd';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -51,6 +52,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['DeepTime molten', <DeepTime t={0.05} age={4.53e9} impact={-0.15} id="g1" />], ['DeepTime 3 Ga', <DeepTime t={9} age={3.0e9} impact={8} id="g2" />], ['DeepTime snowball', <DeepTime t={25.5} age={0.68e9} impact={25} id="g3" />], ['DeepTime dinosaurs', <DeepTime t={29} age={0.12e9} impact={29} asteroid={-0.15} dinoPhase={0.3} id="g4" />]);   // added by earth-speedrun (src/kit/deeptime.tsx)
   sets.splice(sets.length - 1, 0, ['SunnyHill', <SunnyHill t={1} hand={[260, 1010]} id="galSun" />], ['SunnyHill in Invert', <g><Invert id="galInv"><SunnyHill t={1} hand={[260, 1010]} id="galSunN" /></Invert><g transform="translate(540 1030)"><StareDot frac={0.3} left={14} /></g></g>]);   // added by afterimage (src/kit/afterimage.tsx)
   sets.splice(sets.length - 1, 0, ['ClockShop', <g><ClockShop t={1.3} cuckoo={[1]} /><g transform="translate(540 770)"><BigStopwatch r={270} hund={999} /></g></g>]);   // added by pause-challenge (src/kit/pause.tsx)
+  sets.splice(sets.length - 1, 0, ['CrowdIsland', <CrowdIsland t={1}><Countdown n="3" u={0.3} /></CrowdIsland>], ['CrowdIsland wide, jumping', <CrowdIsland t={1} view="wide" air={0.8} />]);   // added by everyone-jumps (src/kit/crowd.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>

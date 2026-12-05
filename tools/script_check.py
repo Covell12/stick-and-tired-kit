@@ -52,6 +52,12 @@ SPEEDRUN = FORMAT == 'speedrun'
 if SPEEDRUN: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 8, 2
 # every format added after Dec 3 (quiz, records, ranking, wyr, speedrun, spot, and any new one) gets the machine-text checks
 MT = FORMAT not in ('explainer', 'story', 'list')
+# whatif ("what if everyone ...", a physics thought experiment, added Dec 4, 2026 by everyone-jumps): frame 1 already shows the setup
+# with a counter or gauge running; each sentence is one step of the physics with a number computed in code from sourced inputs (the
+# arithmetic goes in sources.md); the payoff is the part nobody thinks about. Fewer words because the narration budget is 560 characters.
+# Machine-text checks as for records and ranking, and the text the voice gets must stay within 560 characters.
+WHATIF = FORMAT == 'whatif'
+if WHATIF: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX = 12, 6, 2, (70, 100), (30.0, 42.0)
 QUIZ = FORMAT == 'quiz'
 if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
 # would you rather (added Dec 4, 2026 by would-you-rather): rounds of two options on a split screen, a vote bar the host fills by polling an
@@ -106,6 +112,9 @@ for s in script:
     if MT:   # text that reads machine-written (GUIDE 2c rules), applied to the script and its screen text for every newer format
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
             for pat, what in MACHINE + ([(r'\?', 'a question')] if not QUIZ else []):
+    if QUIZ or RECORDS or RANKING or WHATIF:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
+        for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
+            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING or WHATIF) else []):
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
@@ -120,6 +129,10 @@ if QUIZ:
 elif 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
 if WYR and sum(1 for x in script if x.get('options')) < 3: fails.append('a would you rather needs three rounds (three sentences with "options": true).')
 if (RANKING or WYR) and not any('comment' in x['text'].lower() for x in script[-3:]): fails.append('ask for the viewer\'s pick or ranking in the comments near the end.')
+if RANKING and not any('comment' in x['text'].lower() for x in script[-3:]): fails.append('a ranking should ask for the viewer\'s ranking in the comments near the end.')
+if WHATIF:
+    vt = ' '.join(x.get('say', x['text']) for x in script)
+    if len(vt) > 560: fails.append(f'the voice text is {len(vt)} characters; the narration budget is 560.')
 if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} or more.')
 if screen < SCREEN_MIN: fails.append(f'{screen} screen-only facts; need {SCREEN_MIN} or more.')
 if asides > ASIDES_MAX: fails.append(f'{asides} aside lines; {ASIDES_MAX} at most, sign-off included.')

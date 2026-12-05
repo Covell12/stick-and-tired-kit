@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 EP="$1"; CHROME_BIN="${CHROME:-/usr/bin/google-chrome}"; mkdir -p out
-ARGS=(); [ -x "$CHROME_BIN" ] && ARGS+=(--browser-executable="$CHROME_BIN")
+ARGS=(); [ -x "$CHROME_BIN" ] && ARGS+=(--browser-executable="$CHROME_BIN"); [ -n "${CONC:-}" ] && ARGS+=(--concurrency="$CONC")   # CONC=2 when memory is short (parallel agents)
 npx remotion render src/index.ts "$EP" "out/_raw_$EP.mp4" --crf=18 --log=error "${ARGS[@]}"
 ffmpeg -y -loglevel error -i "out/_raw_$EP.mp4" -c:v copy -af loudnorm=I=${LUFS:--14}:TP=-1.5,alimiter=limit=0.84:level=false -c:a aac -b:a 192k -ar 48000 -movflags +faststart "out/_tmp_$EP.mp4"
 mv "out/_tmp_$EP.mp4" "out/$EP.mp4"; rm -f "out/_raw_$EP.mp4"
