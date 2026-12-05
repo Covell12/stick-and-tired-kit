@@ -112,9 +112,6 @@ for s in script:
     if MT:   # text that reads machine-written (GUIDE 2c rules), applied to the script and its screen text for every newer format
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
             for pat, what in MACHINE + ([(r'\?', 'a question')] if not QUIZ else []):
-    if QUIZ or RECORDS or RANKING or WHATIF:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
-        for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
-            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING or WHATIF) else []):
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
