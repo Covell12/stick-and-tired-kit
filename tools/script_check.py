@@ -67,6 +67,30 @@ if FORMAT == 'spot':
     print(f"\n{ep} (spot): {len(script)} on-screen lines, no narration")
     for b in bad: print('FAIL', b)
     print('OK' if not bad else f'{len(bad)} to fix'); sys.exit(1 if bad else 0)
+# evolution timeline (no voice, added Dec 4, 2026 by phone-evolution): a year counter rolls through dated stops while an object morphs, with
+# short stat tags per stop and a payoff comparison, then it loops. script.json lists every ON-SCREEN line ({"id", "text", "facts"}); each
+# line gets the machine-text checks, sentence case and 6 words at most, and must name the sources.md row(s) it rests on in `facts`
+# (each key must appear in sources.md). Needs 8 or more distinct fact keys (the stops).
+if FORMAT == 'timeline':
+    bad = []
+    src = open(os.path.join(os.path.dirname(ep) if ep.endswith('.json') else f'{root}/src/episodes/{ep}', 'sources.md')).read().lower()
+    keys = set()
+    for x in script:
+        line = x['text']; f = x.get('facts', []); keys |= set(f); print(f"  {x['id']:<4} {len(line.split()):>2}w  {line:<30} {', '.join(f)}")
+        for pat, what in MACHINE + [(r'\?', 'a question')]:
+            if re.search(pat, line): bad.append(f"{x['id']}: {what} in \"{line}\".")
+        for b in BANNED:
+            if re.search(r'\b' + re.escape(b), line.lower()): bad.append(f"{x['id']}: banned phrase \"{b}\".")
+        letters_only = re.sub(r'[^A-Za-z]', '', line)
+        if len(letters_only) > 5 and letters_only.isupper(): bad.append(f"{x['id']}: \"{line}\" is in capitals; use sentence case.")
+        if len(line.split()) > 6: bad.append(f"{x['id']}: {len(line.split())} words; 6 at most on screen.")
+        if not f and not x.get('aside'): bad.append(f"{x['id']}: no fact key; every line on screen needs a sources.md row (or mark it aside).")
+        for k in f:
+            if k.lower() not in src: bad.append(f"{x['id']}: fact key \"{k}\" is not in sources.md.")
+    if len(keys) < 8: bad.append(f'{len(keys)} fact keys; a timeline needs 8 or more stops worth of sourced facts.')
+    print(f"\n{ep} (timeline): {len(script)} on-screen lines, {len(keys)} sourced facts, no narration")
+    for b in bad: print('FAIL', b)
+    print('OK' if not bad else f'{len(bad)} to fix'); sys.exit(1 if bad else 0)
 fails, warns, rows = [], [], []
 words = letters = spoken = screen = asides = 0
 gaps = 0.0
