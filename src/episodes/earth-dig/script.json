@@ -1,0 +1,138 @@
+[
+ {
+  "id": "s1",
+  "format": "list",
+  "text": "I'm digging straight through the Earth to the other side.",
+  "gap": 0.2,
+  "facts": [
+   "a hole straight through the Earth",
+   "out the other side"
+  ],
+  "screen": [
+   "label: 12,742 km to the other side"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "The crust is only about thirty kilometres thick.",
+  "gap": 0.15,
+  "facts": [
+   "the crust (under land)",
+   "about 30 km thick"
+  ],
+  "screen": [
+   "chip: under the ocean only 5 km"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "At twelve kilometres I pass where humans gave up.",
+  "gap": 0.15,
+  "facts": [
+   "deepest hole humans have dug",
+   "about 12 km",
+   "drilling stopped there"
+  ],
+  "screen": [
+   "marker: Kola Superdeep Borehole, 12,262 m",
+   "temperature: 180 °C at the bottom"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "The crust ends at a line called the Moho.",
+  "gap": 0.15,
+  "facts": [
+   "the crust ends at a boundary",
+   "it is called the Moho"
+  ],
+  "screen": [
+   "chip: found in 1909",
+   "chip: from earthquake waves"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "The mantle is solid rock that flows as fast as fingernails grow.",
+  "gap": 0.15,
+  "facts": [
+   "the mantle is solid rock",
+   "the mantle flows",
+   "about as fast as fingernails grow"
+  ],
+  "screen": [
+   "chip: 2 to 3 cm a year",
+   "chip: 84% of the Earth"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "That's almost three thousand kilometres, so I'm here a while.",
+  "gap": 0.2,
+  "facts": [
+   "the mantle is about 2,900 km thick"
+  ],
+  "screen": [
+   "temperature: 3,700 °C at the bottom of the mantle"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "The outer core is liquid iron, and it makes our magnetic field.",
+  "gap": 0.15,
+  "facts": [
+   "the outer core is liquid",
+   "it is iron",
+   "it makes the magnetic field"
+  ],
+  "screen": [
+   "chip: 2,200 km thick",
+   "temperature: 4,500 to 5,500 °C"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "The inner core is solid again, about as hot as the Sun's surface.",
+  "gap": 0.15,
+  "facts": [
+   "the inner core is solid",
+   "about as hot as the surface of the Sun"
+  ],
+  "screen": [
+   "chip: Sun's surface 5,500 °C",
+   "chip: 3.6 million atmospheres"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Falling straight through would take about thirty eight minutes.",
+  "gap": 0.25,
+  "facts": [
+   "falling through the Earth",
+   "about 38 minutes"
+  ],
+  "screen": [
+   "marker: centre of the Earth, 6,371 km",
+   "chip: McGill study, 2015"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "Everybody said China, but from the US you come out in the Indian Ocean.",
+  "gap": 0.25,
+  "facts": [
+   "people say you reach China",
+   "from the US",
+   "you come out in the Indian Ocean"
+  ],
+  "screen": [
+   "chip: Indian Ocean",
+   "chip: most land comes out in water"
+  ]
+ },
+ {
+  "id": "s12",
+  "text": "I'm going to go lie down, then dig back home.",
+  "aside": true
+ }
+]

@@ -1,0 +1,22 @@
+imported elevenlabs.mp3   duration 36.75s   words 116  (207 words/min)
+
+s1     0.35   2.72  I'm digging straight through the Earth to the other side.
+s2     2.99   5.14  The crust is only about thirty kilometres thick.
+s3     5.47   8.04  At twelve kilometres I pass where humans gave up.
+s4     8.35  10.44  The crust ends at a line called the Moho.
+s5    10.75  14.32  The mantle is solid rock that flows as fast as fingernails grow.
+s6    14.59  17.67  That's almost three thousand kilometres, so I'm here a while.
+s7    18.03  21.12  The outer core is liquid iron, and it makes our magnetic field.
+s8    21.39  24.60  The inner core is solid again, about as hot as the Sun's surface.
+s9    24.83  27.36  Falling straight through would take about thirty eight minutes.
+s11   27.71  31.68  Everybody said China, but from the US you come out in the Indian Ocean.
+s12   31.71  33.75  I'm going to go lie down, then dig back home.
+
+heard back (whole recording):
+  I'm digging straight through the earth to the other side. The crust is only about 30 kilometers thick. At 12 kilometers, I pass where humans gave up. The crust ends at a line called the Moho. The mantle is solid rock that flows as fast as fingernails grow. That's almost 3,000 kilometers, so I'm here a while. The outer core is liquid iron, and it makes our magnetic field. The inner core is solid again, about as hot as the sun's surface. Falling straight through would take about 38 minutes. Everybody said China, but from the US, you come out in the Indian Ocean. I'm going to go lie down, then dig back home.
+
+!! WARNING [s2]: script vs heard: kilometres -> kilometers
+!! WARNING [s3]: script vs heard: kilometres -> kilometers
+!! WARNING [s6]: script vs heard: three thousand kilometres -> 3000 kilometers
+!! WARNING [s9]: script vs heard: thirty eight -> 38
+WARNINGS: 4

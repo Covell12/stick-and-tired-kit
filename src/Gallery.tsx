@@ -15,6 +15,7 @@ import {Ridge} from './kit/battlefield';
 import {BackroomsPreview} from './kit/backrooms';
 import {MicroWorld, mView} from './kit/micro';
 import {GalileoProbe, JupiterDeep} from './kit/jupiter';
+import {EarthColumn, EarthSlice} from './kit/earth';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -35,6 +36,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['Backrooms', <BackroomsPreview t={1} />]);   // added by backrooms-loop (src/kit/backrooms.tsx)
   sets.splice(sets.length - 1, 0, ['MicroWorld', <MicroWorld t={1} v={mView(450e-9, 600, 760)} />]);   // added by atom-zoom (src/kit/micro.tsx)
   sets.splice(sets.length - 1, 0, ['JupiterDeep', <g><JupiterDeep t={1} v={depthView(150, 3.4)} flashes={[0.9]} /><DepthMark t={1} v={depthView(150, 3.4)} d={160} at={0} label="Galileo probe" lx={700} /><g transform="translate(800 820)"><GalileoProbe chute={0.7} /></g></g>]);   // added by jupiter-fall (src/kit/jupiter.tsx)
+  sets.splice(sets.length - 1, 0, ['EarthColumn', <EarthColumn t={1} v={depthView(2950, 0.5)} dug={2950} />], ['EarthSlice', <EarthSlice t={1} hole={1} />]);   // added by earth-dig (src/kit/earth.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
