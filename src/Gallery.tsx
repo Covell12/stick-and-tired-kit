@@ -16,6 +16,7 @@ import {BackroomsPreview} from './kit/backrooms';
 import {MicroWorld, mView} from './kit/micro';
 import {GalileoProbe, JupiterDeep} from './kit/jupiter';
 import {EarthColumn, EarthSlice} from './kit/earth';
+import {GhostDefs, Ghost, JumpBar, RecordBoard, Stadium, sView} from './kit/stadium';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -37,6 +38,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['MicroWorld', <MicroWorld t={1} v={mView(450e-9, 600, 760)} />]);   // added by atom-zoom (src/kit/micro.tsx)
   sets.splice(sets.length - 1, 0, ['JupiterDeep', <g><JupiterDeep t={1} v={depthView(150, 3.4)} flashes={[0.9]} /><DepthMark t={1} v={depthView(150, 3.4)} d={160} at={0} label="Galileo probe" lx={700} /><g transform="translate(800 820)"><GalileoProbe chute={0.7} /></g></g>]);   // added by jupiter-fall (src/kit/jupiter.tsx)
   sets.splice(sets.length - 1, 0, ['EarthColumn', <EarthColumn t={1} v={depthView(2950, 0.5)} dug={2950} />], ['EarthSlice', <EarthSlice t={1} hole={1} />]);   // added by earth-dig (src/kit/earth.tsx)
+  sets.splice(sets.length - 1, 0, ['Stadium', <g><GhostDefs /><Stadium t={1} v={sView(0.3, 300)} /><JumpBar v={sView(0.3, 300)} x={0} h={2.45} half={1.4} /><Ghost p={{...DEF, rot: -1.45, hy: 26, a1: -2.6, a2: -2.9, b1: 0.6, b2: 0.4, kn: 1, lfx: 70, lfy: 118, rfx: 92, rfy: 110}} t={1} v={sView(0.3, 300)} x={0.9} h={2.5} labelO={0} /><RecordBoard t={1} title="HIGH JUMP" value="2.45 m" tag="world record" gold={1} /></g>]);   // added by record-scale (src/kit/stadium.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>

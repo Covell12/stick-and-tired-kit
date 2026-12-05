@@ -1,0 +1,63 @@
+voice am_puck  speed 1.1  duration 32.74s  words 103  (208 words/min)
+
+s1     0.35   4.46  I'm trying to match six world records, starting with a long jump of almost nine metres.
+s2     4.66   7.11  Nobody has jumped farther since nineteen ninety one.
+s3     7.31  10.79  The high jump record is two point four five metres, way over my head.
+s4    10.99  13.94  The hundred metre record is nine point five eight seconds.
+s5    14.14  18.00  In March the pole vault record went up again to six point three one metres.
+s6    18.20  21.52  A greyhound once jumped one point nine metres, higher than my head.
+s7    21.72  24.54  Last December, a paper plane flew ninety eight metres.
+s8    24.89  26.81  That's eleven times the long jump record.
+s9    27.06  29.82  I'm going to go lie down, then try the long jump again.
+
+[s1] I'm trying to match six world records, starting with a long jump of almost nine metres.
+    phonemes  : aɪm tɹˈaɪɪŋ tə mˈætʃ sˈɪks wˈɜːld ɹˈɛkɚdz,
+    phonemes  : stˈɑːɹɾɪŋ wɪð ɐ lˈɔŋ dʒˈʌmp ʌv ˈɔːlmoʊst nˈaɪn mˈiːɾɚz.
+    heard back: I'm trying to match 6-wool records, starting with a long jump of almost 9 meters.
+    !! WARNING: heard differently: world -> wool   (names often differ in spelling only; judge by the phonemes above)
+
+[s2] Nobody has jumped farther since nineteen ninety one.
+    phonemes  : nˈoʊbɑːdi hɐz dʒˈʌmpt fˈɑːɹðɚ sˈɪns nˈaɪntiːn nˈaɪnti wˌʌn.
+    heard back: Nobody has jumped farther since 1991.
+    !! WARNING: heard differently: nineteen/ninety/one -> 1991   (names often differ in spelling only; judge by the phonemes above)
+
+[s3] The high jump record is two point four five metres, way over my head.
+    phonemes  : ðə hˈaɪ dʒˈʌmp ɹˈɛkɚd ɪz tˈuː pˈɔɪnt fˈɔːɹ fˈaɪv mˈiːɾɚz,
+    phonemes  : wˈeɪ ˌoʊvɚ maɪ hˈɛd.
+    heard back: The high jump record is 2.45 meters. We over my head.
+    !! WARNING: heard differently: point/four/five -> 45; way -> we   (names often differ in spelling only; judge by the phonemes above)
+
+[s4] The hundred metre record is nine point five eight seconds.
+    phonemes  : ðə hˈʌndɹɪd mˈiːɾɚ ɹˈɛkɚd ɪz nˈaɪn pˈɔɪnt fˈaɪv ˈeɪt sˈɛkəndz.
+    heard back: The 100 meter record is 9.58 seconds.
+    !! WARNING: heard differently: hundred/metre -> 100/meter; point/five/eight -> 58   (names often differ in spelling only; judge by the phonemes above)
+
+[s5] In March the pole vault record went up again to six point three one metres.
+    phonemes  : ɪn mˈɑːɹtʃ ðə pˈoʊl vˈɔlt ɹˈɛkɚd wɛnt ˌʌp ɐɡˈɛn tə sˈɪks pˈɔɪnt θɹˈiː wˈʌn mˈiːɾɚz.
+    heard back: In March the pole vault record went up again to 6.31 meters.
+    !! WARNING: heard differently: point/three -> thirty   (names often differ in spelling only; judge by the phonemes above)
+
+[s6] A greyhound once jumped one point nine metres, higher than my head.
+    phonemes  : ɐ ɡɹˈeɪhaʊnd wˈʌns dʒˈʌmpt wˈʌn pˈɔɪnt nˈaɪn mˈiːɾɚz,
+    phonemes  : hˈaɪɚ ðɐn maɪ hˈɛd.
+    heard back: Greyhound once jumped 1.9 meters. Higher than my head.
+    !! WARNING: heard differently: a -> -; point -> -   (names often differ in spelling only; judge by the phonemes above)
+
+[s7] Last December, a paper plane flew ninety eight metres.
+    phonemes  : lˈæst dᵻsˈɛmbɚ,
+    phonemes  : ɐ pˈeɪpɚ plˈeɪn flˈuː nˈaɪnti ˈeɪt mˈiːɾɚz.
+    heard back: Last December, a paper plane flew 98 meters.
+    !! WARNING: heard differently: ninety/eight -> 98   (names often differ in spelling only; judge by the phonemes above)
+
+[s8] That's eleven times the long jump record.
+    phonemes  : ðæts ᵻlˈɛvən tˈaɪmz ðə lˈɔŋ dʒˈʌmp ɹˈɛkɚd.
+    heard back: That's 11 times the long jump record.
+
+[s9] I'm going to go lie down, then try the long jump again.
+    voiced as : [sighs] I'm going to go lie down, then try the long jump again.
+    phonemes  : sˈaɪz aɪm ɡˌoʊɪŋ tə ɡˌoʊ lˈaɪ dˈaʊn,
+    phonemes  : ðˈɛn tɹˈaɪ ðə lˈɔŋ dʒˈʌmp ɐɡˈɛn.
+    heard back: Size I'm going to go lie down, then try the long jump again.
+    !! WARNING: heard differently: sighs -> size   (names often differ in spelling only; judge by the phonemes above)
+
+WARNINGS: 8

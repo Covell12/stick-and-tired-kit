@@ -1,0 +1,110 @@
+[
+ {
+  "id": "s1",
+  "format": "records",
+  "text": "I'm trying to match six world records, starting with a long jump of almost nine metres.",
+  "gap": 0.2,
+  "facts": [
+   "men's long jump world record",
+   "8.95 m, almost nine metres"
+  ],
+  "screen": [
+   "marker: 8.95 m world record"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Nobody has jumped farther since nineteen ninety one.",
+  "gap": 0.2,
+  "facts": [
+   "set in 1991",
+   "unbeaten since, 35 years"
+  ],
+  "screen": [
+   "chip: Tokyo, 1991"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "The high jump record is two point four five metres, way over my head.",
+  "gap": 0.2,
+  "facts": [
+   "men's high jump world record",
+   "2.45 m"
+  ],
+  "screen": [
+   "label: 65 cm over my head",
+   "chip: Salamanca, 1993"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "The hundred metre record is nine point five eight seconds.",
+  "gap": 0.2,
+  "facts": [
+   "men's 100 m world record",
+   "9.58 s"
+  ],
+  "screen": [
+   "chip: Berlin, 2009",
+   "speed: 37.6 km/h average"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "In March the pole vault record went up again to six point three one metres.",
+  "gap": 0.2,
+  "facts": [
+   "men's pole vault world record",
+   "raised in March 2026",
+   "6.31 m"
+  ],
+  "screen": [
+   "chip: raised for the 15th time",
+   "label: 3.5 of me"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "A greyhound once jumped one point nine metres, higher than my head.",
+  "gap": 0.2,
+  "facts": [
+   "highest jump by a dog",
+   "a greyhound",
+   "191.7 cm, higher than a 1.8 m person"
+  ],
+  "screen": [
+   "chip: Maryland, 2017"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Last December, a paper plane flew ninety eight metres.",
+  "gap": 0.35,
+  "facts": [
+   "farthest flight by a paper aircraft",
+   "98.43 m",
+   "December 2025"
+  ],
+  "screen": [
+   "chip: one A4 sheet, indoors"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "That's eleven times the long jump record.",
+  "gap": 0.25,
+  "facts": [
+   "98.43 m is 11 times 8.95 m"
+  ],
+  "screen": [
+   "label: 55 of me"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "I'm going to go lie down, then try the long jump again.",
+  "say": "[sighs] I'm going to go lie down, then try the long jump again.",
+  "aside": true
+ }
+]
