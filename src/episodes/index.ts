@@ -27,6 +27,7 @@ import {duration as atom_zoomDuration, AtomZoomEpisode} from './atom-zoom/Episod
 import {duration as jupiter_fallDuration, JupiterFallEpisode} from './jupiter-fall/Episode';
 import {duration as earth_digDuration, EarthDigEpisode} from './earth-dig/Episode';
 import {duration as record_scaleDuration, RecordScaleEpisode} from './record-scale/Episode';
+import {duration as planet_rankingDuration, PlanetRankingEpisode} from './planet-ranking/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -58,5 +59,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'jupiter-fall', component: JupiterFallEpisode, duration: jupiter_fallDuration},
   {id: 'earth-dig', component: EarthDigEpisode, duration: earth_digDuration},
   {id: 'record-scale', component: RecordScaleEpisode, duration: record_scaleDuration},
+  {id: 'planet-ranking', component: PlanetRankingEpisode, duration: planet_rankingDuration},
   // NEW_EPISODES_ABOVE
 ];

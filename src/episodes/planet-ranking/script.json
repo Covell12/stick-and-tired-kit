@@ -1,0 +1,138 @@
+[
+ {
+  "id": "s1",
+  "format": "ranking",
+  "text": "Every planet, ranked by how long I'd last without a suit.",
+  "gap": 0.15,
+  "facts": [
+   "planets ranked by published survival estimates without a suit"
+  ],
+  "screen": [
+   "board: 8 planets, S to F"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Mars air is a hundred times thinner, so I get about two minutes.",
+  "gap": 0.15,
+  "facts": [
+   "Mars air over 100 times thinner than Earth's (6.35 mbar)",
+   "about two minutes on Mars"
+  ],
+  "screen": [
+   "chip: 95% carbon dioxide",
+   "chip: about −60 °C"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Mercury has no real air, so two minutes again.",
+  "gap": 0.15,
+  "facts": [
+   "Mercury has no real atmosphere, only a thin exosphere",
+   "about two minutes on Mercury (between day and night)"
+  ],
+  "screen": [
+   "chip: 430 °C by day",
+   "chip: −180 °C at night"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Earth gets me about eighty years, which feels long.",
+  "gap": 0.2,
+  "facts": [
+   "Earth: about 80 years"
+  ],
+  "screen": [
+   "chip: 21% oxygen"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Jupiter has no surface, and I'm crushed in under a second.",
+  "gap": 0.15,
+  "facts": [
+   "Jupiter has no true surface",
+   "you sink until the pressure crushes you",
+   "less than one second on Jupiter"
+  ],
+  "screen": [
+   "chip: 11 Earths wide"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Saturn too, with wind near eighteen hundred kilometres an hour.",
+  "gap": 0.15,
+  "facts": [
+   "Saturn has no true surface either, less than one second",
+   "Saturn winds about 1,800 km/h (500 m/s)"
+  ],
+  "screen": [
+   "chip: 1,100 mph",
+   "stopwatch: under 1 s"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "Uranus is the coldest planet.",
+  "gap": 0.15,
+  "facts": [
+   "Uranus is the coldest planet"
+  ],
+  "screen": [
+   "chip: −224 °C",
+   "stopwatch: under 1 s"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Neptune has the fastest wind, over two thousand kilometres an hour.",
+  "gap": 0.2,
+  "facts": [
+   "Neptune has the fastest winds in the solar system",
+   "over 2,000 km/h"
+  ],
+  "screen": [
+   "chip: 1,200 mph",
+   "stopwatch: under 1 s"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Venus gets called Earth's twin, and it cooks me in under a second.",
+  "gap": 0.3,
+  "facts": [
+   "Venus is called Earth's twin",
+   "less than one second on Venus, from the heat"
+  ],
+  "screen": [
+   "chip: 465 °C, melts lead",
+   "chip: 92× Earth's pressure"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "My second place only matches empty space.",
+  "gap": 0.25,
+  "facts": [
+   "survival on Mars is about the same as in space, about two minutes"
+  ],
+  "screen": [
+   "chip: out cold in about 15 s"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "Tell me in the comments which one I got wrong.",
+  "gap": 0.2,
+  "aside": true
+ },
+ {
+  "id": "s12",
+  "text": "I'll lie down on Earth before they drop me on Mars again.",
+  "say": "[sighs] I'll lie down on Earth before they drop me on Mars again.",
+  "aside": true
+ }
+]
