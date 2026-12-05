@@ -1,4 +1,4 @@
-voice am_puck  speed 1.1  duration 32.31s  words 113  (232 words/min)
+voice am_puck  speed 1.1  duration 32.38s  words 113  (231 words/min)
 
 s1     0.35   3.65  One day as a Roman legionary, and the trumpet already woke me up.
 s2     3.85   6.00  I share one tent with seven guys and a mule.
@@ -7,10 +7,10 @@ s4     9.05  12.03  My pack weighs sixty Roman pounds, and the weapons don't cou
 s5    12.23  14.65  Every night we dig a ditch and build a walled camp.
 s6    14.85  17.04  Dinner is wheat we grind on our own hand mill.
 s7    17.39  20.35  The pay is two hundred and twenty five denarii a year.
-s7b   20.55  22.60  Tacitus says that's ten bronze coins a day.
-s8    22.85  25.07  Out of that I pay for my own boots and my tent.
-s9    25.27  26.87  I signed up for at least twenty years.
-s10   27.17  29.39  I'm going to go lie down next to the mule.
+s7b   20.55  22.67  Tacitus says that's ten copper coins a day.
+s8    22.92  25.14  Out of that I pay for my own boots and my tent.
+s9    25.34  26.94  I signed up for at least twenty years.
+s10   27.24  29.46  I'm going to go lie down next to the mule.
 
 [s1] One day as a Roman legionary, and the trumpet already woke me up.
     phonemes  : wˈʌn dˈeɪ æz ɐ ɹˈoʊmən lˈiːdʒənˌɛɹi,
@@ -45,10 +45,10 @@ s10   27.17  29.39  I'm going to go lie down next to the mule.
     heard back: The pay is 225 denariya a year.
     !! WARNING: heard differently: two/hundred/and/twenty/five/denarii -> 225/denariya   (names often differ in spelling only; judge by the phonemes above)
 
-[s7b] Tacitus says that's ten bronze coins a day.
-    phonemes  : tˈæsɪɾəs sˈɛz ðæts tˈɛn bɹˈɑːnz kˈɔɪnz ɐ dˈeɪ.
-    heard back: Acidus says that's 10 bronze coins a day.
-    !! WARNING: heard differently: tacitus -> acidus   (names often differ in spelling only; judge by the phonemes above)
+[s7b] Tacitus says that's ten copper coins a day.
+    phonemes  : tˈæsɪɾəs sˈɛz ðæts tˈɛn kˈɑːpɚ kˈɔɪnz ɐ dˈeɪ.
+    heard back: The acidist says that's 10 copper coins a day.
+    !! WARNING: heard differently: tacitus -> the/acidist   (names often differ in spelling only; judge by the phonemes above)
 
 [s8] Out of that I pay for my own boots and my tent.
     phonemes  : ˌaʊɾəv ðæt aɪ pˈeɪ fɔːɹ maɪ ˈoʊn bˈuːts ænd maɪ tˈɛnt.
