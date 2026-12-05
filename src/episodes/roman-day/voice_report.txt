@@ -1,0 +1,21 @@
+imported elevenlabs.mp3   duration 35.24s   words 113  (211 words/min)
+
+s1     0.51   3.74  One day as a Roman legionary, and the trumpet already woke me up.
+s2     4.19   6.63  I share one tent with seven guys and a mule.
+s3     6.91   9.77  Today we march twenty Roman miles in five hours.
+s4    10.03  13.22  My pack weighs sixty Roman pounds, and the weapons don't count.
+s5    13.63  15.97  Every night we dig a ditch and build a walled camp.
+s6    16.35  18.67  Dinner is wheat we grind on our own hand mill.
+s7    18.99  21.73  The pay is two hundred and twenty five denarii a year.
+s7b   21.95  24.32  Tacitus says that's ten copper coins a day.
+s8    24.59  27.05  Out of that I pay for my own boots and my tent.
+s9    27.39  30.06  I signed up for at least twenty years.
+s10   30.35  32.26  I'm going to go lie down next to the mule.
+
+heard back (whole recording):
+  One day as a Roman legionary, and the trumpet already woke me up. I share one tent with seven guys and a mule. Today, we march 20 Roman miles in five hours. My pack weighs 60 Roman pounds, and the weapons don't count. Every night, we dig a ditch and build a walled camp. Dinner is wheat we grind on our own handmill. The pay is 225 denarii a year. Tacitus says that's 10 copper coins a day. Out of that, I pay for my own boots and my tent. I signed up for at least 20 years. I'm going to go lie down next to the mule.
+
+!! WARNING [s4]: script vs heard: sixty -> 60
+!! WARNING [s6]: script vs heard: hand mill -> handmill
+!! WARNING [s7]: script vs heard: two hundred and twenty five -> 225
+WARNINGS: 3

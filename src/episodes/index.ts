@@ -35,6 +35,7 @@ import {duration as afterimageDuration, AfterimageEpisode} from './afterimage/Ep
 import {duration as pause_challengeDuration, PauseChallengeEpisode} from './pause-challenge/Episode';
 import {duration as everyone_jumpsDuration, EveryoneJumpsEpisode} from './everyone-jumps/Episode';
 import {duration as dollar_povDuration, DollarPovEpisode} from './dollar-pov/Episode';
+import {duration as roman_dayDuration, RomanDayEpisode} from './roman-day/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -74,5 +75,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'pause-challenge', component: PauseChallengeEpisode, duration: pause_challengeDuration},
   {id: 'everyone-jumps', component: EveryoneJumpsEpisode, duration: everyone_jumpsDuration},
   {id: 'dollar-pov', component: DollarPovEpisode, duration: dollar_povDuration},
+  {id: 'roman-day', component: RomanDayEpisode, duration: roman_dayDuration},
   // NEW_EPISODES_ABOVE
 ];

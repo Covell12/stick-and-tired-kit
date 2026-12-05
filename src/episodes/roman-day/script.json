@@ -1,0 +1,128 @@
+[
+ {
+  "id": "s1",
+  "format": "day",
+  "text": "One day as a Roman legionary, and the trumpet already woke me up.",
+  "gap": 0.2,
+  "facts": [
+   "legionary of the early Empire, first century AD",
+   "trumpets set the time for rising"
+  ],
+  "screen": [
+   "chip: first century AD"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "I share one tent with seven guys and a mule.",
+  "gap": 0.2,
+  "facts": [
+   "a contubernium of eight men shared a tent",
+   "the contubernium shared a mule"
+  ],
+  "screen": [
+   "label: contubernium, 8 men"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Today we march twenty Roman miles in five hours.",
+  "gap": 0.2,
+  "facts": [
+   "the military step, 20 Roman miles",
+   "in five summer hours"
+  ],
+  "screen": [
+   "label: about 30 km",
+   "chip: full step, 24 miles"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "My pack weighs sixty Roman pounds, and the weapons don't count.",
+  "gap": 0.2,
+  "facts": [
+   "a load of 60 Roman pounds",
+   "not counting his arms"
+  ],
+  "screen": [
+   "label: about 20 kg",
+   "chip: carried on a pole, the furca"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Every night we dig a ditch and build a walled camp.",
+  "gap": 0.2,
+  "facts": [
+   "a fortified marching camp every night",
+   "ditch and rampart with stakes"
+  ],
+  "screen": [
+   "label: stakes on the rampart"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "Dinner is wheat we grind on our own hand mill.",
+  "gap": 0.35,
+  "facts": [
+   "grain was ground on hand mills",
+   "a small hand mill per tent group"
+  ],
+  "screen": [
+   "chip: everyone eats together"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "The pay is two hundred and twenty five denarii a year.",
+  "gap": 0.2,
+  "facts": [
+   "225 denarii a year under Augustus"
+  ],
+  "screen": [
+   "chip: 300 after Domitian"
+  ]
+ },
+ {
+  "id": "s7b",
+  "text": "Tacitus says that's ten copper coins a day.",
+  "gap": 0.25,
+  "facts": [
+   "Tacitus: valued at ten asses (copper coins) a day"
+  ],
+  "screen": [
+   "chip: Annals, book 1"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Out of that I pay for my own boots and my tent.",
+  "gap": 0.2,
+  "facts": [
+   "deductions for boots",
+   "soldiers paid for tents out of pay"
+  ],
+  "screen": [
+   "quote: almost exceeded the soldier's salary"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "I signed up for at least twenty years.",
+  "gap": 0.3,
+  "facts": [
+   "minimum service of 20 years in the first century AD"
+  ],
+  "screen": [
+   "chip: bonus at the end, 3,000 denarii"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "I'm going to go lie down next to the mule.",
+  "say": "[sighs] I'm going to go lie down next to the mule.",
+  "aside": true
+ }
+]

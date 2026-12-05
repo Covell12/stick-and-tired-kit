@@ -30,7 +30,7 @@ BANNED = ['buckle up', "let's dive in", "here's the thing", "here's where", 'but
           'stunning', 'bombshell', 'never say never', 'long story short', 'at the end of the day', "it's not just"]
 NUM = r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b"
 
-# formats (GUIDE.md section 2b): the first sentence may carry "format": "news" (default), "explainer", "story" or "list"
+# formats (GUIDE.md section 2b): the first sentence may carry "format": "news" (default), "explainer", "story", "list", "day" and the others below
 FORMAT = script[0].get('format', 'news')
 if FORMAT == 'explainer': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 12, 6, 2
 if FORMAT == 'story': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 16, 6, 2
@@ -48,6 +48,11 @@ if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # in the second person, and the lie-down sign-off must loop back to frame 1 (it is checked like every other lie-down line).
 POV = FORMAT == 'pov'
 if POV: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
+# day ("a day in the life, history edition", added Dec 4, 2026 by roman-day): the host lives one day of a past job in time order, a day clock
+# in the corner runs from dawn to night, each stop carries its sourced number, the pay and the length of service are the payoff, then the
+# lie-down sign-off. List thresholds, plus the machine-text checks (dashes, ellipses, semicolons, colons, question marks).
+DAY = FORMAT == 'day'
+if DAY: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # quiz ("one of these is fake", added Dec 3, 2026 by myth-quiz): rounds of two claims, a silent countdown after each pair
 # (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
 # speedrun ("speedrun of history", added Dec 4, 2026 by earth-speedrun): a long span squeezed into a fixed clock that runs from frame 1
