@@ -1,67 +1,21 @@
-voice am_puck  speed 1.1  duration 32.38s  words 113  (231 words/min)
+imported elevenlabs.mp3   duration 35.24s   words 113  (211 words/min)
 
-s1     0.35   3.65  One day as a Roman legionary, and the trumpet already woke me up.
-s2     3.85   6.00  I share one tent with seven guys and a mule.
-s3     6.20   8.85  Today we march twenty Roman miles in five hours.
-s4     9.05  12.03  My pack weighs sixty Roman pounds, and the weapons don't count.
-s5    12.23  14.65  Every night we dig a ditch and build a walled camp.
-s6    14.85  17.04  Dinner is wheat we grind on our own hand mill.
-s7    17.39  20.35  The pay is two hundred and twenty five denarii a year.
-s7b   20.55  22.67  Tacitus says that's ten copper coins a day.
-s8    22.92  25.14  Out of that I pay for my own boots and my tent.
-s9    25.34  26.94  I signed up for at least twenty years.
-s10   27.24  29.46  I'm going to go lie down next to the mule.
+s1     0.51   3.74  One day as a Roman legionary, and the trumpet already woke me up.
+s2     4.19   6.63  I share one tent with seven guys and a mule.
+s3     6.91   9.77  Today we march twenty Roman miles in five hours.
+s4    10.03  13.22  My pack weighs sixty Roman pounds, and the weapons don't count.
+s5    13.63  15.97  Every night we dig a ditch and build a walled camp.
+s6    16.35  18.67  Dinner is wheat we grind on our own hand mill.
+s7    18.99  21.73  The pay is two hundred and twenty five denarii a year.
+s7b   21.95  24.32  Tacitus says that's ten copper coins a day.
+s8    24.59  27.05  Out of that I pay for my own boots and my tent.
+s9    27.39  30.06  I signed up for at least twenty years.
+s10   30.35  32.26  I'm going to go lie down next to the mule.
 
-[s1] One day as a Roman legionary, and the trumpet already woke me up.
-    phonemes  : wˈʌn dˈeɪ æz ɐ ɹˈoʊmən lˈiːdʒənˌɛɹi,
-    phonemes  : ænd ðə tɹˈʌmpɪt ɔːlɹˌɛdi wˈoʊk mˌiː ˈʌp.
-    heard back: one day as a Roman lead-genary, and the trumpet already woke me up.
-    !! WARNING: heard differently: legionary -> lead/genary   (names often differ in spelling only; judge by the phonemes above)
+heard back (whole recording):
+  One day as a Roman legionary, and the trumpet already woke me up. I share one tent with seven guys and a mule. Today, we march 20 Roman miles in five hours. My pack weighs 60 Roman pounds, and the weapons don't count. Every night, we dig a ditch and build a walled camp. Dinner is wheat we grind on our own handmill. The pay is 225 denarii a year. Tacitus says that's 10 copper coins a day. Out of that, I pay for my own boots and my tent. I signed up for at least 20 years. I'm going to go lie down next to the mule.
 
-[s2] I share one tent with seven guys and a mule.
-    phonemes  : aɪ ʃˈɛɹ wˈʌn tˈɛnt wɪð sˈɛvən ɡˈaɪz ænd ɐ mjˈuːl.
-    heard back: I share one tent with seven guys and a mule.
-
-[s3] Today we march twenty Roman miles in five hours.
-    phonemes  : tədˈeɪ wiː mˈɑːɹtʃ twˈɛnti ɹˈoʊmən mˈaɪlz ɪn fˈaɪv ˈaʊɚz.
-    heard back: Today we march 20 Roman miles in 5 hours.
-
-[s4] My pack weighs sixty Roman pounds, and the weapons don't count.
-    phonemes  : maɪ pˈæk wˈeɪz sˈɪksti ɹˈoʊmən pˈaʊndz,
-    phonemes  : ænd ðə wˈɛpənz dˈoʊnt kˈaʊnt.
-    heard back: My pack weighs 60 Roman pounds and the weapons don't count.
-    !! WARNING: heard differently: sixty -> 60   (names often differ in spelling only; judge by the phonemes above)
-
-[s5] Every night we dig a ditch and build a walled camp.
-    phonemes  : ˈɛvɹi nˈaɪt wiː dˈɪɡ ɐ dˈɪtʃ ænd bˈɪld ɐ wˈɔːld kˈæmp.
-    heard back: Every night we dig a ditch and build a walled camp.
-
-[s6] Dinner is wheat we grind on our own hand mill.
-    phonemes  : dˈɪnɚɹ ɪz wˈiːt wiː ɡɹˈaɪnd ˌɔn ˌaʊɚɹ ˈoʊn hˈænd mˈɪl.
-    heard back: Dinner is wheat we grind on our own hand mill.
-
-[s7] The pay is two hundred and twenty five denarii a year.
-    phonemes  : ðə pˈeɪ ɪz tˈuː hˈʌndɹɪd ænd twˈɛnti fˈaɪv dˈɛnɑːɹɹˌɪaɪ ɐ jˈɪɹ.
-    heard back: The pay is 225 denariya a year.
-    !! WARNING: heard differently: two/hundred/and/twenty/five/denarii -> 225/denariya   (names often differ in spelling only; judge by the phonemes above)
-
-[s7b] Tacitus says that's ten copper coins a day.
-    phonemes  : tˈæsɪɾəs sˈɛz ðæts tˈɛn kˈɑːpɚ kˈɔɪnz ɐ dˈeɪ.
-    heard back: The acidist says that's 10 copper coins a day.
-    !! WARNING: heard differently: tacitus -> the/acidist   (names often differ in spelling only; judge by the phonemes above)
-
-[s8] Out of that I pay for my own boots and my tent.
-    phonemes  : ˌaʊɾəv ðæt aɪ pˈeɪ fɔːɹ maɪ ˈoʊn bˈuːts ænd maɪ tˈɛnt.
-    heard back: out of that I pay for my own boots and my tent.
-
-[s9] I signed up for at least twenty years.
-    phonemes  : aɪ sˈaɪnd ˌʌp fɔːɹ æt lˈiːst twˈɛnti jˈɪɹz.
-    heard back: I signed up for at least 20 years.
-
-[s10] I'm going to go lie down next to the mule.
-    voiced as : [sighs] I'm going to go lie down next to the mule.
-    phonemes  : sˈaɪz aɪm ɡˌoʊɪŋ tə ɡˌoʊ lˈaɪ dˌaʊn nˈɛkst tə ðə mjˈuːl.
-    heard back: Size I'm going to go lie down next to the mule
-    !! WARNING: heard differently: sighs -> size   (names often differ in spelling only; judge by the phonemes above)
-
-WARNINGS: 5
+!! WARNING [s4]: script vs heard: sixty -> 60
+!! WARNING [s6]: script vs heard: hand mill -> handmill
+!! WARNING [s7]: script vs heard: two hundred and twenty five -> 225
+WARNINGS: 3

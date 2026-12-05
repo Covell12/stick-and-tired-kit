@@ -186,7 +186,7 @@ const TentIcon: React.FC = () => (
 const coinPile = (n: number, x: number, _y: number) => { const out: [number, number, number][] = []; for (let row = 0; row < 5; row++) for (let k = 0; k < 5 - row; k++) out.push([x + (k - (4 - row) / 2) * 62, 0, row]); return out.slice(0, n); };
 
 export const RomanDayEpisode: React.FC = () => (
-  <Short tm={tm} voice="roman-day/vo.wav" musicVol={0.1} cam={CAM} impacts={IMPACTS} cuts={[cutB, cutC, cutD, cutF, cutG, cutEnd]} sfx={SFX} drift={0.03}>
+  <Short tm={tm} voice="roman-day/vo.wav" music="roman-day/music.mp3" musicVol={0.17} cam={CAM} impacts={IMPACTS} cuts={[cutB, cutC, cutD, cutF, cutG, cutEnd]} sfx={SFX} drift={0.03}>
     {(t) => {
       const p0 = alive(P, t), h = hourAt(t), mouth = q.mouth(t);
       const clock = <DayClock t={t} h={h} x={900} y={235} r={80} spin={clamp(spinAt(t))} pill={28} />;
@@ -215,7 +215,7 @@ export const RomanDayEpisode: React.FC = () => (
             <Pop t={t} at={-0.45} out={cutB - 0.2} x={540} y={605} rot={2}><Float t={t} seed={2}><BigWord size={94} fill={C.red}>ROMAN SOLDIER</BigWord></Float></Pop>
             <Pop t={t} at={tTrumpet - 0.05} out={cutB - 0.15} x={190} y={230} rot={-8}><g transform={`rotate(${6 * Math.sin(t * 20)})`}><Cornu s={0.7} /></g></Pop>
             <Particles t={t} at={tTrumpet} x={250} y={230} n={10} seed="notes" colors={['#fff', C.yel]} spread={[-40, 40]} speed={[200, 420]} grav={-200} life={0.9} size={10} />
-            <Chip t={t} a={tWoke - 0.2} b={cutB} x={420} y={260} text="first century AD" seed={3} rot={2} />
+            <Chip t={t} a={tTrumpet - 0.3} b={cutB} x={420} y={260} text="first century AD" seed={3} rot={2} />
             {clock}
           </g>
         );
@@ -260,7 +260,7 @@ export const RomanDayEpisode: React.FC = () => (
             <Legionary p={{...soldierAt(t, 880, 0), ...marchPose(ph + 0.37)}} t={t} furca />
             <Legionary p={p} t={t} mouth={mouth} furca bump={bump} />
             {wGlow > 0 && (() => { const R = rig(p, t); return <g opacity={wGlow}><circle cx={p.px + S * (R.ah[0] - 6)} cy={GROUND + S * (R.ah[1] + 40)} r={150} fill="none" stroke={C.yel} strokeWidth={10} strokeDasharray="22 16" /></g>; })()}
-            <Pop t={t} at={tWeapons + 0.1} out={cutD - 0.1} x={610} y={1120} rot={-3}><Float t={t} seed={9}><Pill text="not counted" size={36} fill={C.yel} /></Float></Pop>
+            <Pop t={t} at={Math.min(tWeapons + 0.1, tSixty + 0.9)} out={cutD - 0.1} x={610} y={1120} rot={-3}><Float t={t} seed={9}><Pill text="not counted" size={36} fill={C.yel} /></Float></Pop>
             {/* counters */}
             <Pop t={t} at={tMilesA - 0.3} out={q.s('s4') - 0.05} x={400} y={330} rot={-2}><Float t={t} seed={5}><g>
               <BigWord size={150} fill="#fff">{String(Math.round(miles))}</BigWord><Txt y={70} size={44} fill="#fff" stroke={INK} sw={11}>Roman miles</Txt>
@@ -295,8 +295,8 @@ export const RomanDayEpisode: React.FC = () => (
             {t > tWheat - 0.25 && t < cutF && <Particles t={t} at={tWheat} x={295} y={1390} n={14} seed="flour" colors={['#fffaf0', '#f4ecd6']} spread={[-170, -110]} speed={[60, 160]} grav={120} life={1.6} size={7} />}
             <Legionary p={p} t={t} mouth={mouth} shield={false} handB={dA > 0.05 ? <Shovel /> : undefined} />
             {dirt.map((x) => <Particles key={x} t={t} at={x} x={760} y={1340} n={10} seed={'d' + Math.round(x * 100)} colors={['#8a5a3a', '#6e4a33', '#b07a46']} spread={[-80, -30]} speed={[420, 760]} grav={1800} life={0.8} size={12} />)}
-            <Big t={t} a={tWalled + 0.25} b={q.s('s6') - 0.1} x={520} y={520} text="EVERY NIGHT" size={92} fill={C.yel} rot={-3} seed={12} />
-            <Chip t={t} a={tWalled + 0.45} b={q.s('s6') - 0.1} x={640} y={680} text="stakes on the rampart" size={40} seed={13} rot={2} />
+            <Big t={t} a={q.s('s5') + 0.1} b={q.s('s6') - 0.1} x={520} y={520} text="EVERY NIGHT" size={92} fill={C.yel} rot={-3} seed={12} />
+            <Chip t={t} a={tWalled - 0.1} b={tGrind - 0.1} x={700} y={615} text="stakes on the rampart" size={40} seed={13} rot={2} />
             <Chip t={t} a={tGrind} b={cutF - 0.1} x={540} y={560} text="everyone eats together" size={44} seed={14} />
             <Pop t={t} at={tWheat + 0.05} out={cutF - 0.1} x={400} y={1200}><Float t={t} seed={15}><Txt size={44} fill="#fff" stroke={INK} sw={11}>wheat</Txt></Float></Pop>
             {clock}
@@ -319,14 +319,14 @@ export const RomanDayEpisode: React.FC = () => (
             <Pop t={t} at={tPay - 0.1} out={tTac - 0.05} x={470} y={330} rot={-2}><Float t={t} seed={16}><g>
               <BigWord size={150} fill="#fff">{String(pay)}</BigWord><Txt y={72} size={46} fill="#fff" stroke={INK} sw={11}>denarii a year</Txt>
             </g></Float></Pop>
-            <Chip t={t} a={tYear7 + 0.1} b={tTac - 0.05} x={470} y={520} text="300 after Domitian" size={42} seed={17} rot={2} />
-            <Pop t={t} at={tTen - 0.05} out={q.s('s8') - 0.05} x={470} y={340} rot={2}><Float t={t} seed={18}><g>
+            <Chip t={t} a={t225 + 0.5} b={tTac + 0.05} x={470} y={520} text="300 after Domitian" size={42} seed={17} rot={2} />
+            <Pop t={t} at={tTac + 0.3} out={q.s('s8') - 0.05} x={470} y={340} rot={2}><Float t={t} seed={18}><g>
               <BigWord size={120} fill={C.yel}>10 COINS</BigWord><Txt y={74} size={48} fill="#fff" stroke={INK} sw={12}>a day</Txt>
             </g></Float></Pop>
             <Chip t={t} a={tTac + 0.1} b={q.s('s8') - 0.05} x={470} y={540} text="Tacitus, Annals, book 1" size={38} seed={19} />
-            <Pop t={t} at={tBoots - 0.1} out={cutG - 0.1} x={190} y={620}><Float t={t} seed={20}><g><Boot /><Txt y={80} size={40} fill="#fff" stroke={INK} sw={10}>boots</Txt></g></Float></Pop>
-            <Pop t={t} at={tTent - 0.1} out={cutG - 0.1} x={880} y={640}><Float t={t} seed={21}><g><TentIcon /><Txt y={86} size={40} fill="#fff" stroke={INK} sw={10}>tent</Txt></g></Float></Pop>
-            <Pop t={t} at={tBoots + 0.35} out={cutG - 0.1} x={520} y={330} rot={-2}><Float t={t} seed={22}><g>
+            <Pop t={t} at={q.s('s8') + 0.35} out={cutG - 0.1} x={190} y={620}><Float t={t} seed={20}><g><Boot /><Txt y={80} size={40} fill="#fff" stroke={INK} sw={10}>boots</Txt></g></Float></Pop>
+            <Pop t={t} at={q.s('s8') + 0.5} out={cutG - 0.1} x={880} y={640}><Float t={t} seed={21}><g><TentIcon /><Txt y={86} size={40} fill="#fff" stroke={INK} sw={10}>tent</Txt></g></Float></Pop>
+            <Pop t={t} at={q.s('s8') + 0.2} out={cutG - 0.1} x={520} y={330} rot={-2}><Float t={t} seed={22}><g>
               <rect x={-330} y={-80} width={660} height={190} rx={18} fill="#fbf6ea" stroke={INK} strokeWidth={8} />
               <Txt y={-14} size={44} fill={INK}>"almost exceeded</Txt><Txt y={42} size={44} fill={INK}>the soldier's salary"</Txt>
               <Txt y={92} size={28} fill="#8a6238">payslip from Masada, AD 72</Txt>
