@@ -18,6 +18,7 @@ import {GalileoProbe, JupiterDeep} from './kit/jupiter';
 import {EarthColumn, EarthSlice} from './kit/earth';
 import {GhostDefs, Ghost, JumpBar, RecordBoard, Stadium, sView} from './kit/stadium';
 import {PlanetWorld} from './kit/planets';
+import {DayClock, Furca, HandMill, Mule, RomanWorld, Scutum} from './kit/roman';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -41,6 +42,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['EarthColumn', <EarthColumn t={1} v={depthView(2950, 0.5)} dug={2950} />], ['EarthSlice', <EarthSlice t={1} hole={1} />]);   // added by earth-dig (src/kit/earth.tsx)
   sets.splice(sets.length - 1, 0, ['Stadium', <g><GhostDefs /><Stadium t={1} v={sView(0.3, 300)} /><JumpBar v={sView(0.3, 300)} x={0} h={2.45} half={1.4} /><Ghost p={{...DEF, rot: -1.45, hy: 26, a1: -2.6, a2: -2.9, b1: 0.6, b2: 0.4, kn: 1, lfx: 70, lfy: 118, rfx: 92, rfy: 110}} t={1} v={sView(0.3, 300)} x={0.9} h={2.5} labelO={0} /><RecordBoard t={1} title="HIGH JUMP" value="2.45 m" tag="world record" gold={1} /></g>]);   // added by record-scale (src/kit/stadium.tsx)
   sets.splice(sets.length - 1, 0, ['PlanetWorld mars', <PlanetWorld t={1} kind="mars" />], ['PlanetWorld mercury', <PlanetWorld t={1} kind="mercury" split={770} />], ['PlanetWorld saturn', <PlanetWorld t={1} kind="saturn" sink={400} />], ['PlanetWorld venus', <PlanetWorld t={1} kind="venus" />]);   // added by planet-ranking (src/kit/planets.tsx)
+  sets.splice(sets.length - 1, 0, ['RomanWorld road', <g><RomanWorld t={1} h={8} kind="road" scroll={300} /><Mule t={1} x={760} y={1400} walk={0.3} s={0.9} /><DayClock t={1} h={8} x={880} y={300} /></g>], ['RomanWorld camp', <g><RomanWorld t={1} h={18} kind="camp" ditch={0.7} rampart={0.8} stakes={0.6} fireX={300} fire={1} /><g transform="translate(420 1400)"><HandMill turn={0.2} /></g></g>], ['RomanWorld tent', <g><RomanWorld t={1} h={4.6} kind="tent" /><Stickman p={{...DEF, ...POSE.lookCam, px: 420} as Pose} t={1} ground={1400} outfit={OUTFITS.legionary} handA={<Scutum s={0.8} />} /><g transform="translate(560 1100)"><Furca t={1} /></g></g>]);   // added by roman-day (src/kit/roman.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
@@ -51,8 +53,8 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
           return (<g key={n}><Stickman p={{...p, px: lying ? x + 110 : x}} t={0} ground={y} scale={0.78} /><Label x={x} y={y + 50}>{n}</Label></g>);
         })}
         {page === 'outfits' && Object.entries(OUTFITS).map(([n, o], i) => {
-          const x = 220 + (i % 5) * 430, y = 820 + Math.floor(i / 5) * 900, poses = [{...POSE.stand, ...POSE.lookCam}, POSE.presentUp, POSE.armsCrossed, POSE.smug, POSE.fingerUp];
-          return (<g key={n}><Stickman p={{...DEF, ...(poses[i % poses.length] as Pose), px: x} as Pose} t={0} ground={y} scale={1.25} outfit={o} /><Label x={x} y={y + 70}>{n}</Label></g>);
+          const x = 190 + (i % 6) * 356, y = 700 + Math.floor(i / 6) * 640, poses = [{...POSE.stand, ...POSE.lookCam}, POSE.presentUp, POSE.armsCrossed, POSE.smug, POSE.fingerUp];
+          return (<g key={n}><Stickman p={{...DEF, ...(poses[i % poses.length] as Pose), px: x} as Pose} t={0} ground={y} scale={0.95} outfit={o} /><Label x={x} y={y + 60}>{n}</Label></g>);
         })}
         {page === 'moves' && MOVES.map(([n, fn, dur], r) => {
           const P = new Tracks(); P.K(0, {px: 540, face: 0.4}, 'lin'); fn(P);

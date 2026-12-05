@@ -12,13 +12,17 @@ import React from 'react';
  *           Not a person: the host's work clothes for a chip-fab scene (added by chip-explainer). OUTFITS.bunnysuit is the preset.
  *   hat     period headwear in hatColor: 'kepi' (Civil War forage cap, peaked crown tipped forward, leather visor) or 'tophat' (tall stovepipe hat)
  *   top 'tunic' = a buttoned military coat (one row of brass buttons, belt with a brass plate; color = coat, inner = collar trim)
+ *   top 'legionary' = a Roman soldier of the early Empire (added by roman-day): red tunic with a short skirt and short sleeves, iron plate armour
+ *           (horizontal bands and shoulder plates; armour = plate colour), a belt with a studded apron; hat 'galea' = iron helmet with brow band,
+ *           cheek guards, neck guard and a crest (crest colour; none = no crest); caligae = nailed sandals with straps up the shin (bare legs:
+ *           leave pants out). OUTFITS.legionary is the preset; the shield is the Scutum prop in src/kit/roman.tsx. No legion emblem or lettering.
  * Add a preset for every new person to OUTFITS (and to the gallery: python3 tools/gallery.py -> docs/outfits.jpg).
  */
 export type Outfit = {
-  top: 'leather' | 'suit' | 'sweater' | 'henley' | 'turtleneck' | 'hoodie' | 'tee' | 'blazer' | 'bunnysuit' | 'tunic';
+  top: 'leather' | 'suit' | 'sweater' | 'henley' | 'turtleneck' | 'hoodie' | 'tee' | 'blazer' | 'bunnysuit' | 'tunic' | 'legionary';
   color: string; inner?: string; tie?: string; long?: boolean; pants?: string; shoes?: string; cap?: string; glasses?: boolean; note?: string;
   hood?: string; mask?: boolean; gloves?: string;
-  hat?: 'kepi' | 'tophat'; hatColor?: string;
+  hat?: 'kepi' | 'tophat' | 'galea'; hatColor?: string; crest?: string; armour?: string; caligae?: boolean;
 };
 
 export const OUTFITS: Record<string, Outfit> = {
@@ -33,6 +37,8 @@ export const OUTFITS: Record<string, Outfit> = {
   union: {top: 'tunic', color: '#2b3a67', inner: '#3b4f86', pants: '#7d97c0', shoes: '#16161a', hat: 'kepi', hatColor: '#26335c', note: 'Union soldier, 1863: dark blue sack coat, sky-blue trousers, blue kepi'},
   confederate: {top: 'tunic', color: '#8b8d8c', inner: '#a9aaa6', pants: '#7d7163', shoes: '#2a2118', hat: 'kepi', hatColor: '#7f8180', note: 'Confederate soldier, 1863: grey jacket, grey-brown trousers, grey kepi'},
   lincoln: {top: 'suit', color: '#151517', inner: '#f4f1ea', tie: '#0c0c0d', pants: '#151517', shoes: '#0c0c0d', hat: 'tophat', hatColor: '#121214', note: 'Abraham Lincoln: black frock suit, white shirt, black tie, black top hat (clothes only: no beard or likeness)'},
+  // early Empire, first century AD (added for roman-day). A generic soldier, not a named person; no legion emblem or lettering.
+  legionary: {top: 'legionary', color: '#c8322b', armour: '#b8c0cb', shoes: '#7a4a26', hat: 'galea', hatColor: '#aab3bf', crest: '#d8352d', caligae: true, note: 'Roman legionary, first century AD: red tunic, iron plate armour, belt with apron, iron helmet with cheek guards and crest, nailed sandals'},
   jobs: {top: 'turtleneck', color: '#141416', pants: '#3a5a86', shoes: '#c9c4b8', glasses: true, note: 'Steve Jobs: black turtleneck, jeans, round glasses'},
 };
 
@@ -49,6 +55,8 @@ export const Torso: React.FC<{o: Outfit; hip: Pt; neck: Pt}> = ({o, hip, neck}) 
   const dark = shade(o.color, 0.7);
   return (
     <g transform={`translate(${hip[0]} ${hip[1]}) rotate(${ang(hip, neck)})`} strokeLinejoin="round">
+      {o.top === 'legionary' && <path d="M-31 -6 L-40 44 Q-20 52 0 48 Q20 52 40 44 L31 -6Z" fill={o.color} stroke={INK} strokeWidth={sw} />}
+      {o.top === 'legionary' && <path d="M-36 30 L-38 40 M-18 36 L-18 46 M0 37 L0 46 M18 36 L18 46 M36 30 L38 40" stroke={dark} strokeWidth={3} />}
       {o.top === 'hoodie' && <path d={`M-30 ${top + 2} Q0 ${top - 30} 30 ${top + 2}`} fill={dark} stroke={INK} strokeWidth={sw} />}
       <path d={body} fill={o.color} stroke={INK} strokeWidth={sw} />
       {(o.top === 'leather' || o.top === 'suit' || o.top === 'blazer') && <path d={`M-13 ${top + 1} L0 ${top + 40} L13 ${top + 1}Z`} fill={o.inner ?? '#fff'} stroke={INK} strokeWidth={3} />}
@@ -73,6 +81,17 @@ export const Torso: React.FC<{o: Outfit; hip: Pt; neck: Pt}> = ({o, hip, neck}) 
         <path d={`M-33 ${top + 96} Q0 ${top + 102} 33 ${top + 96}`} stroke="#2a2118" strokeWidth={9} fill="none" />
         <rect x={-8} y={top + 92} width={16} height={11} rx={2} fill="#d9b450" stroke={INK} strokeWidth={1.6} />
       </>}
+      {o.top === 'legionary' && (() => { const a = o.armour ?? '#b8c0cb', ad = shade(a, 0.72);
+        return <g>
+          <path d={`M-34 -2 L-38 ${top + 38} Q-34 ${top + 14} -15 ${top + 10} L15 ${top + 10} Q34 ${top + 14} 38 ${top + 38} L34 -2 Q0 5 -34 -2Z`} fill={a} stroke={INK} strokeWidth={sw} />
+          {[0, 1, 2, 3, 4, 5].map((i) => { const y = top + 40 + i * ((-6 - top - 40) / 6); return <path key={i} d={`M-36 ${y} Q0 ${y + 6} 36 ${y}`} stroke={ad} strokeWidth={3.5} fill="none" />; })}
+          <path d={`M-30 ${top + 30} Q-6 ${top + 22} -4 ${top + 12}`} stroke="#fff" strokeOpacity={0.45} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d={`M-40 ${top + 30} Q-36 ${top + 8} -14 ${top + 6} L-12 ${top + 22} Q-28 ${top + 24} -40 ${top + 30}Z`} fill={ad} stroke={INK} strokeWidth={3} />
+          <path d={`M40 ${top + 30} Q36 ${top + 8} 14 ${top + 6} L12 ${top + 22} Q28 ${top + 24} 40 ${top + 30}Z`} fill={ad} stroke={INK} strokeWidth={3} />
+          <path d="M-36 -2 Q0 6 36 -2" stroke="#4a2e1a" strokeWidth={9} fill="none" />
+          {[-12, -4, 4, 12].map((x) => <g key={x}><line x1={x} y1={2} x2={x * 1.1} y2={36} stroke="#4a2e1a" strokeWidth={5} strokeLinecap="round" />{[12, 24, 34].map((y) => <circle key={y} cx={x * (1 + y / 360)} cy={y} r={2.6} fill="#d9b450" stroke={INK} strokeWidth={1} />)}</g>)}
+          {[-22, 22].map((x) => <circle key={x} cx={x} cy={0} r={3.2} fill="#d9b450" stroke={INK} strokeWidth={1.2} />)}
+        </g>; })()}
       {o.top === 'turtleneck' && <rect x={-13} y={top - 14} width={26} height={18} rx={6} fill={o.color} stroke={INK} strokeWidth={3} />}
       {o.top === 'hoodie' && <><path d={`M-7 ${top + 4} L-8 ${top + 36}`} stroke="#eee" strokeWidth={2.5} /><path d={`M7 ${top + 4} L8 ${top + 36}`} stroke="#eee" strokeWidth={2.5} /></>}
     </g>
@@ -81,11 +100,17 @@ export const Torso: React.FC<{o: Outfit; hip: Pt; neck: Pt}> = ({o, hip, neck}) 
 
 /** A sleeve over the upper arm (shoulder -> elbow), plus a short run past the elbow for long sleeves. */
 export const Sleeve: React.FC<{o: Outfit; sh: Pt; el: Pt; hand: Pt}> = ({o, sh, el, hand}) => {
-  const short = o.top === 'tee';
+  const short = o.top === 'tee' || o.top === 'legionary';
   const end: Pt = short ? [sh[0] + (el[0] - sh[0]) * 0.55, sh[1] + (el[1] - sh[1]) * 0.55] : [el[0] + (hand[0] - el[0]) * 0.55, el[1] + (hand[1] - el[1]) * 0.55];
   const d = short ? `M${sh[0]} ${sh[1]} L${end[0]} ${end[1]}` : `M${sh[0]} ${sh[1]} L${el[0]} ${el[1]} L${end[0]} ${end[1]}`;
   return <g strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={d} stroke={INK} strokeWidth={33} /><path d={d} stroke={o.color} strokeWidth={24} />
     {o.top === 'leather' && <path d={d} stroke="#fff" strokeOpacity={0.16} strokeWidth={5} transform="translate(-4 0)" />}</g>;
+};
+
+/** Nailed sandal straps up the shin (legionary). k = knee, f = foot, in character space. */
+export const Caligae: React.FC<{k: Pt; f: Pt; color?: string}> = ({k, f, color = '#7a4a26'}) => {
+  const dx = k[0] - f[0], dy = k[1] - f[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+  return <g stroke={color} strokeWidth={6} strokeLinecap="round">{[8, 22, 36].map((d) => <line key={d} x1={f[0] + ux * d - nx * 11} y1={f[1] + uy * d - ny * 11} x2={f[0] + ux * (d + 6) + nx * 11} y2={f[1] + uy * (d + 6) + ny * 11} />)}</g>;
 };
 
 /** A trouser leg (hip -> knee -> foot). */
@@ -105,6 +130,19 @@ export const HeadWear: React.FC<{o: Outfit; face?: number; mouth?: number}> = ({
       <path d="M-46 -35 Q0 -14 46 -35 Q0 -27 -46 -35Z" fill="#1a1612" strokeWidth={5} />
       <circle cx={-46} cy={-38} r={4} fill="#d9b450" strokeWidth={1.5} />
     </g>}
+    {o.hat === 'galea' && (() => { const hc = o.hatColor ?? '#aab3bf', back = face >= 0 ? -1 : 1;
+      return <g stroke={INK} strokeLinejoin="round">
+        <path d={`M${back * 58} -12 Q${back * 92} -4 ${back * 96} 16 Q${back * 80} 18 ${back * 64} 10Z`} fill={shade(hc, 0.8)} strokeWidth={5} />
+        {[-1, 1].map((s) => <g key={s}><path d={`M${s * 50 + fx * 0.25} -20 L${s * 70 + fx * 0.2} -18 L${s * 68 + fx * 0.2} 26 Q${s * 60 + fx * 0.2} 36 ${s * 50 + fx * 0.25} 24Z`} fill={hc} strokeWidth={5} />
+          <circle cx={s * 60 + fx * 0.22} cy={8} r={3.5} fill="#d9b450" strokeWidth={1.5} /></g>)}
+        {o.crest && <g transform={`translate(${fx * 0.3} 0)`}><path d="M-6 -66 L-6 -80 L6 -80 L6 -66Z" fill="#d9b450" strokeWidth={4} />
+          <path d={`M${back * 52} -80 Q0 -132 ${-back * 44} -82 Q0 -98 ${back * 52} -80Z`} fill={o.crest} strokeWidth={5} />
+          <path d={`M${back * 30} -92 Q0 -112 ${-back * 24} -94 M${back * 18} -86 Q0 -100 ${-back * 12} -88`} stroke={shade(o.crest, 0.7)} strokeWidth={3} fill="none" /></g>}
+        <path d="M-69 -20 A69 69 0 0 1 69 -20 Q0 -34 -69 -20Z" fill={hc} strokeWidth={6} />
+        <path d={`M-66 -22 Q0 -36 66 -22`} stroke={shade(hc, 0.62)} strokeWidth={8} fill="none" />
+        <path d={`M${fx - 34} -30 Q${fx} -40 ${fx + 34} -30`} stroke="#d9b450" strokeWidth={6} fill="none" />
+        <path d="M-40 -58 Q-30 -72 -10 -76" stroke="#fff" strokeOpacity={0.5} strokeWidth={6} fill="none" strokeLinecap="round" />
+      </g>; })()}
     {o.hat === 'tophat' && <g stroke={INK} strokeWidth={6} strokeLinejoin="round" transform="translate(4 0) rotate(-4)">
       <path d="M-42 -50 L-38 -178 Q0 -184 38 -178 L42 -50Z" fill={o.hatColor ?? '#121214'} />
       <path d="M-41.5 -66 L-41 -84 Q0 -80 41 -84 L41.5 -66 Q0 -62 -41.5 -66Z" fill={shade(o.hatColor ?? '#121214', 2.2)} strokeWidth={3} />

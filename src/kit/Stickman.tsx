@@ -1,6 +1,6 @@
 import React from 'react';
 import {clamp, Pose, rnd} from './anim';
-import {HeadWear, Outfit, Sleeve, Torso, TrouserLeg} from './outfits';
+import {Caligae, HeadWear, Outfit, Sleeve, Torso, TrouserLeg} from './outfits';
 
 export const INK = '#1b1b1f';
 const L1 = 78, BODY = 140, HR = 66;
@@ -122,6 +122,7 @@ export const Stickman: React.FC<{p: Pose; t: number; ground: number; scale?: num
         <g key={k}>
           {outfit?.pants ? <TrouserLeg o={outfit} d={noodle(R.hip, R[k], R[f])} /> : <path d={noodle(R.hip, R[k], R[f])} {...st} />}
           <line x1={R[f][0]} y1={R[f][1]} x2={R[f][0] + fd * cr} y2={R[f][1] + fd * sr} {...st} stroke={outfit?.shoes ?? INK} />
+          {outfit?.caligae && <Caligae k={R[k]} f={R[f]} color={outfit.shoes} />}
         </g>
       ); })}
       <line x1={R.hip[0]} y1={R.hip[1]} x2={R.neck[0]} y2={R.neck[1]} {...st} />

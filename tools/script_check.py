@@ -25,7 +25,7 @@ BANNED = ['buckle up', "let's dive in", "here's the thing", "here's where", 'but
           'stunning', 'bombshell', 'never say never', 'long story short', 'at the end of the day', "it's not just"]
 NUM = r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b"
 
-# formats (GUIDE.md section 2b): the first sentence may carry "format": "news" (default), "explainer", "story" or "list"
+# formats (GUIDE.md section 2b): the first sentence may carry "format": "news" (default), "explainer", "story", "list", "day" and the others below
 FORMAT = script[0].get('format', 'news')
 if FORMAT == 'explainer': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 12, 6, 2
 if FORMAT == 'story': SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 16, 6, 2
@@ -38,6 +38,11 @@ if RECORDS: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # for the viewer's ranking in the comments, then the lie-down sign-off. Same thresholds as a list, and the machine-text check of the quiz.
 RANKING = FORMAT == 'ranking'
 if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
+# day ("a day in the life, history edition", added Dec 4, 2026 by roman-day): the host lives one day of a past job in time order, a day clock
+# in the corner runs from dawn to night, each stop carries its sourced number, the pay and the length of service are the payoff, then the
+# lie-down sign-off. List thresholds, plus the machine-text checks (dashes, ellipses, semicolons, colons, question marks).
+DAY = FORMAT == 'day'
+if DAY: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # quiz ("one of these is fake", added Dec 3, 2026 by myth-quiz): rounds of two claims, a silent countdown after each pair
 # (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
 QUIZ = FORMAT == 'quiz'
@@ -63,9 +68,9 @@ for s in script:
     if len(sc) > 2: warns.append(f"{s['id']}: {len(sc)} screen facts on one sentence. Nobody can read that many; 2 at most.")
     for b in BANNED:
         if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
-    if QUIZ or RECORDS or RANKING:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
+    if QUIZ or RECORDS or RANKING or DAY:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
-            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING) else []):
+            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING or DAY) else []):
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
