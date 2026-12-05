@@ -1,4 +1,4 @@
-"""python3 tools/new_episode.py <name>   Creates src/episodes/<name>/ with a starter script and choreography, and lists it in src/episodes/index.ts.
+"""python3 tools/new_episode.py <name>   Creates src/episodes/<name>/ with a starter script, choreography and thumbnail, and lists it in src/episodes/index.ts and src/episodes/thumbs.ts.
 <name>: lower-case letters, digits and dashes (it becomes the composition id and the output file name)."""
 import sys, os, re, json
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -91,8 +91,32 @@ export const __COMP__: React.FC = () => (
 export const duration = tm.duration;
 '''.replace('__COMP__', comp).replace('__NAME__', name))
 open(f'{d}/sources.md', 'w').write(f'# Sources: {name}\n\n| Fact in the script | Date | Source |\n|---|---|---|\n|  |  |  |\n')
+open(f'{d}/thumb.tsx', 'w').write("""import React from 'react';
+import {POSE} from '../../kit/acts';
+import {Newsroom} from '../../kit/backgrounds';
+import {C} from '../../kit/props';
+import {Debris, Thumb} from '../../kit/Thumb';
+
+// Thumbnail (GUIDE.md section 7b): ONE idea of its own for this video, not this template with new words. The host BIG (head 384 px or more)
+// with a strong face, something in motion, a short headline (a number if the title has one). Every word must be true of the video.
+// Render: bash tools/thumb.sh __NAME__   then   python3 tools/thumb_sheet.py   and look at both.
+export const Thumbnail: React.FC = () => (
+  <Thumb
+    bg={<Newsroom t={2} />} blur={6} dim={0.3}
+    back={null}
+    host={{x: 300, y: 1380, head: 420, pose: {...POSE.shock, face: 0.6, lx: 1, eo: 1.8, mo: 1}, shock: 1}}
+    front={<Debris x={780} y={1100} n={8} kind="spark" colors={[C.yel, '#fff']} seed="new" />}
+    lines={[{text: 'Two words', fill: '#fff'}, {text: '42%', fill: C.yel}]} textY={300}
+  />
+);
+""".replace('__NAME__', name))
+th = f'{root}/src/episodes/thumbs.ts'; t = open(th).read()
+var = name.replace('-', '_') + 'Thumb'
+t = t.replace("// NEW_THUMB_IMPORTS_ABOVE", f"import {{Thumbnail as {var}}} from './{name}/thumb';\n// NEW_THUMB_IMPORTS_ABOVE")
+t = t.replace("  // NEW_THUMBS_ABOVE", f"  '{name}': {var},\n  // NEW_THUMBS_ABOVE")
+open(th, 'w').write(t)
 idx = f'{root}/src/episodes/index.ts'; s = open(idx).read()
 s = s.replace("\n/** Every episode", f"import {{duration as {name.replace('-', '_')}Duration, {comp}}} from './{name}/Episode';\n\n/** Every episode", 1).replace('\n\n\n', '\n\n')
 s = s.replace("  // NEW_EPISODES_ABOVE", f"  {{id: '{name}', component: {comp}, duration: {name.replace('-', '_')}Duration}},\n  // NEW_EPISODES_ABOVE")
 open(idx, 'w').write(s)
-print(f'created src/episodes/{name}/ . Next: edit script.json, run  python3 tools/script_check.py {name} , then voice it')
+print(f'created src/episodes/{name}/ (with a starter thumb.tsx). Next: edit script.json, run  python3 tools/script_check.py {name} , then voice it')
