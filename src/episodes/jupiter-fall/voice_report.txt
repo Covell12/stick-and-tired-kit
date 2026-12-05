@@ -1,73 +1,23 @@
-voice am_puck  speed 1.1  duration 37.05s  words 114  (201 words/min)
+imported elevenlabs.mp3   duration 38.50s   words 114  (193 words/min)
 
-s1     0.35   4.05  I'm falling into Jupiter, and the middle is seventy thousand kilometres down.
-s2     4.25   7.46  Up top, the wind goes past five hundred kilometres an hour.
-s3     7.61   9.00  These clouds are ammonia ice.
-s4     9.15  11.81  Fifty kilometres down, the water clouds make lightning.
-s5    11.96  14.96  Now it's hot as an oven, and the Galileo probe quit right here.
-s6    15.16  18.27  There's no surface, the hydrogen just squeezes into a liquid.
-s7    18.42  21.74  By seven hundred kilometres, the pressure is a thousand times Earth's.
-s8    21.89  25.09  Around twenty thousand kilometres, the hydrogen turns to metal.
-s9    25.24  28.12  Juno found a fuzzy core that might not even be solid.
-s10   28.42  30.79  That probe made it a fifth of one percent of the way.
-s11   30.99  34.13  I'm going to lie down right after I stop falling into Jupiter.
+s1     0.35   4.36  I'm falling into Jupiter, and the middle is seventy thousand kilometres down.
+s2     4.67   7.79  Up top, the wind goes past five hundred kilometres an hour.
+s3     8.11   9.76  These clouds are ammonia ice.
+s4    10.03  12.69  Fifty kilometres down, the water clouds make lightning.
+s5    13.15  16.60  Now it's hot as an oven, and the Galileo probe quit right here.
+s6    16.83  19.87  There's no surface, the hydrogen just squeezes into a liquid.
+s7    20.19  23.62  By seven hundred kilometres, the pressure is a thousand times Earth's.
+s8    23.87  26.78  Around twenty thousand kilometres, the hydrogen turns to metal.
+s9    27.07  29.77  Juno found a fuzzy core that might not even be solid.
+s10   30.11  32.58  That probe made it a fifth of one percent of the way.
+s11   32.83  35.64  I'm going to lie down right after I stop falling into Jupiter.
 
-[s1] I'm falling into Jupiter, and the middle is seventy thousand kilometres down.
-    phonemes  : aɪm fˈɔːlɪŋ ˌɪntʊ dʒˈuːpɪɾɚ,
-    phonemes  : ænd ðə mˈɪdəl ɪz sˈɛvənti θˈaʊzənd kˈɪləmˌiːɾɚz dˈaʊn.
-    heard back: I'm falling into Jupiter, and the middle is 70,000 km down.
-    !! WARNING: heard differently: seventy/thousand -> 70/000   (names often differ in spelling only; judge by the phonemes above)
-    !! WARNING: the listener heard a pause (comma) that is not in the script
+heard back (whole recording):
+  I'm falling into Jupiter, and the middle is 70,000 kilometers down. Up top, the wind goes past 500 kilometers an hour. These clouds are ammonia ice. 50 kilometers down, the water clouds make lightning. Now it's hot as an oven, and the Galileo probe quit right here. There's no surface, the hydrogen just squeezes into a liquid. By 700 kilometers, the pressure is a thousand times Earth's. Around 20,000 kilometers, the hydrogen turns to metal. Juno found a fuzzy core that might not even be solid. That probe made it a fifth of 1% of the way. I'm going to lie down right after I stop falling into Jupiter.
 
-[s2] Up top, the wind goes past five hundred kilometres an hour.
-    phonemes  : ˌʌp tˈɑːp,
-    phonemes  : ðə wˈɪnd ɡoʊz pˈæst fˈaɪv hˈʌndɹɪd kˈɪləmˌiːɾɚz ɐn ˈaʊɚ.
-    heard back: Up top, the wind goes past 500 km/h.
-    !! WARNING: heard differently: five/hundred -> 500; an/hour -> h   (names often differ in spelling only; judge by the phonemes above)
-
-[s3] These clouds are ammonia ice.
-    phonemes  : ðiːz klˈaʊdz ɑːɹ æmˈoʊniə ˈaɪs.
-    heard back: These clouds are ammonia ice.
-
-[s4] Fifty kilometres down, the water clouds make lightning.
-    phonemes  : fˈɪfti kˈɪləmˌiːɾɚz dˈaʊn,
-    phonemes  : ðə wˈɔːɾɚ klˈaʊdz mˌeɪk lˈaɪtnɪŋ.
-    heard back: 50 km down, the water clouds make lightning.
-    !! WARNING: heard differently: fifty -> 50   (names often differ in spelling only; judge by the phonemes above)
-
-[s5] Now it's hot as an oven, and the Galileo probe quit right here.
-    phonemes  : nˈaʊ ɪts hˈɑːt æz ɐn ˈʌvən,
-    phonemes  : ænd ðə ɡˌælᵻlˈeɪoʊ pɹˈoʊb kwˈɪt ɹˈaɪt hˈɪɹ.
-    heard back: Now it's hot as an oven, and the Galileo probe quit right here.
-
-[s6] There's no surface, the hydrogen just squeezes into a liquid.
-    phonemes  : ðɛɹz nˈoʊ sˈɜːfɪs,
-    phonemes  : ðə hˈaɪdɹədʒən dʒˈʌst skwˈiːzᵻz ˌɪntʊ ɐ lˈɪkwɪd.
-    heard back: There's no surface, the hydrogen just squeezes into a liquid.
-
-[s7] By seven hundred kilometres, the pressure is a thousand times Earth's.
-    phonemes  : baɪ sˈɛvən hˈʌndɹɪd kˈɪləmˌiːɾɚz,
-    phonemes  : ðə pɹˈɛʃɚɹ ɪz ɐ θˈaʊzənd tˈaɪmz ˈɜːθz.
-    heard back: By 700 km, the pressure is a thousand times Earth's.
-    !! WARNING: heard differently: seven/hundred -> 700   (names often differ in spelling only; judge by the phonemes above)
-
-[s8] Around twenty thousand kilometres, the hydrogen turns to metal.
-    phonemes  : ɚɹˈaʊnd twˈɛnti θˈaʊzənd kˈɪləmˌiːɾɚz,
-    phonemes  : ðə hˈaɪdɹədʒən tˈɜːnz tə mˈɛɾəl.
-    heard back: Around 20,000 km, the hydrogen turns to metal.
-    !! WARNING: heard differently: thousand -> 000   (names often differ in spelling only; judge by the phonemes above)
-    !! WARNING: the listener heard a pause (comma) that is not in the script
-
-[s9] Juno found a fuzzy core that might not even be solid.
-    phonemes  : dʒˈuːnoʊ fˈaʊnd ɐ fˈʌzi kˈɔːɹ ðæt mˌaɪt nˌɑːt ˈiːvən biː sˈɑːlɪd.
-    heard back: Juno found a fuzzy core that might not even be solid.
-
-[s10] That probe made it a fifth of one percent of the way.
-    phonemes  : ðæt pɹˈoʊb mˌeɪd ɪɾ ɐ fˈɪfθ ʌv wˈʌn pɚsˈɛnt ʌvðə wˈeɪ.
-    heard back: that probe made it a fifth of 1% of the way.
-
-[s11] I'm going to lie down right after I stop falling into Jupiter.
-    phonemes  : aɪm ɡˌoʊɪŋ tə lˈaɪ dˌaʊn ɹˈaɪt ˈæftɚɹ aɪ stˈɑːp fˈɔːlɪŋ ˌɪntʊ dʒˈuːpɪɾɚ.
-    heard back: I'm going to lie down right after I stop falling into Jupiter.
-
-WARNINGS: 7
+!! WARNING [s1]: script vs heard: seventy thousand kilometres -> 70000 kilometers
+!! WARNING [s2]: script vs heard: five hundred kilometres -> 500 kilometers
+!! WARNING [s4]: script vs heard: fifty kilometres -> 50 kilometers
+!! WARNING [s7]: script vs heard: seven hundred kilometres -> 700 kilometers
+!! WARNING [s8]: script vs heard: twenty thousand kilometres -> 20000 kilometers
+WARNINGS: 5
