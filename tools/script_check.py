@@ -42,6 +42,12 @@ if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
 QUIZ = FORMAT == 'quiz'
 if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
+# would you rather (added Dec 4, 2026 by would-you-rather): rounds of two options on a split screen, a vote bar the host fills by polling an
+# imaginary crowd, then the sourced fact that changes the answer. A sentence that only reads out the two options carries `"options": true`
+# and needs no fact. The closing lines ask which the viewer would pick in the comments, then the lie-down sign-off. Narration is capped at
+# 560 characters (shared ElevenLabs credits), so it says 7 facts or more and shows 8 or more; the machine-text checks apply, question marks included.
+WYR = FORMAT == 'wyr'
+if WYR: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX = 7, 8, 2, (60, 100), (30.0, 42.0)   # fewer said, more shown: 560 characters
 MACHINE = [(r'[\u2014\u2013]|\s-\s|--', 'a dash'), (r'\.\.\.|\u2026', 'an ellipsis'), (r';', 'a semicolon'), (r':', 'a colon set-up')]
 fails, warns, rows = [], [], []
 words = letters = spoken = screen = asides = 0
@@ -54,6 +60,8 @@ for s in script:
     flag = ''
     if s.get('aside'):
         asides += 1; flag = 'aside'
+    elif not f and WYR and s.get('options'):
+        flag = 'options'
     elif not f:
         fails.append(f"{s['id']}: no fact. Give it one from sources.md, mark it aside, or cut it."); flag = 'NO FACT'
     if n > SENT_WORDS: warns.append(f"{s['id']}: {n} words. Split it or move a detail to the screen.")
@@ -63,21 +71,23 @@ for s in script:
     if len(sc) > 2: warns.append(f"{s['id']}: {len(sc)} screen facts on one sentence. Nobody can read that many; 2 at most.")
     for b in BANNED:
         if re.search(r'\b' + re.escape(b), s['text'].lower()): fails.append(f"{s['id']}: banned phrase \"{b}\" (section 2).")
-    if QUIZ or RECORDS or RANKING:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
+    if QUIZ or RECORDS or RANKING or WYR:   # text that reads machine-written (GUIDE 2c rules, applied to the script and its screen text)
         for item in [s['text']] + [re.sub(r'^[a-z ]+:\s*', '', x) for x in sc]:
-            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING) else []):
+            for pat, what in MACHINE + ([(r'\?', 'a question')] if (RECORDS or RANKING or WYR) else []):
                 if re.search(pat, item): fails.append(f"{s['id']}: {what} in \"{item}\".")
         if s.get('countdown') and s.get('gap', 0) < 3.2: fails.append(f"{s['id']}: countdown gap {s.get('gap', 0)} s; the ring runs 3 s, give it 3.2 or more.")
     rows.append(f"  {s['id']:<4} {n:>2}w  said {len(f)}  screen {len(sc)}  {flag:<8} {s['text']}")
 
 est = letters / CPS + PAUSE * len(script) + TAIL   # within about 2 s on nvidia, iran and rename-ai
 if QUIZ: est = letters / CPS + gaps + 0.35 + TAIL      # the countdowns are real silent time
+if WYR: est = letters / CPS + max(gaps, PAUSE * len(script)) + TAIL   # the polls are real silent time
 last = script[-1]['text'].lower()
 if QUIZ:
     if 'comment' not in last: fails.append('last line of a quiz should invite a comment with the score.')
     if sum(1 for x in script if x.get('countdown')) < 3: fails.append('a quiz needs three rounds (three sentences with "countdown": true).')
 elif 'lie down' not in last: fails.append('last line is not the lying-down sign-off (section 2).')
-if RANKING and not any('comment' in x['text'].lower() for x in script[-3:]): fails.append('a ranking should ask for the viewer\'s ranking in the comments near the end.')
+if WYR and sum(1 for x in script if x.get('options')) < 3: fails.append('a would you rather needs three rounds (three sentences with "options": true).')
+if (RANKING or WYR) and not any('comment' in x['text'].lower() for x in script[-3:]): fails.append('ask for the viewer\'s pick or ranking in the comments near the end.')
 if spoken < SPOKEN_MIN: fails.append(f'{spoken} spoken facts; need {SPOKEN_MIN} or more.')
 if screen < SCREEN_MIN: fails.append(f'{screen} screen-only facts; need {SCREEN_MIN} or more.')
 if asides > ASIDES_MAX: fails.append(f'{asides} aside lines; {ASIDES_MAX} at most, sign-off included.')
