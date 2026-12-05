@@ -18,6 +18,7 @@ import {GalileoProbe, JupiterDeep} from './kit/jupiter';
 import {EarthColumn, EarthSlice} from './kit/earth';
 import {GhostDefs, Ghost, JumpBar, RecordBoard, Stadium, sView} from './kit/stadium';
 import {PlanetWorld} from './kit/planets';
+import {BillHost, PressPlate, PrintWorks} from './kit/money';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -41,6 +42,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['EarthColumn', <EarthColumn t={1} v={depthView(2950, 0.5)} dug={2950} />], ['EarthSlice', <EarthSlice t={1} hole={1} />]);   // added by earth-dig (src/kit/earth.tsx)
   sets.splice(sets.length - 1, 0, ['Stadium', <g><GhostDefs /><Stadium t={1} v={sView(0.3, 300)} /><JumpBar v={sView(0.3, 300)} x={0} h={2.45} half={1.4} /><Ghost p={{...DEF, rot: -1.45, hy: 26, a1: -2.6, a2: -2.9, b1: 0.6, b2: 0.4, kn: 1, lfx: 70, lfy: 118, rfx: 92, rfy: 110}} t={1} v={sView(0.3, 300)} x={0.9} h={2.5} labelO={0} /><RecordBoard t={1} title="HIGH JUMP" value="2.45 m" tag="world record" gold={1} /></g>]);   // added by record-scale (src/kit/stadium.tsx)
   sets.splice(sets.length - 1, 0, ['PlanetWorld mars', <PlanetWorld t={1} kind="mars" />], ['PlanetWorld mercury', <PlanetWorld t={1} kind="mercury" split={770} />], ['PlanetWorld saturn', <PlanetWorld t={1} kind="saturn" sink={400} />], ['PlanetWorld venus', <PlanetWorld t={1} kind="venus" />]);   // added by planet-ranking (src/kit/planets.tsx)
+  sets.splice(sets.length - 1, 0, ['PrintWorks', <g><PrintWorks t={1} /><PressPlate x={540} y={870} /><BillHost p={{...DEF, px: 540, face: 0, eo: 1.3}} t={1} ground={1400} scale={1.5} id="gal" /></g>]);   // added by dollar-pov (src/kit/money.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
