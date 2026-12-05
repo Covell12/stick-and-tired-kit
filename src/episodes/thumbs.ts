@@ -26,6 +26,7 @@ import {Thumbnail as rename_aiThumb} from './rename-ai/thumb';
 import {Thumbnail as same_wavelengthThumb} from './same-wavelength/thumb';
 import {Thumbnail as stock_banThumb} from './stock-ban/thumb';
 import {Thumbnail as super_editThumb} from './super-edit/thumb';
+import {Thumbnail as planet_rankingThumb} from './planet-ranking/thumb';
 // NEW_THUMB_IMPORTS_ABOVE
 
 /** One custom thumbnail per Short (src/episodes/<name>/thumb.tsx, GUIDE.md section 7b). Root.tsx turns each into the still "thumb-<name>";
@@ -59,5 +60,6 @@ export const THUMBS: Record<string, React.FC> = {
   'same-wavelength': same_wavelengthThumb,
   'stock-ban': stock_banThumb,
   'super-edit': super_editThumb,
+  'planet-ranking': planet_rankingThumb,
   // NEW_THUMBS_ABOVE
 };
