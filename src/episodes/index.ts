@@ -34,6 +34,7 @@ import {duration as earth_speedrunDuration, EarthSpeedrunEpisode} from './earth-
 import {duration as afterimageDuration, AfterimageEpisode} from './afterimage/Episode';
 import {duration as pause_challengeDuration, PauseChallengeEpisode} from './pause-challenge/Episode';
 import {duration as everyone_jumpsDuration, EveryoneJumpsEpisode} from './everyone-jumps/Episode';
+import {duration as dollar_povDuration, DollarPovEpisode} from './dollar-pov/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -72,5 +73,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'afterimage', component: AfterimageEpisode, duration: afterimageDuration},
   {id: 'pause-challenge', component: PauseChallengeEpisode, duration: pause_challengeDuration},
   {id: 'everyone-jumps', component: EveryoneJumpsEpisode, duration: everyone_jumpsDuration},
+  {id: 'dollar-pov', component: DollarPovEpisode, duration: dollar_povDuration},
   // NEW_EPISODES_ABOVE
 ];

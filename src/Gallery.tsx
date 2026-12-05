@@ -24,6 +24,7 @@ import {DeepTime} from './kit/deeptime';
 import {Invert, StareDot, SunnyHill} from './kit/afterimage';
 import {BigStopwatch, ClockShop} from './kit/pause';
 import {CrowdIsland, Countdown} from './kit/crowd';
+import {BillHost, PressPlate, PrintWorks} from './kit/money';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -53,6 +54,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['SunnyHill', <SunnyHill t={1} hand={[260, 1010]} id="galSun" />], ['SunnyHill in Invert', <g><Invert id="galInv"><SunnyHill t={1} hand={[260, 1010]} id="galSunN" /></Invert><g transform="translate(540 1030)"><StareDot frac={0.3} left={14} /></g></g>]);   // added by afterimage (src/kit/afterimage.tsx)
   sets.splice(sets.length - 1, 0, ['ClockShop', <g><ClockShop t={1.3} cuckoo={[1]} /><g transform="translate(540 770)"><BigStopwatch r={270} hund={999} /></g></g>]);   // added by pause-challenge (src/kit/pause.tsx)
   sets.splice(sets.length - 1, 0, ['CrowdIsland', <CrowdIsland t={1}><Countdown n="3" u={0.3} /></CrowdIsland>], ['CrowdIsland wide, jumping', <CrowdIsland t={1} view="wide" air={0.8} />]);   // added by everyone-jumps (src/kit/crowd.tsx)
+  sets.splice(sets.length - 1, 0, ['PrintWorks', <g><PrintWorks t={1} /><PressPlate x={540} y={870} /><BillHost p={{...DEF, px: 540, face: 0, eo: 1.3}} t={1} ground={1400} scale={1.5} id="gal" /></g>]);   // added by dollar-pov (src/kit/money.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>

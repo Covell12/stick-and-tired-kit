@@ -34,6 +34,7 @@ import {Thumbnail as earth_speedrunThumb} from './earth-speedrun/thumb';
 import {Thumbnail as afterimageThumb} from './afterimage/thumb';
 import {Thumbnail as pause_challengeThumb} from './pause-challenge/thumb';
 import {Thumbnail as everyone_jumpsThumb} from './everyone-jumps/thumb';
+import {Thumbnail as dollar_povThumb} from './dollar-pov/thumb';
 // NEW_THUMB_IMPORTS_ABOVE
 
 /** One custom thumbnail per Short (src/episodes/<name>/thumb.tsx, GUIDE.md section 7b). Root.tsx turns each into the still "thumb-<name>";
@@ -75,5 +76,6 @@ export const THUMBS: Record<string, React.FC> = {
   'afterimage': afterimageThumb,
   'pause-challenge': pause_challengeThumb,
   'everyone-jumps': everyone_jumpsThumb,
+  'dollar-pov': dollar_povThumb,
   // NEW_THUMBS_ABOVE
 };

@@ -1,0 +1,126 @@
+[
+ {
+  "id": "s1",
+  "format": "pov",
+  "text": "You're a dollar bill that costs about four cents to print.",
+  "gap": 0.2,
+  "facts": [
+   "the $1 note",
+   "4.1 cents to print a $1 note (FY2025)"
+  ],
+  "screen": [
+   "chip: Bureau of Engraving and Printing"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "A press hits you with up to twenty tons, on a sheet of fifty.",
+  "gap": 0.2,
+  "facts": [
+   "intaglio presses apply up to 20 tons of pressure",
+   "$1 notes print 50 to a sheet"
+  ],
+  "screen": [
+   "chip: green back dries 3 days",
+   "label: Washington or Fort Worth"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "You're made of cotton and linen, so basically a shirt.",
+  "gap": 0.25,
+  "facts": [
+   "currency paper is cotton",
+   "and linen"
+  ],
+  "screen": [
+   "pie: 75% cotton 25% linen",
+   "chip: weighs about 1 gram"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "On average, you last about seven years.",
+  "gap": 0.2,
+  "facts": [
+   "average $1 lifespan 7.2 years (Fed, May 2025)"
+  ],
+  "screen": [
+   "bar: lifespan 7.2 years",
+   "chip: a $100 bill lasts about 24"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "In 2009, chemists found cocaine traces on about nine in ten bills.",
+  "gap": 0.2,
+  "facts": [
+   "2009 study (UMass Dartmouth, Zuo)",
+   "cocaine traces",
+   "about 90% of US bills tested"
+  ],
+  "screen": [
+   "chip: 234 bills, 17 cities",
+   "chip: too little to get you high"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "A New York lab found about 3,000 kinds of bacteria.",
+  "gap": 0.2,
+  "facts": [
+   "NYU lab in New York (2014)",
+   "about 3,000 kinds of bacteria on $1 bills"
+  ],
+  "screen": [
+   "chip: 80 bills, 2014"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "It takes about 4,000 double folds to tear you.",
+  "gap": 0.25,
+  "facts": [
+   "about 4,000 double folds before a note tears"
+  ],
+  "screen": [
+   "label: forward, then back"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "At the Federal Reserve, a machine finds you too worn and shreds you.",
+  "gap": 0.2,
+  "facts": [
+   "worn notes go back to the Federal Reserve",
+   "processing machines check each note",
+   "unfit notes are shredded"
+  ],
+  "screen": [
+   "chip: about 15% of $1s shredded"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Your shreds might become garden compost.",
+  "gap": 0.35,
+  "facts": [
+   "New Orleans branch turns shreds into compost for urban gardens"
+  ],
+  "screen": [
+   "chip: 86% recycled",
+   "label: 5,287 tons of shreds in 2018"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "You finally lie down while they print over a billion more.",
+  "say": "[sighs] You finally lie down while they print over a billion more.",
+  "facts": [
+   "2026 print order: 1.3 to 1.44 billion $1 notes"
+  ],
+  "screen": [
+   "chip: ordered for 2026"
+  ]
+ }
+]

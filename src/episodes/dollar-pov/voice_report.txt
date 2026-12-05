@@ -1,0 +1,18 @@
+imported elevenlabs.mp3   duration 37.13s   words 103  (181 words/min)
+
+s1     0.35   2.99  You're a dollar bill that costs about four cents to print.
+s2     3.39   6.65  A press hits you with up to twenty tons, on a sheet of fifty.
+s3     7.07   9.87  You're made of cotton and linen, so basically a shirt.
+s4    10.35  12.48  On average, you last about seven years.
+s5    12.83  17.28  In 2009, chemists found cocaine traces on about nine in ten bills.
+s6    17.55  20.72  A New York lab found about 3,000 kinds of bacteria.
+s7    21.07  23.87  It takes about 4,000 double folds to tear you.
+s8    24.11  27.75  At the Federal Reserve, a machine finds you too worn and shreds you.
+s9    28.03  30.68  Your shreds might become garden compost.
+s10   30.99  34.26  You finally lie down while they print over a billion more.
+
+heard back (whole recording):
+  You're a dollar bill that costs about four cents to print. A press hits you with up to 20 tons on a sheet of 50. You're made of cotton and linen, so basically a shirt. On average, you last about seven years. In 2009, chemists found cocaine traces on about nine in ten bills. A New York lab found about 3,000 kinds of bacteria. It takes about 4,000 double folds to tear you. At the Federal Reserve, a machine finds you too worn and shreds you. Your shreds might become garden compost. You finally lie down while they print over a billion more.
+
+!! WARNING [s2]: script vs heard: fifty -> 50
+WARNINGS: 1
