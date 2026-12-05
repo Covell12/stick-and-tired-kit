@@ -1,0 +1,80 @@
+voice am_puck  speed 1.1  duration 32.07s  words 98  (203 words/min)
+
+s1     0.35   3.04  Forty two folds of paper reach the Moon, apparently.
+s2     3.24   6.09  Paper's about a tenth of a millimetre, and each fold doubles it.
+s3     6.29   7.79  Fold fifteen is taller than me.
+s4     7.99   9.22  Sixteen matches a house.
+s5     9.42  10.90  Twenty seven passes Everest.
+s6    11.10  12.89  Thirty two is past the space station.
+s7    13.09  14.45  Forty two overshoots the Moon.
+s8    14.90  18.54  The real record is twelve folds, by Britney Gallivan in two thousand two.
+s9    18.74  21.07  She needed tissue paper over a kilometre long.
+s10   21.27  24.30  Forty two would need a sheet a hundred thousand light years long.
+s11   24.55  26.03  My sheet jammed at fold seven.
+s12   26.28  29.15  I'm going to go lie down, then start again at fold one.
+
+[s1] Forty two folds of paper reach the Moon, apparently.
+    phonemes  : fˈɔːɹɾi tˈuː fˈoʊldz ʌv pˈeɪpɚ ɹˈiːtʃ ðə mˈuːn,
+    phonemes  : ɐpˈæɹəntli.
+    heard back: 42 falls of paper reach the moon. Apparently.
+    !! WARNING: heard differently: forty/two/folds -> 42/falls   (names often differ in spelling only; judge by the phonemes above)
+
+[s2] Paper's about a tenth of a millimetre, and each fold doubles it.
+    phonemes  : pˈeɪpɚz ɐbˌaʊt ɐ tˈɛnθ əvə mˈɪlɪmˌiːɾɚ,
+    phonemes  : ænd ˈiːtʃ fˈoʊld dˈʌbəlz ɪt.
+    heard back: Paper is about a tenth of a millimeter and each fold doubles it.
+    !! WARNING: heard differently: paper's -> paper/is; millimetre -> millimeter   (names often differ in spelling only; judge by the phonemes above)
+
+[s3] Fold fifteen is taller than me.
+    phonemes  : fˈoʊld fˈɪftiːn ɪz tˈɔːlɚ ðɐn mˌiː.
+    heard back: Bold 15 is taller than me.
+    !! WARNING: heard differently: fold -> bold   (names often differ in spelling only; judge by the phonemes above)
+
+[s4] Sixteen matches a house.
+    phonemes  : sˈɪkstiːn mˈætʃᵻz ɐ hˈaʊs.
+    heard back: 16 matches a house.
+
+[s5] Twenty seven passes Everest.
+    phonemes  : twˈɛnti sˈɛvən pˈæsᵻz ˈɛvɚɹɪst.
+    heard back: 27 passes Everest.
+
+[s6] Thirty two is past the space station.
+    phonemes  : θˈɜːɾi tˈuː ɪz pˈæst ðə spˈeɪs stˈeɪʃən.
+    heard back: 32 has passed the space station.
+    !! WARNING: heard differently: thirty/two/is/past -> 32/has/passed   (names often differ in spelling only; judge by the phonemes above)
+
+[s7] Forty two overshoots the Moon.
+    phonemes  : fˈɔːɹɾi tˈuː ˌoʊvɚʃˈuːts ðə mˈuːn.
+    heard back: 42 overshoots the man.
+    !! WARNING: heard differently: forty/two -> 42; moon -> man   (names often differ in spelling only; judge by the phonemes above)
+
+[s8] The real record is twelve folds, by Britney Gallivan in two thousand two.
+    phonemes  : ðə ɹˈiːəl ɹˈɛkɚd ɪz twˈɛlv fˈoʊldz,
+    phonemes  : baɪ bɹˈɪtni ɡˈælɪvˌæn ɪn tˈuː θˈaʊzənd tˈuː.
+    heard back: The real record is 12-fold by Brittany Galavan in 2002.
+    !! WARNING: heard differently: folds -> fold; britney/gallivan -> brittany/galavan; two/thousand/two -> 2002   (names often differ in spelling only; judge by the phonemes above)
+
+[s9] She needed tissue paper over a kilometre long.
+    phonemes  : ʃiː nˈiːdᵻd tˈɪʃuː pˈeɪpɚɹ ˌoʊvɚɹ ɐ kˈɪləmˌiːɾɚ lˈɔŋ.
+    heard back: She needed tissue paper over a kilometer long.
+    !! WARNING: heard differently: kilometre -> kilometer   (names often differ in spelling only; judge by the phonemes above)
+
+[s10] Forty two would need a sheet a hundred thousand light years long.
+    phonemes  : fˈɔːɹɾi tˈuː wʊd nˈiːd ɐ ʃˈiːt ɐ hˈʌndɹɪd θˈaʊzənd lˈaɪt jˈɪɹz lˈɔŋ.
+    heard back: 42 would need a sheet 100,000 light years long.
+    !! WARNING: heard differently: forty/two -> 42; a/hundred/thousand -> 100/000   (names often differ in spelling only; judge by the phonemes above)
+    !! WARNING: the listener heard a pause (comma) that is not in the script
+
+[s11] My sheet jammed at fold seven.
+    phonemes  : maɪ ʃˈiːt dʒˈæmd æt fˈoʊld sˈɛvən.
+    heard back: My she jammed a fold 7.
+    !! WARNING: heard differently: sheet -> she; at -> a   (names often differ in spelling only; judge by the phonemes above)
+
+[s12] I'm going to go lie down, then start again at fold one.
+    voiced as : [sighs] I'm going to go lie down, then start again at fold one.
+    phonemes  : sˈaɪz aɪm ɡˌoʊɪŋ tə ɡˌoʊ lˈaɪ dˈaʊn,
+    phonemes  : ðˈɛn stˈɑːɹt ɐɡˈɛn æt fˈoʊld wˌʌn.
+    heard back: size I'm going to go lie down, then start again at fold 1.
+    !! WARNING: heard differently: sighs -> size   (names often differ in spelling only; judge by the phonemes above)
+
+WARNINGS: 11

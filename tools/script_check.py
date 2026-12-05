@@ -40,6 +40,11 @@ RANKING = FORMAT == 'ranking'
 if RANKING: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX = 14, 6, 2
 # quiz ("one of these is fake", added Dec 3, 2026 by myth-quiz): rounds of two claims, a silent countdown after each pair
 # (`"countdown": true` on that sentence, its `gap` is the countdown), no lie-down ending because the video loops back to round one.
+# myth ("myth math experiment", added Dec 4, 2026 by paper-fold): a famous claim worked out live on screen (fold counter and thickness
+# counter from frame 1), real comparison stops as the number passes them, then the real-world twist and his failed attempt. Records
+# thresholds and the same machine-text checks; every derived number must come from code that sources.md names.
+MYTH = FORMAT == 'myth'
+if MYTH: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, RECORDS = 14, 6, 2, True
 QUIZ = FORMAT == 'quiz'
 if QUIZ: SPOKEN_MIN, SCREEN_MIN, ASIDES_MAX, WORDS, LEN_MAX, TAIL = 9, 6, 2, (55, 95), (30.0, 40.0), 1.3
 MACHINE = [(r'[\u2014\u2013]|\s-\s|--', 'a dash'), (r'\.\.\.|\u2026', 'an ellipsis'), (r';', 'a semicolon'), (r':', 'a colon set-up')]
