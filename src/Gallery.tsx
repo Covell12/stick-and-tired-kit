@@ -20,6 +20,7 @@ import {GhostDefs, Ghost, JumpBar, RecordBoard, Stadium, sView} from './kit/stad
 import {PlanetWorld} from './kit/planets';
 import {SpotBackdrop, SpotRoom} from './kit/spot';
 import {OptionCard, OrBadge, VoteBar, VoteStudio} from './kit/wyr';
+import {Invert, StareDot, SunnyHill} from './kit/afterimage';
 
 /** Reference sheets: what every pose, set and prop looks like. Render with `python3 tools/gallery.py` -> docs/*.jpg */
 export const galleryIds = ['poses', 'sets', 'props', 'moves', 'outfits'];
@@ -45,6 +46,7 @@ export const Gallery: React.FC<{page: string}> = ({page}) => {
   sets.splice(sets.length - 1, 0, ['PlanetWorld mars', <PlanetWorld t={1} kind="mars" />], ['PlanetWorld mercury', <PlanetWorld t={1} kind="mercury" split={770} />], ['PlanetWorld saturn', <PlanetWorld t={1} kind="saturn" sink={400} />], ['PlanetWorld venus', <PlanetWorld t={1} kind="venus" />]);   // added by planet-ranking (src/kit/planets.tsx)
   sets.splice(sets.length - 1, 0, ['SpotRoom', <g><SpotBackdrop t={1} spin={0} /><g transform="translate(60 110)"><SpotRoom kind="bedroom" t={1} id="galSA" /></g><g transform="translate(60 690)"><SpotRoom kind="classroom" t={1} id="galSB" /></g><g transform="translate(60 1270)"><SpotRoom kind="kitchen" t={1} alt id="galSC" /></g></g>]);   // added by spot-difference (src/kit/spot.tsx)
   sets.splice(sets.length - 1, 0, ['VoteStudio', <g><VoteStudio t={1} votes={0.35} raise={1}><OptionCard t={1} side={-1} x={40} title="RED" /><OptionCard t={1} side={1} x={560} title="BLUE" /><OrBadge t={1} /></VoteStudio><VoteBar t={1} share={0.35} /></g>]);   // added by would-you-rather (src/kit/wyr.tsx)
+  sets.splice(sets.length - 1, 0, ['SunnyHill', <SunnyHill t={1} hand={[260, 1010]} id="galSun" />], ['SunnyHill in Invert', <g><Invert id="galInv"><SunnyHill t={1} hand={[260, 1010]} id="galSunN" /></Invert><g transform="translate(540 1030)"><StareDot frac={0.3} left={14} /></g></g>]);   // added by afterimage (src/kit/afterimage.tsx)
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       <svg viewBox="0 0 2160 1920" width={2160} height={1920}>
