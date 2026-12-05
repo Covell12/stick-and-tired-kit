@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, Still} from 'remotion';
 import './kit/fonts';
 import {EPISODES} from './episodes';
+import {THUMBS} from './episodes/thumbs';
 import {CHANNEL} from './kit/brand';
 import {Gallery, galleryIds} from './Gallery';
 import {Icon, iconIds} from './Icons';
@@ -11,6 +12,7 @@ import {BrandBanner, BrandEndCard, BrandIcon, brandIconIds, BrandMark, BrandThum
 export const Root: React.FC = () => (
   <>
     {EPISODES.map((e) => <Composition key={e.id} id={e.id} component={e.component} width={1080} height={1920} fps={30} durationInFrames={Math.round(e.duration * 30)} />)}
+    {Object.entries(THUMBS).map(([id, T]) => <Still key={id} id={`thumb-${id}`} component={T} width={1080} height={1920} />)}
     {galleryIds.map((id) => <Still key={id} id={`gallery-${id}`} component={Gallery} width={2160} height={1920} defaultProps={{page: id}} />)}
     {iconIds.map((id) => <Still key={id} id={`icon-${id}`} component={Icon} width={1024} height={1024} defaultProps={{variant: id}} />)}
     {brandIconIds.map((id) => <Still key={id} id={`brand-icon-${id}`} component={BrandIcon} width={1024} height={1024} defaultProps={{variant: id}} />)}
