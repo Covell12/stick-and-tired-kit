@@ -32,6 +32,7 @@ import {Thumbnail as spot_differenceThumb} from './spot-difference/thumb';
 import {Thumbnail as would_you_ratherThumb} from './would-you-rather/thumb';
 import {Thumbnail as earth_speedrunThumb} from './earth-speedrun/thumb';
 import {Thumbnail as afterimageThumb} from './afterimage/thumb';
+import {Thumbnail as pause_challengeThumb} from './pause-challenge/thumb';
 // NEW_THUMB_IMPORTS_ABOVE
 
 /** One custom thumbnail per Short (src/episodes/<name>/thumb.tsx, GUIDE.md section 7b). Root.tsx turns each into the still "thumb-<name>";
@@ -71,5 +72,6 @@ export const THUMBS: Record<string, React.FC> = {
   'would-you-rather': would_you_ratherThumb,
   'earth-speedrun': earth_speedrunThumb,
   'afterimage': afterimageThumb,
+  'pause-challenge': pause_challengeThumb,
   // NEW_THUMBS_ABOVE
 };

@@ -16,17 +16,25 @@ AI_TELLS = [(r'[\u2014\u2013]|--', 'has a dash; split it into two lines or cut i
             (r'\b(\w+), (\w+),? and (\w+)\b', 'lists three things (the rule of three reads as written by a machine)')]
 cards = d['cards']; total = bt(cards[-1]['beats'][1]); media = {m['file']: m for m in d['media']}
 print(f'{ep}: {len(cards)} shots, {total:.1f} s, {d.get("bpm")} BPM, drop on beat {d.get("drop_beat")}')
-if not 18 <= total <= 22: bad.append(f'length {total:.1f} s; an edit is 18 to 22 s')
+# pause ("pause the video" challenge, added Dec 4, 2026 by pause-challenge): no voice, 30 to 42 s, rounds with one target frame each; the
+# "shots" are scene times for the contact sheets, so they may last longer than 3 s; on-screen lines must not ask questions (the end card
+# says "Comment your best try", not a question); only lines that state a fact need a source; the end card asks for a comment.
+PAUSE = d.get('format') == 'pause'
+if PAUSE:
+    if not 30 <= total <= 42: bad.append(f'length {total:.1f} s; a pause challenge is 30 to 42 s')
+    if not any('comment' in ' '.join(c['text']).lower() for c in cards[-4:]): bad.append('the end card should ask for a comment')
+elif not 18 <= total <= 22: bad.append(f'length {total:.1f} s; an edit is 18 to 22 s')
 for i, c in enumerate(cards):
     a, b = bt(c['beats'][0]), bt(c['beats'][1]); words = sum(len(x.split()) for x in c['text']); last = i == len(cards) - 1
     flag = ''
-    if b - a > 3.05 and not last: bad.append(f'shot {i + 1} lasts {b - a:.1f} s; 3 s at most'); flag = ' LONG'
+    if b - a > 3.05 and not last and not PAUSE: bad.append(f'shot {i + 1} lasts {b - a:.1f} s; 3 s at most'); flag = ' LONG'
     if words > 9: bad.append(f'shot {i + 1} has {words} words; 9 at most'); flag += ' WORDY'
     # owner, Dec 1, 2026: text must not look machine-written (GUIDE 2c, "Text")
     if not d.get('before_text_rule'):
         for line in c['text'] + ([c['tag']] if c.get('tag') else []):
             for pat, why in AI_TELLS:
                 if re.search(pat, line, re.I): bad.append(f'shot {i + 1}: "{line}" {why}')
+            if PAUSE and '?' in line: bad.append(f'shot {i + 1}: "{line}" asks a question')
             letters = re.sub(r'[^A-Za-z]', '', line)
             if len(letters) > 5 and letters.isupper(): bad.append(f'shot {i + 1}: "{line}" is in capitals; edits are set in sentence case in the serif (GUIDE 2c)')
     # owner, Dec 1, 2026: after the drop only statistics and short quotes or phrases
@@ -35,7 +43,7 @@ for i, c in enumerate(cards):
         cap = 6 if quote else 4
         if words > cap: bad.append(f'shot {i + 1} (after the drop) has {words} words; {cap} at most for a {"quote" if quote else "stat or phrase"}'); flag += ' WORDY'
         if c.get('tag') and len(c['tag'].replace('·', ' ').split()) > 4: bad.append(f'shot {i + 1}: tag "{c["tag"]}" is longer than 4 words')
-    if not c.get('source') and not last: bad.append(f'shot {i + 1} has no source')
+    if not c.get('source') and not last and not (PAUSE and not c['text']): bad.append(f'shot {i + 1} has no source')
     for f in ([c['media']] if isinstance(c.get('media'), str) else c.get('media') or []):
         if f not in media: bad.append(f'shot {i + 1}: {f} is not in the media list')
     print(f'  {i + 1:2d}  {a:5.2f}-{b:5.2f}  {str(c.get("media") or "card"):22s} {" / ".join(c["text"])}{flag}')

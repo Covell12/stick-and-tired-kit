@@ -12,6 +12,11 @@ import json, os, re, sys
 ep = sys.argv[1]
 speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.1
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+# an episode with no voice (edit.json, no script.json: edits, loops, the pause challenge) has no script; its on-screen text is checked by edit_check.py
+if not ep.endswith('.json') and not os.path.exists(f'{root}/src/episodes/{ep}/script.json') and os.path.exists(f'{root}/src/episodes/{ep}/edit.json'):
+    import subprocess
+    print(f'{ep} has no voice (edit.json, no script.json): checking its on-screen text with tools/edit_check.py')
+    sys.exit(subprocess.run([sys.executable, os.path.join(root, 'tools', 'edit_check.py'), ep]).returncode)
 script = json.load(open(ep if ep.endswith('.json') else f'{root}/src/episodes/{ep}/script.json'))
 
 # targets (GUIDE.md section 2, "Density and arc")
