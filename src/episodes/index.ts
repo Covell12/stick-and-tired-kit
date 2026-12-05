@@ -24,6 +24,7 @@ import {duration as myth_quizDuration, MythQuizEpisode} from './myth-quiz/Episod
 import {duration as deep_countdownDuration, DeepCountdownEpisode} from './deep-countdown/Episode';
 import {duration as backrooms_loopDuration, BackroomsLoopEpisode} from './backrooms-loop/Episode';
 import {duration as atom_zoomDuration, AtomZoomEpisode} from './atom-zoom/Episode';
+import {duration as jupiter_fallDuration, JupiterFallEpisode} from './jupiter-fall/Episode';
 
 /** Every episode is listed here; Root.tsx turns each into a 1080x1920, 30 fps composition. tools/new_episode.py adds to this list. */
 export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
@@ -52,5 +53,6 @@ export const EPISODES: {id: string; component: React.FC; duration: number}[] = [
   {id: 'deep-countdown', component: DeepCountdownEpisode, duration: deep_countdownDuration},
   {id: 'backrooms-loop', component: BackroomsLoopEpisode, duration: backrooms_loopDuration},
   {id: 'atom-zoom', component: AtomZoomEpisode, duration: atom_zoomDuration},
+  {id: 'jupiter-fall', component: JupiterFallEpisode, duration: jupiter_fallDuration},
   // NEW_EPISODES_ABOVE
 ];

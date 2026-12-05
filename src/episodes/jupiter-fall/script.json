@@ -1,0 +1,131 @@
+[
+ {
+  "id": "s1",
+  "format": "list",
+  "text": "I'm falling into Jupiter, and the middle is seventy thousand kilometres down.",
+  "gap": 0.2,
+  "facts": [
+   "Jupiter's centre is about 70,000 km below the cloud tops (radius 69,911 km)"
+  ],
+  "screen": [
+   "chip: 11 Earths wide"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Up top, the wind goes past five hundred kilometres an hour.",
+  "gap": 0.15,
+  "facts": [
+   "winds at the cloud tops",
+   "up to 539 km/h"
+  ],
+  "screen": [
+   "chip: 335 mph"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "These clouds are ammonia ice.",
+  "gap": 0.15,
+  "facts": [
+   "top cloud layer is ammonia ice"
+  ],
+  "screen": [
+   "chip: -150 °C"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Fifty kilometres down, the water clouds make lightning.",
+  "gap": 0.15,
+  "facts": [
+   "water clouds 45 to 65 km below the visible clouds",
+   "lightning comes from the water clouds"
+  ],
+  "screen": [
+   "chip: around 0 °C"
+  ]
+ },
+ {
+  "id": "s5",
+  "text": "Now it's hot as an oven, and the Galileo probe quit right here.",
+  "gap": 0.2,
+  "facts": [
+   "about 150 °C at about 160 km down",
+   "Galileo probe",
+   "its transmitter failed at about 160 km down"
+  ],
+  "screen": [
+   "chip: 152 °C",
+   "chip: NASA, Dec 7, 1995"
+  ]
+ },
+ {
+  "id": "s6",
+  "text": "There's no surface, the hydrogen just squeezes into a liquid.",
+  "gap": 0.15,
+  "facts": [
+   "Jupiter has no solid surface",
+   "hydrogen is compressed from gas into a liquid"
+  ],
+  "screen": [
+   "label: biggest ocean in the solar system"
+  ]
+ },
+ {
+  "id": "s7",
+  "text": "By seven hundred kilometres, the pressure is a thousand times Earth's.",
+  "gap": 0.15,
+  "facts": [
+   "about 700 km down (less than 1% of the radius)",
+   "1,000 bars"
+  ],
+  "screen": [
+   "chip: deepest ocean floor pressure",
+   "chip: over 1,000 °C"
+  ]
+ },
+ {
+  "id": "s8",
+  "text": "Around twenty thousand kilometres, the hydrogen turns to metal.",
+  "gap": 0.15,
+  "facts": [
+   "metallic hydrogen begins a quarter to a third of the way down (17,500 to 23,300 km)",
+   "liquid metallic hydrogen"
+  ],
+  "screen": [
+   "counter: 2 million times Earth's air",
+   "chip: 8,000 to 10,000 °C"
+  ]
+ },
+ {
+  "id": "s9",
+  "text": "Juno found a fuzzy core that might not even be solid.",
+  "gap": 0.3,
+  "facts": [
+   "Juno spacecraft",
+   "core is dilute or fuzzy",
+   "core may not be solid"
+  ],
+  "screen": [
+   "counter: 45 million times Earth's air",
+   "chip: about 20,000 °C"
+  ]
+ },
+ {
+  "id": "s10",
+  "text": "That probe made it a fifth of one percent of the way.",
+  "gap": 0.2,
+  "facts": [
+   "Galileo probe reached about 0.22% of Jupiter's radius"
+  ],
+  "screen": [
+   "chip: 160 of 69,911 km"
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "I'm going to lie down right after I stop falling into Jupiter.",
+  "aside": true
+ }
+]
