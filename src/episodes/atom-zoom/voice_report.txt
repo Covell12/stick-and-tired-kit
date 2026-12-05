@@ -1,74 +1,25 @@
-voice am_puck  speed 1.1  duration 37.11s  words 119  (210 words/min)
+imported elevenlabs.mp3   duration 40.91s   words 119  (189 words/min)
 
-s1     0.35   4.27  I'm shrinking into my own hand until I hit one atom, and it's mostly empty.
-s2     4.47   6.92  My fingerprint ridges are half a millimetre apart.
-s3     7.07  10.02  Dead skin cells cover them, about forty micrometres wide.
-s4    10.17  12.97  Staph bacteria live on those, each a micrometre wide.
-s5    13.12  16.27  This virus hunts staph, and it's under three hundred nanometres long.
-s6    16.42  19.31  Its head is packed with DNA, a strand two nanometres wide.
-s7    19.46  22.56  A carbon atom in that DNA is a third of a nanometre.
-s8    22.76  25.73  The nucleus in its middle is seventy thousand times smaller.
-s9    26.03  28.94  If the atom were a stadium, the nucleus would be a grain of rice.
-s10   29.14  31.81  That tiny grain holds nearly all of the atom's mass.
-s11   32.01  34.19  I'm going to go lie down before I shrink again.
+s1     0.35   4.81  I'm shrinking into my own hand until I hit one atom, and it's mostly empty.
+s2     5.15   7.64  My fingerprint ridges are half a millimetre apart.
+s3     7.95  11.12  Dead skin cells cover them, about forty micrometres wide.
+s4    11.39  14.48  Staph bacteria live on those, each a micrometre wide.
+s5    14.91  18.53  This virus hunts staph, and it's under three hundred nanometres long.
+s6    18.91  22.49  Its head is packed with DNA, a strand two nanometres wide.
+s7    22.75  25.55  A carbon atom in that DNA is a third of a nanometre.
+s8    25.79  28.92  The nucleus in its middle is seventy thousand times smaller.
+s9    29.15  32.39  If the atom were a stadium, the nucleus would be a grain of rice.
+s10   32.67  35.59  That tiny grain holds nearly all of the atom's mass.
+s11   35.95  37.94  I'm going to go lie down before I shrink again.
 
-[s1] I'm shrinking into my own hand until I hit one atom, and it's mostly empty.
-    phonemes  : aɪm ʃɹˈɪŋkɪŋ ˌɪntʊ maɪ ˈoʊn hˈænd ʌntˈɪl aɪ hˈɪt wˈʌn ˈæɾəm,
-    phonemes  : ænd ɪts mˈoʊstli ˈɛmpti.
-    heard back: I'm shrinking into my own hand until I hit one atom, and it's mostly empty.
+heard back (whole recording):
+  I'm shrinking into my own hand until I hit one atom and it's mostly empty. My fingerprint ridges are half a millimeter apart. Dead skin cells cover them, about 40 micrometers wide. Staph bacteria live on those, each a micrometer wide. This virus hunts staph and it's under 300 nanometers long. Its head is packed with DNA, a strand 2 nanometers wide. A carbon atom in that DNA is a third of a nanometer. The nucleus in its middle is 70,000 times smaller. If the atom were a stadium, the nucleus would be a grain of rice. That tiny grain holds nearly all of the atom's mass. I'm going to go lie down before I shrink again.
 
-[s2] My fingerprint ridges are half a millimetre apart.
-    phonemes  : maɪ fˈɪŋɡɚpɹˌɪnt ɹˈɪdʒᵻz ɑːɹ hˈæf ɐ mˈɪlɪmˌiːɾɚɹ ɐpˈɑːɹt.
-    heard back: My fingerprint ridges are half a millimeter apart.
-    !! WARNING: heard differently: millimetre -> millimeter   (names often differ in spelling only; judge by the phonemes above)
-
-[s3] Dead skin cells cover them, about forty micrometres wide.
-    phonemes  : dˈɛd skˈɪn sˈɛlz kˈʌvɚ ðˌɛm,
-    phonemes  : ɐbˌaʊt fˈɔːɹɾi mˈaɪkɹoʊmˌiːɾɚz wˈaɪd.
-    heard back: Dead skin cells cover them, about 40 micrometers wide.
-    !! WARNING: heard differently: forty/micrometres -> 40/micrometers   (names often differ in spelling only; judge by the phonemes above)
-
-[s4] Staph bacteria live on those, each a micrometre wide.
-    phonemes  : stˈæf bæktˈɪɹiə lˈaɪv ˌɔn ðˈoʊz,
-    phonemes  : ˈiːtʃ ɐ mˈaɪkɹoʊmˌiːɾɚ wˈaɪd.
-    heard back: Staff bacteria live on those, each a micrometer wide.
-    !! WARNING: heard differently: staph -> staff; micrometre -> micrometer   (names often differ in spelling only; judge by the phonemes above)
-
-[s5] This virus hunts staph, and it's under three hundred nanometres long.
-    phonemes  : ðɪs vˈaɪɹəs hˈʌnts stˈæf,
-    phonemes  : ænd ɪts ˌʌndɚ θɹˈiː hˈʌndɹɪd nˌænoʊmˈiːɾɚz lˈɔŋ.
-    heard back: This virus hunts staff, and it's under 300 nanometers long.
-    !! WARNING: heard differently: staph -> staff; three/hundred/nanometres -> 300/nanometers   (names often differ in spelling only; judge by the phonemes above)
-
-[s6] Its head is packed with DNA, a strand two nanometres wide.
-    phonemes  : ɪts hˈɛd ɪz pˈækt wɪð dˌiːˌɛnˈeɪ,
-    phonemes  : ɐ stɹˈænd tˈuː nˌænoʊmˈiːɾɚz wˈaɪd.
-    heard back: Its head is packed with DNA, a strand 2 nanometers wide.
-    !! WARNING: heard differently: nanometres -> nanometers   (names often differ in spelling only; judge by the phonemes above)
-
-[s7] A carbon atom in that DNA is a third of a nanometre.
-    phonemes  : ɐ kˈɑːɹbən ˈæɾəm ɪn ðæt dˌiːˌɛnˈeɪ ɪz ɐ θˈɜːd əvə nˌænoʊmˈiːɾɚ.
-    heard back: A carbon atom in that DNA is a third of a nanometer.
-    !! WARNING: heard differently: nanometre -> nanometer   (names often differ in spelling only; judge by the phonemes above)
-
-[s8] The nucleus in its middle is seventy thousand times smaller.
-    phonemes  : ðə nˈuːklɪəs ɪn ɪts mˈɪdəl ɪz sˈɛvənti θˈaʊzənd tˈaɪmz smˈɔːlɚ.
-    heard back: The nucleus in its middle is 70,000 times smaller.
-    !! WARNING: heard differently: seventy/thousand -> 70/000   (names often differ in spelling only; judge by the phonemes above)
-    !! WARNING: the listener heard a pause (comma) that is not in the script
-
-[s9] If the atom were a stadium, the nucleus would be a grain of rice.
-    phonemes  : ɪf ðɪ ˈæɾəm wɜːɹ ɐ stˈeɪdiəm,
-    phonemes  : ðə nˈuːklɪəs wʊd biː ɐ ɡɹˈeɪn ʌv ɹˈaɪs.
-    heard back: If the atom were a stadium, the nucleus would be a grain of rice.
-
-[s10] That tiny grain holds nearly all of the atom's mass.
-    phonemes  : ðæt tˈaɪni ɡɹˈeɪn hˈoʊldz nˌɪɹli ˈɔːl ʌvðɪ ˈæɾəmz mˈæs.
-    heard back: The tiny grain holds nearly all of the atom's mass.
-    !! WARNING: heard differently: that -> the   (names often differ in spelling only; judge by the phonemes above)
-
-[s11] I'm going to go lie down before I shrink again.
-    phonemes  : aɪm ɡˌoʊɪŋ tə ɡˌoʊ lˈaɪ dˌaʊn bᵻfˌɔːɹ aɪ ʃɹˈɪŋk ɐɡˈɛn.
-    heard back: I'm going to go lie down before I shrink again.
-
-WARNINGS: 9
+!! WARNING [s2]: script vs heard: millimetre -> millimeter
+!! WARNING [s3]: script vs heard: forty micrometres -> 40 micrometers
+!! WARNING [s4]: script vs heard: micrometre -> micrometer
+!! WARNING [s5]: script vs heard: three hundred nanometres -> 300 nanometers
+!! WARNING [s6]: script vs heard: nanometres -> nanometers
+!! WARNING [s7]: script vs heard: nanometre -> nanometer
+!! WARNING [s8]: script vs heard: seventy thousand -> 70000
+WARNINGS: 7
