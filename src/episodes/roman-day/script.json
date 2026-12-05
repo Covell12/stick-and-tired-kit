@@ -87,10 +87,10 @@
  },
  {
   "id": "s7b",
-  "text": "Tacitus says that's ten asses a day.",
+  "text": "Tacitus says that's ten bronze coins a day.",
   "gap": 0.25,
   "facts": [
-   "Tacitus: valued at ten asses a day"
+   "Tacitus: valued at ten asses (bronze coins) a day"
   ],
   "screen": [
    "chip: Annals, book 1"

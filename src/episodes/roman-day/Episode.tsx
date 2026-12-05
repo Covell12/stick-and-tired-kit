@@ -321,7 +321,7 @@ export const RomanDayEpisode: React.FC = () => (
             </g></Float></Pop>
             <Chip t={t} a={tYear7 + 0.1} b={tTac - 0.05} x={470} y={520} text="300 after Domitian" size={42} seed={17} rot={2} />
             <Pop t={t} at={tTen - 0.05} out={q.s('s8') - 0.05} x={470} y={340} rot={2}><Float t={t} seed={18}><g>
-              <BigWord size={120} fill={C.yel}>10 ASSES</BigWord><Txt y={74} size={48} fill="#fff" stroke={INK} sw={12}>a day</Txt>
+              <BigWord size={120} fill={C.yel}>10 COINS</BigWord><Txt y={74} size={48} fill="#fff" stroke={INK} sw={12}>a day</Txt>
             </g></Float></Pop>
             <Chip t={t} a={tTac + 0.1} b={q.s('s8') - 0.05} x={470} y={540} text="Tacitus, Annals, book 1" size={38} seed={19} />
             <Pop t={t} at={tBoots - 0.1} out={cutG - 0.1} x={190} y={620}><Float t={t} seed={20}><g><Boot /><Txt y={80} size={40} fill="#fff" stroke={INK} sw={10}>boots</Txt></g></Float></Pop>

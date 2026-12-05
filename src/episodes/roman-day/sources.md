@@ -42,7 +42,7 @@ Period differences, written down so the video never claims more than this:
 | s6 screen | chip: everyone eats together | Josephus: "they neither sup nor dine as they please themselves singly, but all together" (Oregon State link, read) |
 | s7 | 225 denarii a year under Augustus | a legionary "received 225 denarii annually" https://en.wikipedia.org/wiki/Pay_(Roman_army) (read) |
 | s7 screen | chip: 300 after Domitian | same page: Domitian raised pay by a quarter, to 300 denarii (read) |
-| s7b | Tacitus: valued at ten asses a day | same page quoting Tacitus: "one's soul and body are valued at ten assēs a day", out of which soldiers paid for clothing, weapons and tents (read). Check: 225 denarii x 16 asses = 3,600 asses a year, about 10 a day |
+| s7b | Tacitus: valued at ten asses (bronze coins) a day, said as "ten bronze coins" and shown as "10 coins a day" | same page quoting Tacitus: "one's soul and body are valued at ten assēs a day", out of which soldiers paid for clothing, weapons and tents (read). Check: 225 denarii x 16 asses = 3,600 asses a year, about 10 a day. The as is said as "bronze coin" (coordinator's wording); Augustus's asses were struck in copper, a copper-alloy coin usually called bronze, not confirmed from page text tonight |
 | s7b screen | chip: Annals, book 1 | Tacitus, Annals 1.17 (the mutiny of AD 14) |
 | s8 | soldiers paid for tents out of pay | Tacitus via the Pay article: from the ten asses they paid for "clothing, weapons, and tents" (read) |
 | s8 | deductions for boots | Masada payslip (AD 72): deductions for boots and a linen tunic, and barley fodder for his horse; Dr Oren Ableman, Israel Antiquities Authority https://arkeonews.net/roman-soldiers-1900-year-old-payslip-uncovered-in-masada/ (read) |
